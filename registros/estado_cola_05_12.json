@@ -1,0 +1,245 @@
+{
+  "bloqueada": false,
+  "primer_bloqueo": null,
+  "zona_horaria": "America/Santiago",
+  "etapas": {
+    "01": {
+      "estado": "completado",
+      "motivo": "Éxito verificado mediante cierre histórico y comprobaciones ligeras de compatibilidad actuales.",
+      "fecha": "2026-11-04T00:51:48.471626-03:00",
+      "evidencia": [
+        "registros/ejecuciones.jsonl",
+        "README.md",
+        "datos/procedencia.json",
+        "config.json",
+        "requirements.txt",
+        "midterm_recetas_response_2.ipynb"
+      ],
+      "verificaciones": [
+        "Cierre en kernel limpio documentado; importaciones actuales correctas.",
+        "Cinco entradas locales con SHA256 de origen/copia coincidentes; rutas relativas y notebook sintácticamente válido."
+      ]
+    },
+    "02": {
+      "estado": "completado",
+      "motivo": "Éxito verificado mediante cierre histórico y comprobaciones ligeras de compatibilidad actuales.",
+      "fecha": "2026-11-04T00:51:48.471626-03:00",
+      "evidencia": [
+        "registros/validacion_etapa02.json",
+        "registros/ejecuciones.jsonl",
+        "resultados/particiones.csv",
+        "resultados/resumen_particiones.csv"
+      ],
+      "verificaciones": [
+        "Cierre documentado y hashes de entradas, split y resumen vigentes.",
+        "151148 filas únicas, feedback=1 y tamaños 96734/24179/30235 comprobados sin regenerar split."
+      ]
+    },
+    "03": {
+      "estado": "completado",
+      "motivo": "Éxito verificado mediante cierre histórico y comprobaciones ligeras de compatibilidad actuales.",
+      "fecha": "2026-11-04T00:51:48.471626-03:00",
+      "evidencia": [
+        "registros/verificacion_etapa03.json",
+        "registros/ejecuciones.jsonl",
+        "resultados/baselines_validacion.csv",
+        "resultados/metricas_baselines_validacion_por_usuario.csv",
+        "resultados/recomendaciones_baselines_validacion.csv"
+      ],
+      "verificaciones": [
+        "Cierre completo documentado: ejemplo manual, métricas y recomendaciones verificadas independientemente.",
+        "Hashes y filas 3/4725/47250 vigentes; validación de población completa."
+      ]
+    },
+    "04": {
+      "estado": "completado",
+      "motivo": "Éxito verificado mediante cierre histórico y comprobaciones ligeras de compatibilidad actuales.",
+      "fecha": "2026-11-04T00:51:48.471626-03:00",
+      "evidencia": [
+        "registros/als_validacion.json",
+        "registros/ejecuciones.jsonl",
+        "resultados/grilla_als_validacion.csv",
+        "resultados/als_train_interno_validacion.npz",
+        "config.json"
+      ],
+      "verificaciones": [
+        "Doce configuraciones cerradas, exitosas, con seis métricas finitas; ganador por regla exacta compatible con config.",
+        "Factores guardados completos y finitos; hashes de datos/split/salidas coincidentes; test no ejecutado."
+      ]
+    },
+    "05": {
+      "estado": "completado",
+      "motivo": "Criterios de cierre BPR verificados.",
+      "fecha": "2026-11-04T01:05:21.807650-03:00",
+      "evidencia": [
+        "resultados/grilla_bpr_validacion.csv",
+        "resultados/bpr_train_interno_validacion.npz",
+        "registros/bpr_validacion.json",
+        "resultados/metricas_bpr_validacion_por_usuario.csv",
+        "resultados/recomendaciones_bpr_validacion.csv",
+        "registros/revision_bpr_etapa05.json",
+        "registros/ejecuciones.jsonl",
+        "README.md"
+      ],
+      "verificaciones": [
+        "Seis corridas completas, seis métricas finitas y ganador por precisión completa.",
+        "1575 usuarios, 24179 objetivos, 15750 posiciones por configuración y catálogo 7280.",
+        "Cuarenta recorridos completos de train_interno por candidata; incidencias por época trazadas.",
+        "Factores/sesgos guardados finitos y alineados; hashes de datos, split y salidas verificados.",
+        "Comprobaciones pequeñas previas de actualización, acumulación y reproducibilidad aprobadas; sin H-BPR ni test."
+      ]
+    },
+    "06": {
+      "estado": "completado",
+      "motivo": "Criterios de cierre 06 verificados.",
+      "fecha": "2026-11-04T01:16:44.271652-03:00",
+      "verificaciones": [
+        "24 combinaciones completas con seis métricas; selección por precisión completa y mejora FSA estricta.",
+        "Margen absoluto/umbral fijados a partir de bases positivas; referencias con hashes vigentes.",
+        "Lambda cero reproduce todas las listas base; lambda uno depende solo de h e índice.",
+        "Min–max y multiplicativo FSA verificados; sin test, WHO en score ni entrenamiento repetido."
+      ],
+      "evidencia": [
+        "resultados/seleccion_lambda_validacion.csv",
+        "registros/lambda_validacion.json",
+        "resultados/metricas_aditivos_validacion_por_usuario.csv",
+        "resultados/recomendaciones_aditivos_validacion.csv",
+        "registros/ejecuciones.jsonl",
+        "config.json",
+        "README.md"
+      ]
+    },
+    "07": {
+      "estado": "completado",
+      "motivo": "Criterios de cierre H-BPR verificados.",
+      "fecha": "2026-11-04T01:33:04.965619-03:00",
+      "verificaciones": [
+        "Siete filas completas: beta cero reutilizada y seis ajustes positivos desde cero.",
+        "Seis métricas finitas, población íntegra y elección por BPR fijo, retención y mejora FSA estricta.",
+        "Delta BPR de 06 conservado; hashes de datos/split/modelo y salidas vigentes.",
+        "Cuarenta épocas completas por corrida; propuestas, descartes nutricionales y residuales trazados.",
+        "Casos pequeños de beta cero, RNG, paso nutricional, empates e historial aprobados; sin test."
+      ],
+      "evidencia": [
+        "resultados/seleccion_beta_validacion.csv",
+        "registros/beta_validacion.json",
+        "resultados/hbpr_train_interno_validacion.npz",
+        "resultados/metricas_hbpr_validacion_por_usuario.csv",
+        "resultados/recomendaciones_hbpr_validacion.csv",
+        "registros/revision_hbpr_etapa07.json",
+        "registros/ejecuciones.jsonl",
+        "config.json",
+        "README.md"
+      ]
+    },
+    "08": {
+      "estado": "completado",
+      "motivo": "Criterios de cierre de evaluación test verificados.",
+      "fecha": "2026-11-04T01:51:08.899637-03:00",
+      "verificaciones": [
+        "Diez métodos completos; 157500 recomendaciones y 15750 filas individuales.",
+        "Claves, IDs, diez posiciones, no vistos exteriores y no duplicados verificados.",
+        "Promedios entre usuarios y cobertura global cotejados; cinco bases coinciden con tabla general.",
+        "Configuración congelada, entradas/split/salidas compatibles y parámetros de validación conservados.",
+        "Familia prevista e identidades condicionadas a parámetro cero registradas; inferencia pendiente de 09."
+      ],
+      "evidencia": [
+        "resultados/config_congelada.json",
+        "registros/congelamiento_etapa08.json",
+        "registros/evaluacion_test.json",
+        "resultados/recomendaciones.csv",
+        "resultados/metricas_por_usuario.csv",
+        "resultados/baselines_midterm.csv",
+        "resultados/comparacion_test.csv",
+        "registros/ejecuciones.jsonl",
+        "README.md"
+      ]
+    },
+    "09": {
+      "estado": "completado",
+      "motivo": "Criterios de cierre de inferencia H2 verificados.",
+      "fecha": "2026-11-04T02:07:02.299437-03:00",
+      "verificaciones": [
+        "Cinco comparaciones/diez filas planificadas en orden original; n=1575 por contraste.",
+        "Bootstrap pareado de 2000 réplicas y opciones de Wilcoxon congeladas; efectos e IC finitos.",
+        "Holm global, pertenencia fija, ceros/empates y casos degenerados registrados.",
+        "Márgenes de validación y criterio conjunto comprobados; sin equivalencia por p no significativo.",
+        "Fuentes/salidas con hashes vigentes; sin entrenamientos ni nuevas selecciones."
+      ],
+      "evidencia": [
+        "resultados/intervalos_bootstrap.csv",
+        "resultados/wilcoxon_holm.csv",
+        "registros/inferencia_etapa09.json",
+        "resultados/config_congelada.json",
+        "registros/ejecuciones.jsonl",
+        "README.md"
+      ]
+    },
+    "10": {
+      "estado": "completado",
+      "motivo": "Criterios de cierre de completitud en listas verificados.",
+      "fecha": "2026-11-04T07:32:38.610720-03:00",
+      "verificaciones": [
+        "10 métodos y 15750 pares usuario/método conservados; listas originales intactas.",
+        "FSA@10/WHO@10 totales coinciden por usuario y método con 08.",
+        "Incluidos + sin observaciones = población; denominadores de posiciones y proporciones válidos.",
+        "Medias condicionales promedian usuarios incluidos; NaN exacto cuando no hay posiciones completas.",
+        "Completitud de catálogo 3434/7280 separada de exposición; sin restricción, entrenamiento ni nuevos contrastes."
+      ],
+      "evidencia": [
+        "resultados/nutricion_completa_recomendaciones.csv",
+        "resultados/nutricion_completa_por_usuario.csv",
+        "registros/nutricion_completa_etapa10.json",
+        "registros/ejecuciones.jsonl",
+        "README.md"
+      ]
+    },
+    "11": {
+      "estado": "completado",
+      "motivo": "Criterios de cierre de evidencia motivacional y figuras verificados.",
+      "fecha": "2026-11-04T07:47:55.949150-03:00",
+      "verificaciones": [
+        "Dos contrastes unilaterales del dataset completo con tres promedios, población, ceros/empates y p crudos registrados.",
+        "Cuatro PNG a 300 dpi derivados de CSV reales; fases, denominadores y selecciones congeladas coherentes.",
+        "Inspección visual de las cuatro imágenes completa; sin recortes ni superposiciones que impidan lectura.",
+        "Artefactos previos intactos; sin entrenamiento, cambio de selección ni ampliación de Holm test."
+      ],
+      "evidencia": [
+        "resultados/motivacion_nutricional.csv",
+        "resultados/motivacion_nutricional_por_usuario.csv",
+        "resultados/cola_larga_recetas.csv",
+        "resultados/figuras/cola_larga.png",
+        "resultados/figuras/seleccion_lambda_validacion.png",
+        "resultados/figuras/seleccion_beta_validacion.png",
+        "resultados/figuras/compromiso_test.png",
+        "registros/evidencia_etapa11.json",
+        "README.md",
+        "registros/ejecuciones.jsonl"
+      ]
+    },
+    "12": {
+      "estado": "completado",
+      "motivo": "Código integrado y reproducción completa en kernel nuevo/copia vacía verificados; pendientes editoriales fuera del alcance.",
+      "fecha": "2026-11-04T08:27:00.024611-03:00",
+      "evidencia": [
+        "midterm_recetas_response_2.ipynb",
+        "README.md",
+        "requirements.txt",
+        "integracion_recetas.py",
+        "verificar_reproduccion.py",
+        "registros/reproduccion_etapa12.json",
+        "registros/ejecuciones_reproduccion12.jsonl",
+        "registros/ejecuciones.jsonl",
+        "resultados/verificacion_reproduccion.md",
+        "resultados/pendientes_informe.md"
+      ],
+      "verificaciones": [
+        "19 celdas completas, cero errores, 272.03 s; sin copiar resultados/cachés ni depender de Propuesta.",
+        "26 CSV cotejados, 22 idénticos en bytes; arrays de seis NPZ y cuatro PNG idénticos. Recomendaciones y decisiones exactas.",
+        "Selecciones/márgenes/protocolo confirmados antes de test; solo hashes operativos de tabla/registro regenerados difieren.",
+        "Rutas relativas, accesos de proyecto dentro de copia, dependencias compartidas comprobadas y limpieza propia segura.",
+        "PDF sin modificar; pendientes editoriales, IA, fuentes reales no encontradas y alcance académico documentados."
+      ]
+    }
+  }
+}

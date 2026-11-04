@@ -1,0 +1,82 @@
+{
+  "etapa": "07",
+  "momento": "antes de instrumentar la implementación compartida y antes de la grilla H-BPR",
+  "fecha": "2026-11-04T01:21:14.789644-03:00",
+  "sha256_codigo_previo": "f72af36cd4394ae27b0a9b5ad18064a17aac442a13a7eee02114959400a72869",
+  "sha256_plan_leido": "6ff1556727c350df191ad7612b7f93ffee169dc8fc3d4d313926b064e94df7e1",
+  "revision": "Rama existente válida: un sorteo uniforme del historial positivo del mismo usuario por ancla; ordenar por h; descartar igualdad sin reintento; paso nutricional posterior a BPR, peso beta y regularización cero. Se conserva algoritmo; solo se extrae el muestreo para comprobarlo y añadir conteos/trazas.",
+  "rng": "Una sola default_rng(42) por corrida. Para beta>0, r.random(lote) nutricional después del paso BPR consume números que desplazan sorteos futuros de negativos/permutaciones frente a beta=0. Beta=0 no toma sorteos nutricionales. Se medirán hashes entre variantes positivas antes de afirmar igualdad.",
+  "margen_bpr_previo": 0.00398639873171282,
+  "ejemplo_bpr_pre_extension": {
+    "tipo": "comprobación numérica pequeña, no corrida experimental",
+    "train": {
+      "user_idx": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "course_idx": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "feedback": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "dimensiones": [
+      2,
+      6
+    ],
+    "parametros": {
+      "factores": 4,
+      "lr": 0.005,
+      "regularizacion": 0.01,
+      "epocas": 3,
+      "batch": 3,
+      "semilla": 42,
+      "intentos_negativos": 5,
+      "init_std": 0.1
+    },
+    "sha256_parametros_finales": {
+      "P": "8124b1f2544ddd910a52f83b069235e8593ff00a8f48bdf6a52fe8433620bca2",
+      "Q": "c5acf80d572c4f17c7112ca4fb25f96e8e2c0ffd31f4ae158368cd7ead845b84",
+      "bias": "0127ee2905b0144b2b1fdd75022ce6b35ceb5d22739d665dcbd4b70cbeda5819"
+    }
+  },
+  "comprobaciones_previas": {
+    "estado": "verificado",
+    "tipo": "casos numéricos pequeños; no corrida experimental",
+    "diferencia_nutricional_antes": 0.03500000000000001,
+    "diferencia_nutricional_despues": 0.03511065443260445,
+    "sorteos_nutricionales_beta0": 0,
+    "comprobaciones": [
+      "Beta cero reproduce exactamente P/Q/bias del BPR pequeño previo a la extensión, sin sorteos nutricionales.",
+      "Un solo sorteo por ancla; ambos ítems pertenecen al historial del mismo usuario; orden favorece menor FSA.",
+      "Misma receta y empates FSA distintos se descartan sin un segundo sorteo.",
+      "Paso nutricional aislado, beta=0.1 y lr=0.001 aumenta score de menor FSA frente al otro, incluido sesgo.",
+      "El gradiente nutricional escala solo con beta; no hay regularización adicional ni peso por diferencia de FSA.",
+      "Pares empatados no modifican P, Q ni sesgos.",
+      "Selección usa BPR fijo, retención y desempates completos; igualdad de FSA devuelve beta cero."
+    ],
+    "comprobaciones_bpr_compartido": {
+      "estado": "verificado",
+      "tipo": "ejemplos numéricos pequeños; no corrida experimental",
+      "diferencia_antes": 0.03500000000000001,
+      "diferencia_despues": 0.036106559529673066,
+      "comprobaciones": [
+        "Un paso sin regularización y lr=0.001 aumenta s(u,i)-s(u,j).",
+        "Índices repetidos, roles cruzados e i=j acumulan la suma de gradientes desde parámetros previos, incluidos sesgos.",
+        "Extracción inicial más cinco remuestreos: residuales conservados y contados.",
+        "Semilla fija reproduce factores, sesgos e incidencias; beta=0 no usa h ni objetivos añadidos al contexto.",
+        "Se rechaza un historial que incluye pares ajenos a train.",
+        "Sigmoide estable ante diferencia de score de gran magnitud; sin clipping."
+      ]
+    }
+  }
+}

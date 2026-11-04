@@ -1,0 +1,26 @@
+{
+  "commit": "8bd7d7d7effb505be4a7d2074b28abad802fe0f7",
+  "descripcion": "Insumos mínimos para regenerar los CSV; procedencia detallada en datos/procedencia.json. Sin reseñas ni ZIP.",
+  "files": [
+    {
+      "path": "user_course.csv",
+      "sha256": "691a0215225fb4e2080ed9c961f103185fc952eab7583cc5119904413bda13a6",
+      "bytes": 6369850
+    },
+    {
+      "path": "course_fsa.txt",
+      "sha256": "86fe737c8d017686932898759fbb45dc8fc46232f1b500d3b5ad5e70c488f697",
+      "bytes": 18039
+    },
+    {
+      "path": "course_who.txt",
+      "sha256": "b91841ffe61f549dbec5a8bdb04d8330ce0a915eec0e3d91695310b9c2e3e5ff",
+      "bytes": 14560
+    },
+    {
+      "path": "course_sin_resenas.csv",
+      "sha256": "7cc67fc8a99a247cd05ad339d889f63e5e7aa9adcaa1e3c25e195524c41adbdb",
+      "bytes": 25076609
+    }
+  ]
+}

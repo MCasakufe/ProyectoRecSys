@@ -1,0 +1,826 @@
+{
+  "version_config": 1,
+  "proyecto": {
+    "grupo": 11,
+    "curso": "IIC3633",
+    "semestre": "2026-2",
+    "etapa_actual": "08_test",
+    "estado": "configuracion_congelada_antes_de_evaluar_test"
+  },
+  "k": 10,
+  "semilla": 42,
+  "rutas": {
+    "interacciones": "datos/interacciones_analisis.csv",
+    "recetas": "datos/recetas_analisis.csv",
+    "manifest": "datos/origen/manifest.json",
+    "usuarios": "datos/origen/user2index.txt",
+    "catalogo": "datos/origen/course2index.txt",
+    "procedencia": "datos/procedencia.json",
+    "particiones": "resultados/particiones.csv",
+    "resumen_particiones": "resultados/resumen_particiones.csv",
+    "resultados": "resultados",
+    "registro_ejecuciones": "registros/ejecuciones.jsonl",
+    "validacion_datos_particiones": "registros/validacion_etapa02.json",
+    "baselines_validacion": "resultados/baselines_validacion.csv",
+    "metricas_baselines_validacion": "resultados/metricas_baselines_validacion_por_usuario.csv",
+    "recomendaciones_baselines_validacion": "resultados/recomendaciones_baselines_validacion.csv",
+    "verificacion_evaluador": "registros/verificacion_etapa03.json",
+    "grilla_als_validacion": "resultados/grilla_als_validacion.csv",
+    "factores_als_validacion": "resultados/als_train_interno_validacion.npz",
+    "registro_als_validacion": "registros/als_validacion.json",
+    "grilla_bpr_validacion": "resultados/grilla_bpr_validacion.csv",
+    "factores_bpr_validacion": "resultados/bpr_train_interno_validacion.npz",
+    "registro_bpr_validacion": "registros/bpr_validacion.json",
+    "metricas_bpr_validacion": "resultados/metricas_bpr_validacion_por_usuario.csv",
+    "recomendaciones_bpr_validacion": "resultados/recomendaciones_bpr_validacion.csv",
+    "seleccion_lambda_validacion": "resultados/seleccion_lambda_validacion.csv",
+    "metricas_aditivos_validacion": "resultados/metricas_aditivos_validacion_por_usuario.csv",
+    "recomendaciones_aditivos_validacion": "resultados/recomendaciones_aditivos_validacion.csv",
+    "registro_lambda_validacion": "registros/lambda_validacion.json",
+    "seleccion_beta_validacion": "resultados/seleccion_beta_validacion.csv",
+    "factores_hbpr_validacion": "resultados/hbpr_train_interno_validacion.npz",
+    "registro_beta_validacion": "registros/beta_validacion.json",
+    "metricas_hbpr_validacion": "resultados/metricas_hbpr_validacion_por_usuario.csv",
+    "recomendaciones_hbpr_validacion": "resultados/recomendaciones_hbpr_validacion.csv",
+    "config_congelada": "resultados/config_congelada.json",
+    "registro_congelamiento": "registros/congelamiento_etapa08.json",
+    "registro_test": "registros/evaluacion_test.json",
+    "recomendaciones_test": "resultados/recomendaciones.csv",
+    "metricas_test": "resultados/metricas_por_usuario.csv",
+    "baselines_midterm": "resultados/baselines_midterm.csv",
+    "comparacion_test": "resultados/comparacion_test.csv",
+    "factores_als_test": "resultados/als_entrenamiento_exterior.npz",
+    "factores_bpr_test": "resultados/bpr_entrenamiento_exterior.npz",
+    "factores_hbpr_test": "resultados/hbpr_entrenamiento_exterior.npz"
+  },
+  "datos": {
+    "dataset": "MealRec+H",
+    "repositorio": "https://github.com/WUT-IDEA/MealRecPlus",
+    "commit": "8bd7d7d7effb505be4a7d2074b28abad802fe0f7",
+    "tarea": "diez recetas individuales no vistas para usuarios conocidos",
+    "feedback": "positivo_binario",
+    "ratings_positivos": [
+      4,
+      5
+    ],
+    "referencias_por_comprobar": {
+      "usuarios": 1575,
+      "recetas": 7280,
+      "interacciones": 151148,
+      "nutricion_completa_8": 3434
+    },
+    "fechas": "dateLastModified de la reseña; no consumo confirmado ni corte temporal global; zona horaria no documentada.",
+    "carga_booleanos": "Mapeo textual explícito True/False a bool; rechazar ausentes/ambiguos.",
+    "senal_entrenamiento": "feedback=1 para rating 4 y 5; rating no se persiste como intensidad en particiones.",
+    "alineacion": "Mapas ordenados por índice; puntajes y banderas ordenados por course_idx; matrices indexadas por user_idx/course_idx."
+  },
+  "particion": {
+    "estado": "persistida_y_validada",
+    "orden": [
+      "user_idx",
+      "fecha",
+      "course_idx"
+    ],
+    "fraccion_test_por_usuario": 0.2,
+    "fraccion_validacion_del_entrenamiento_exterior_por_usuario": 0.2,
+    "tamano_holdout": "max(1, int(np.round(0.2 * n)))",
+    "redondeo": "NumPy round: empates al entero par; registrar version",
+    "etiquetas": [
+      "train_interno",
+      "validacion",
+      "test"
+    ],
+    "entrenamiento_exterior": [
+      "train_interno",
+      "validacion"
+    ],
+    "persistir_asignacion_por_interaccion": true,
+    "comprobar": [
+      "unicidad",
+      "disyuncion",
+      "correspondencias_ID_indice",
+      "orden_temporal",
+      "usuarios_con_objetivos"
+    ],
+    "referencias_no_resultados": {
+      "train_interno": 96734,
+      "validacion": 24179,
+      "test": 30235,
+      "entrenamiento_exterior": 120913
+    },
+    "columnas_persistidas": [
+      "user_id",
+      "user_idx",
+      "course_id",
+      "course_idx",
+      "fecha",
+      "feedback",
+      "split"
+    ],
+    "politica_existente": "Reutilizar sin reescribir si coincide; error visible si difiere, sin reemplazar automáticamente."
+  },
+  "ranking": {
+    "candidatas": "todo el catalogo no visto en el entrenamiento de la fase",
+    "excluir": [
+      "recetas_vistas",
+      "IDs_invalidos",
+      "duplicados"
+    ],
+    "conservar_objetivos_sin_soporte": true,
+    "puntaje_items_sin_soporte": {
+      "valor": null,
+      "estado": "pendiente_verificacion_por_modelo_en_seleccion; no eliminar objetivos",
+      "baselines": {
+        "random": "score aleatorio reproducible en todo el catálogo",
+        "most_popular": 0,
+        "mas_saludable": "orden exacto FSA ascendente, WHO descendente e índice; no requiere soporte"
+      }
+    },
+    "desempate": [
+      "score_desc",
+      "course_idx_asc"
+    ],
+    "normalizacion": "min-max por usuario sobre candidatas no vistas",
+    "rango_cero": 0,
+    "longitud_obligatoria": 10,
+    "popularidad": "solo entrenamiento de la fase",
+    "prohibir_variables_del_historial_completo": [
+      "review_nums",
+      "aver_rate",
+      "n_interacciones_global"
+    ]
+  },
+  "baselines": {
+    "random": {
+      "semilla": 42,
+      "regla": "orden aleatorio de candidatas"
+    },
+    "most_popular": {
+      "regla": "frecuencia en entrenamiento de la fase",
+      "desempate": [
+        "course_idx_asc"
+      ]
+    },
+    "mas_saludable": {
+      "orden": [
+        "fsa_asc",
+        "who_desc",
+        "course_idx_asc"
+      ]
+    }
+  },
+  "als": {
+    "fijos": {
+      "iteraciones": 20,
+      "semilla": 42,
+      "matriz": "CSR usuario x receta positiva binaria",
+      "alpha_aplicaciones": 1
+    },
+    "grilla": {
+      "factores": [
+        32,
+        64
+      ],
+      "regularizacion": [
+        0.01,
+        0.1
+      ],
+      "alpha": [
+        1,
+        10,
+        40
+      ]
+    },
+    "seleccion": {
+      "fase": "validacion",
+      "orden": [
+        "nDCG@10_desc",
+        "factores_asc",
+        "regularizacion_desc",
+        "alpha_asc"
+      ],
+      "exportar_grilla_completa": true
+    },
+    "politica_items_sin_soporte": {
+      "estado": "fijada_antes_de_validacion",
+      "usar_factores_nativos": true,
+      "descripcion": "Puntuar con user_factors @ item_factors.T exactamente como los devuelve implicit, sin excluir ni sobrescribir items sin soporte. Si el factor de un item es cero, su score directo es cero; los empates siguen el desempate ascendente por course_idx.",
+      "observacion": {
+        "primera_combinacion": {
+          "factores": 32,
+          "regularizacion": 0.01,
+          "alpha": 1
+        },
+        "items_sin_soporte": 992,
+        "factores_sin_soporte_exactamente_cero": 992,
+        "scores_sin_soporte_exactamente_cero": 992,
+        "politica": "Puntuar con user_factors @ item_factors.T exactamente como los devuelve implicit, sin excluir ni sobrescribir items sin soporte. Si el factor de un item es cero, su score directo es cero; los empates siguen el desempate ascendente por course_idx.",
+        "hilos_blas_efectivos": [
+          {
+            "internal_api": "openblas",
+            "prefix": "libscipy_openblas",
+            "num_threads": 1
+          },
+          {
+            "internal_api": "openmp",
+            "prefix": "vcomp",
+            "num_threads": 12
+          },
+          {
+            "internal_api": "openblas",
+            "prefix": "libscipy_openblas",
+            "num_threads": 1
+          }
+        ]
+      }
+    }
+  },
+  "bpr": {
+    "fijos": {
+      "factores": 64,
+      "sesgo_item": true,
+      "init_media": 0,
+      "init_std": 0.1,
+      "batch": 1024,
+      "epocas": 40,
+      "semilla": 42,
+      "intentos_negativos": 5,
+      "sesgo_inicial": 0
+    },
+    "score": "p(u)^T q(i) + b(i)",
+    "grilla": {
+      "lr": [
+        0.005,
+        0.01,
+        0.05
+      ],
+      "regularizacion": [
+        0.001,
+        0.01
+      ]
+    },
+    "seleccion": {
+      "fase": "validacion",
+      "orden": [
+        "nDCG@10_desc",
+        "regularizacion_desc",
+        "lr_asc"
+      ],
+      "exportar_grilla_completa": true
+    },
+    "limitacion_muestreo": "Hasta cinco remuestreos pueden dejar positivos como negativos; conservar y documentar, no corregir sin registrar cambio y actualizar resultados.",
+    "actualizacion": "Suma de gradientes por lote con np.add.at; copias previas P/Q/bi/bj; regularización por participación, incluidos sesgos; sigmoide scipy.special.expit; sin clipping ni early stopping.",
+    "politica_items_sin_soporte": "Fijada antes de evaluar: conservar catálogo completo; los ítems sin positivos pueden ser negativos y actualizar Q/bias; usar scores P@Q.T+bias aprendidos sin restaurar inicialización ni anular scores.",
+    "extension_nutricional_etapa05": "beta=0; no se pasa h al ajuste; H-BPR pendiente."
+  },
+  "nutricion": {
+    "fsa": {
+      "min": 4,
+      "max": 12,
+      "direccion": "menor_es_mejor"
+    },
+    "who": {
+      "min": 0,
+      "max": 7,
+      "direccion": "mayor_es_mejor"
+    },
+    "h": "(12 - FSA) / 8",
+    "atributos": [
+      "calories",
+      "fat",
+      "saturatedFat",
+      "sodium",
+      "carbohydrates",
+      "fiber",
+      "sugars",
+      "protein"
+    ],
+    "utilizable": "declarado completo, unidad valida y cantidad finita no negativa",
+    "faltantes": "no imputar cero",
+    "motivacion_descriptiva": {
+      "fase": "dataset_completo_solo_descriptivo",
+      "unidad": "media por usuario; distinguir media ponderada por interaccion",
+      "contraste": "Wilcoxon una muestra contra media del catalogo",
+      "alternativas": {
+        "FSA": "greater",
+        "WHO": "less"
+      },
+      "reportar_porcentaje_en_cada_direccion": true
+    }
+  },
+  "reordenamientos": {
+    "modelos": [
+      "ALS",
+      "BPR"
+    ],
+    "aditivo": "(1 - lambda) * r(u,i) + lambda * h(i)",
+    "multiplicativo_fsa": "r(u,i) * (13 - FSA(i))",
+    "who_solo_metrica": true,
+    "grilla_lambda": [
+      0,
+      0.02,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.8,
+      1
+    ],
+    "normalizacion_implementacion": "Float64 por usuario y solo candidatas booleanas explícitas; vistos no se usan en extremos ni operaciones; rango cero devuelve cero; fase obligatoria, sin valor por defecto."
+  },
+  "hbpr": {
+    "hiperparametros_base": "BPR seleccionado en validacion",
+    "grilla_beta": [
+      0,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.25,
+      0.5
+    ],
+    "objetivo": "sum log sigmoid(s_ui-s_uj) + beta * sum log sigmoid(s_ua-s_ub) - regularizacion",
+    "par_nutricional": "por cada positivo muestreado, otra positiva del mismo usuario en entrenamiento; ordenar por h, descartar igual FSA",
+    "regularizacion": "solo actualizacion BPR",
+    "beta_cero": "recupera BPR",
+    "ponderar_por_diferencia_nutricional": false,
+    "politica_rng": "Una sola default_rng(42) por corrida. Para beta>0, r.random(lote) nutricional después del paso BPR consume números que desplazan sorteos futuros de negativos/permutaciones frente a beta=0. Beta=0 no toma sorteos nutricionales. Se medirán hashes entre variantes positivas antes de afirmar igualdad.",
+    "muestreo_nutricional": "Una sola receta uniforme del historial interno del mismo usuario por positiva ancla; menor FSA primero; igualdad incluida misma receta se descarta sin reintento; beta multiplica gradiente sin diferencia FSA como peso.",
+    "orden_actualizacion": "Paso BPR con regularización; después paso nutricional con regularización cero. Copias previas y np.add.at por suma en ambos.",
+    "parametros_base_fijados_etapa07": {
+      "factores": 64,
+      "lr": 0.005,
+      "regularizacion": 0.001,
+      "epocas": 40,
+      "batch": 1024,
+      "semilla": 42,
+      "intentos_negativos": 5,
+      "init_std": 0.1,
+      "sesgo_inicial": 0,
+      "init_media": 0
+    },
+    "referencia_bpr_etapa07": {
+      "modelo": "bpr",
+      "parametros": {
+        "lr": 0.005,
+        "regularizacion": 0.001,
+        "factores": 64,
+        "sesgo_item": true,
+        "init_media": 0,
+        "init_std": 0.1,
+        "batch": 1024,
+        "epocas": 40,
+        "semilla": 42,
+        "intentos_negativos": 5,
+        "sesgo_inicial": 0,
+        "beta": 0,
+        "fase": "validacion",
+        "regla": "nDCG@10 descendente; regularización descendente; lr ascendente"
+      },
+      "metricas_base": {
+        "fase": "validacion",
+        "metodo": "bpr",
+        "etiqueta": "BPR",
+        "P@10": 0.06768253968253968,
+        "R@10": 0.05857324759800046,
+        "nDCG@10": 0.07972797463425639,
+        "FSA@10": 9.86247619047619,
+        "WHO@10": 1.7703492063492066,
+        "Cobertura@10": 0.005906593406593406,
+        "n_usuarios": 1575,
+        "n_usuarios_sin_objetivos": 0,
+        "k": 10,
+        "n_objetivos_total": 24179,
+        "min_objetivos_usuario": 2,
+        "max_objetivos_usuario": 171,
+        "n_recomendaciones": 15750,
+        "n_recetas_recomendadas": 43,
+        "n_recetas_catalogo": 7280,
+        "umbral": 0.07574157590254357,
+        "delta": 0.00398639873171282
+      },
+      "delta_bpr_etapa06": 0.00398639873171282,
+      "umbral_ndcg": 0.07574157590254357,
+      "sha256_entradas": {
+        "datos/interacciones_analisis.csv": "6b693436b04d693f41117f57925e078f9c2c57f26377bb3a76d26798dda432e8",
+        "datos/recetas_analisis.csv": "2f60ed6a440714bd230a395470dd3d04fca19ba6f956255869b6062b1f170d34",
+        "datos/origen/manifest.json": "ea1ddbe2a3c549482dc01c6b2ce8326ec826e9e250fb7836393ff85751ebea04",
+        "datos/origen/user2index.txt": "6d871f00905d789ceeaafde213e4d6beaebc8fd55a90b28d75368d3125aa85e1",
+        "datos/origen/course2index.txt": "0ee63a3a085d7e825fbc8634bde2884777523d367f9ebbb831bc938e913835dd"
+      },
+      "sha256_particiones": {
+        "resultados/particiones.csv": "1b5ee939b66a2e86441308ede73c97e7532e42c469385a777cd3478a40393979",
+        "resultados/resumen_particiones.csv": "885f26c2b3f0c862b530fa1f7dcc52cabd8062a62583ac89d345b96d6035225d"
+      },
+      "sha256_modelo_bpr": {
+        "resultados/bpr_train_interno_validacion.npz": "0ffc210e4d844e9e28ecafb00bb7cd56246eb27af171f0b5f699a15984d43530"
+      },
+      "sha256_grilla_bpr": "46a677015ae8ec3b34976c7c575ccc97fc9099ad116d297d4248228e3669dfb1",
+      "sha256_registro_margen06": "17811c6f50abdda3581e927144194923284fd667dac95c510995c79b568940d7"
+    },
+    "seleccion": {
+      "fase": "validacion",
+      "beta": 0.01,
+      "motivo": "mejor_fsa_admisible_desempates_who_ndcg_beta",
+      "regla": "retención nDCG BPR >=0.95; mejora FSA estricta; FSA asc, WHO desc, nDCG desc, beta asc; fallback beta=0"
+    }
+  },
+  "seleccion_nutricional": {
+    "fase": "validacion",
+    "retencion_minima_ndcg": 0.95,
+    "margen_fraccion_ndcg_base": 0.05,
+    "delta": "0.05 * nDCG_base_validacion(modelo)",
+    "lambda_independiente_por_modelo": true,
+    "referencia_beta": "BPR",
+    "factibles": "nDCG_variante >= 0.95 * nDCG_base_validacion",
+    "orden": [
+      "FSA@10_asc",
+      "WHO@10_desc",
+      "nDCG@10_desc",
+      "parametro_asc"
+    ],
+    "exigir_mejora_fsa": true,
+    "sin_mejora_admisible": 0,
+    "ndcg_base_cero": "detener y revisar circuito",
+    "guardar_curvas_completas": "solo validacion",
+    "referencias_fijadas_etapa06": {
+      "fase": "validacion",
+      "bases": {
+        "als": {
+          "fase": "validacion",
+          "metodo": "als",
+          "etiqueta": "ALS",
+          "P@10": 0.05625396825396826,
+          "R@10": 0.05024513797577359,
+          "nDCG@10": 0.06383974887469965,
+          "FSA@10": 9.569015873015873,
+          "WHO@10": 1.9283174603174607,
+          "Cobertura@10": 0.07678571428571429,
+          "n_usuarios": 1575,
+          "n_usuarios_sin_objetivos": 0,
+          "k": 10,
+          "n_objetivos_total": 24179,
+          "min_objetivos_usuario": 2,
+          "max_objetivos_usuario": 171,
+          "n_recomendaciones": 15750,
+          "n_recetas_recomendadas": 559,
+          "n_recetas_catalogo": 7280,
+          "umbral": 0.06064776143096466,
+          "delta": 0.0031919874437349826
+        },
+        "bpr": {
+          "fase": "validacion",
+          "metodo": "bpr",
+          "etiqueta": "BPR",
+          "P@10": 0.06768253968253968,
+          "R@10": 0.05857324759800046,
+          "nDCG@10": 0.07972797463425639,
+          "FSA@10": 9.86247619047619,
+          "WHO@10": 1.7703492063492066,
+          "Cobertura@10": 0.005906593406593406,
+          "n_usuarios": 1575,
+          "n_usuarios_sin_objetivos": 0,
+          "k": 10,
+          "n_objetivos_total": 24179,
+          "min_objetivos_usuario": 2,
+          "max_objetivos_usuario": 171,
+          "n_recomendaciones": 15750,
+          "n_recetas_recomendadas": 43,
+          "n_recetas_catalogo": 7280,
+          "umbral": 0.07574157590254357,
+          "delta": 0.00398639873171282
+        }
+      },
+      "sha256_entradas": {
+        "datos/interacciones_analisis.csv": "6b693436b04d693f41117f57925e078f9c2c57f26377bb3a76d26798dda432e8",
+        "datos/recetas_analisis.csv": "2f60ed6a440714bd230a395470dd3d04fca19ba6f956255869b6062b1f170d34",
+        "datos/origen/manifest.json": "ea1ddbe2a3c549482dc01c6b2ce8326ec826e9e250fb7836393ff85751ebea04",
+        "datos/origen/user2index.txt": "6d871f00905d789ceeaafde213e4d6beaebc8fd55a90b28d75368d3125aa85e1",
+        "datos/origen/course2index.txt": "0ee63a3a085d7e825fbc8634bde2884777523d367f9ebbb831bc938e913835dd"
+      },
+      "sha256_particiones": {
+        "resultados/particiones.csv": "1b5ee939b66a2e86441308ede73c97e7532e42c469385a777cd3478a40393979",
+        "resultados/resumen_particiones.csv": "885f26c2b3f0c862b530fa1f7dcc52cabd8062a62583ac89d345b96d6035225d"
+      },
+      "sha256_modelos": {
+        "resultados/als_train_interno_validacion.npz": "37b3961418c8aa730c2293a6b498c0bb5d555af7e2d645427893b120444a806f",
+        "resultados/bpr_train_interno_validacion.npz": "0ffc210e4d844e9e28ecafb00bb7cd56246eb27af171f0b5f699a15984d43530"
+      },
+      "regla_delta": "0.05 * nDCG_base_validacion; escala absoluta; fijado antes de evaluar lambda"
+    }
+  },
+  "seleccion_pendiente": {
+    "estado": "congelada_antes_de_test",
+    "als": {
+      "factores": 32,
+      "regularizacion": 0.01,
+      "alpha": 10,
+      "iteraciones": 20,
+      "semilla": 42,
+      "fase": "validacion",
+      "regla": "nDCG@10 descendente; factores ascendente; regularización descendente; alpha ascendente"
+    },
+    "bpr": {
+      "lr": 0.005,
+      "regularizacion": 0.001,
+      "factores": 64,
+      "sesgo_item": true,
+      "init_media": 0,
+      "init_std": 0.1,
+      "batch": 1024,
+      "epocas": 40,
+      "semilla": 42,
+      "intentos_negativos": 5,
+      "sesgo_inicial": 0,
+      "beta": 0,
+      "fase": "validacion",
+      "regla": "nDCG@10 descendente; regularización descendente; lr ascendente"
+    },
+    "lambda_als": 0.2,
+    "lambda_bpr": 0.1,
+    "beta_hbpr": 0.01,
+    "ndcg_base_validacion_als": 0.06383974887469965,
+    "ndcg_base_validacion_bpr": 0.07972797463425639,
+    "delta_als": 0.0031919874437349826,
+    "delta_bpr": 0.00398639873171282,
+    "configuracion_congelada": true
+  },
+  "test": {
+    "estado": "configuracion_congelada_ejecucion_explicita_08",
+    "reentrenar": "entrenamiento_exterior",
+    "exigir_configuracion_congelada": true,
+    "mostrar_solo_parametros_seleccionados": true,
+    "seleccionar_por_test": false,
+    "limitacion": "Test ya inspeccionado en experimentacion preliminar; no es un test nunca visto. Analisis motivados por esos resultados son exploratorios.",
+    "resultado": "Consultar registros/evaluacion_test.json y el estado de cola; este archivo permanece inmutable.",
+    "test_preliminar_ya_inspeccionado": true
+  },
+  "metricas": {
+    "principales": [
+      "P@10",
+      "R@10",
+      "nDCG@10",
+      "FSA@10",
+      "WHO@10",
+      "Cobertura@10"
+    ],
+    "precision": "aciertos / 10",
+    "recall": "aciertos / numero_positivos_holdout_usuario",
+    "ndcg": "sum hits_k / log2(k+1), dividido por ideal min(10, n_positivos)",
+    "fsa_who": "media de las diez posiciones por usuario; luego media entre usuarios",
+    "cobertura": "recetas distintas recomendadas / catalogo completo",
+    "guardar": [
+      "recomendaciones",
+      "metricas_por_usuario",
+      "agregados"
+    ]
+  },
+  "estadistica": {
+    "estado": "convenciones_fijadas_08_inferencia_pendiente_09",
+    "delta": "variante - base",
+    "comparaciones": [
+      {
+        "variante": "als_aditivo",
+        "base": "als"
+      },
+      {
+        "variante": "bpr_aditivo",
+        "base": "bpr"
+      },
+      {
+        "variante": "hbpr",
+        "base": "bpr"
+      },
+      {
+        "variante": "als_multiplicativo_fsa",
+        "base": "als"
+      },
+      {
+        "variante": "bpr_multiplicativo_fsa",
+        "base": "bpr"
+      }
+    ],
+    "bootstrap": {
+      "replicas": 2000,
+      "nivel_confianza": 0.95,
+      "semilla": 42,
+      "unidad": "usuarios",
+      "pareado": true,
+      "metricas": [
+        "delta_nDCG@10",
+        "delta_FSA@10"
+      ],
+      "intervalos": "individuales, no simultaneos",
+      "metodo": "percentil_de_medias_pareadas",
+      "bilateral": true,
+      "reemplazo": true,
+      "percentiles": [
+        0.025,
+        0.975
+      ],
+      "metodo_cuantil": "linear",
+      "indices": "Misma matriz de índices de usuarios para todas las comparaciones y métricas; conservar emparejamiento."
+    },
+    "margen": {
+      "dentro": "limite_inferior_delta_ndcg >= -delta_modelo",
+      "fuera": "limite_superior_delta_ndcg < -delta_modelo",
+      "cruza": "inconcluso"
+    },
+    "wilcoxon": {
+      "pareado": true,
+      "metricas": [
+        "nDCG@10",
+        "FSA@10"
+      ],
+      "alternative": "two-sided",
+      "correccion": "Holm",
+      "alfa": 0.05,
+      "familia_maxima": 10,
+      "excluir_identicas_base_parametro_cero": true,
+      "registrar_familia_real": true,
+      "documentar": [
+        "ceros",
+        "empates",
+        "casos_sin_diferencias"
+      ],
+      "zero_method": "wilcox",
+      "method": "asymptotic",
+      "correction": false,
+      "nan_policy": "raise",
+      "alcance_holm": "Familia completa: ambas métricas de todas las comparaciones incluidas.",
+      "sin_diferencias": "Caso degenerado: W=0 y p=1 por convención; documentar y conservar en familia."
+    },
+    "criterio_mejora": "intervalo delta_nDCG dentro del margen Y FSA disminuye con evidencia Wilcoxon-Holm; reportar magnitud e intervalo delta_FSA",
+    "p_no_significativo": "no demuestra equivalencia ni conservacion de relevancia",
+    "familia_prevista_etapa08": [
+      {
+        "variante": "als_aditivo",
+        "base": "als",
+        "parametro": "lambda",
+        "valor": 0.2,
+        "incluir_inferencia": true,
+        "exclusion_exige_identidad_con_base": false,
+        "metricas": [
+          "nDCG@10",
+          "FSA@10"
+        ]
+      },
+      {
+        "variante": "bpr_aditivo",
+        "base": "bpr",
+        "parametro": "lambda",
+        "valor": 0.1,
+        "incluir_inferencia": true,
+        "exclusion_exige_identidad_con_base": false,
+        "metricas": [
+          "nDCG@10",
+          "FSA@10"
+        ]
+      },
+      {
+        "variante": "hbpr",
+        "base": "bpr",
+        "parametro": "beta",
+        "valor": 0.01,
+        "incluir_inferencia": true,
+        "exclusion_exige_identidad_con_base": false,
+        "metricas": [
+          "nDCG@10",
+          "FSA@10"
+        ]
+      },
+      {
+        "variante": "als_multiplicativo_fsa",
+        "base": "als",
+        "parametro": null,
+        "valor": null,
+        "incluir_inferencia": true,
+        "exclusion_exige_identidad_con_base": false,
+        "metricas": [
+          "nDCG@10",
+          "FSA@10"
+        ]
+      },
+      {
+        "variante": "bpr_multiplicativo_fsa",
+        "base": "bpr",
+        "parametro": null,
+        "valor": null,
+        "incluir_inferencia": true,
+        "exclusion_exige_identidad_con_base": false,
+        "metricas": [
+          "nDCG@10",
+          "FSA@10"
+        ]
+      }
+    ],
+    "contrastes_previstos": 10,
+    "convenciones_operativas_08": {
+      "origen": "Decisiones de implementación fijadas antes de test; no son citas literales del plan.",
+      "bootstrap": "Percentiles bilaterales de medias variante-base pareadas; 2000 réplicas, semilla 42, IC 95%.",
+      "wilcoxon": "Bilateral; excluir diferencias cero (wilcox); aproximación asintótica instalada; sin corrección de continuidad; alfa .05 y Holm global.",
+      "scipy_version": "1.17.1",
+      "diferencias": "Valores sin redondear; no elegir contrastes según resultados; IC individuales, no simultáneos."
+    }
+  },
+  "nutricion_completa": {
+    "catalogo_restringido": false,
+    "unidad": "posiciones de las listas emitidas con nutricion_completa_8",
+    "agregacion": "media por usuario con al menos una posicion completa; luego media entre usuarios",
+    "reportar": [
+      "usuarios_incluidos",
+      "usuarios_sin_observaciones",
+      "posiciones_completas",
+      "posiciones_emitidas",
+      "proporcion_completa"
+    ],
+    "diferencias_pareadas": "usuarios con observaciones en ambos metodos; informar cantidad",
+    "sin_observaciones": null,
+    "denominacion": "FSA/WHO entre posiciones con nutricion completa"
+  },
+  "operacion": {
+    "als_cpu": true,
+    "hilos_als": 1,
+    "decision_hilos": "un hilo para ejecucion local reproducible; no forma parte de la grilla",
+    "ejecutar_entrenamiento_en_preparacion": false,
+    "ejecutar_test_en_preparacion": false,
+    "red_en_flujo_normal": false,
+    "entorno_probado": "CPython 3.13.11 Windows x64; implicit 0.7.3; grilla ALS completa en validación; CPU ALS 1 hilo, BLAS 1 hilo; grilla BPR NumPy completa solo validación",
+    "hilos_blas": 1,
+    "decision_hilos_blas": "Un hilo BLAS durante entrenamiento y producto matricial para evitar sobresuscripción; decisión operativa, no parámetro de grilla."
+  },
+  "metodos": {
+    "random": "Random",
+    "most_popular": "Más populares",
+    "mas_saludable": "Más saludable",
+    "als": "ALS",
+    "bpr": "BPR",
+    "als_aditivo": "ALS + aditivo",
+    "bpr_aditivo": "BPR + aditivo",
+    "hbpr": "H-BPR",
+    "als_multiplicativo_fsa": "ALS + multiplicativo FSA",
+    "bpr_multiplicativo_fsa": "BPR + multiplicativo FSA"
+  },
+  "evaluador": {
+    "fase_ejecucion_etapa_03": "validacion",
+    "metodos_ejecutados": [
+      "random",
+      "most_popular",
+      "mas_saludable"
+    ],
+    "test": "solo interfaz; ejecución pendiente de etapa 08",
+    "usuarios": "filas por user_idx ascendente; mapas por índice explícito",
+    "candidatas": "catálogo completo menos vistos del entrenamiento de la fase",
+    "desempate": "score descendente, course_idx ascendente; orden estable exacto",
+    "score_no_finito_en_candidatas": "error con coordenadas; no reemplazar ni ocultar",
+    "usuario_sin_objetivos": "error con user_idx; detener evaluación principal",
+    "agregacion": "media entre usuarios; cobertura global por recetas distintas/catalogo completo",
+    "esquemas": {
+      "recomendaciones": [
+        "fase",
+        "metodo",
+        "user_id",
+        "user_idx",
+        "posicion",
+        "course_id",
+        "course_idx"
+      ],
+      "metricas_por_usuario": [
+        "fase",
+        "metodo",
+        "user_id",
+        "user_idx",
+        "n_objetivos",
+        "P@10",
+        "R@10",
+        "nDCG@10",
+        "FSA@10",
+        "WHO@10"
+      ],
+      "agregado": [
+        "fase",
+        "metodo",
+        "etiqueta",
+        "P@10",
+        "R@10",
+        "nDCG@10",
+        "FSA@10",
+        "WHO@10",
+        "Cobertura@10",
+        "n_usuarios",
+        "n_usuarios_sin_objetivos",
+        "k",
+        "n_objetivos_total",
+        "min_objetivos_usuario",
+        "max_objetivos_usuario",
+        "n_recomendaciones",
+        "n_recetas_recomendadas",
+        "n_recetas_catalogo"
+      ]
+    }
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "etapa": "08_congelamiento_pre_test",
+  "fase": "pre_test",
+  "fecha": "2026-11-04T01:46:21.159771-03:00",
+  "metricas_test_calculadas": false,
+  "sha256_config_congelada": "7a2c625503dd459512428ba3b2259aabe5483da94a899a5dbab104cfe656b980",
+  "sha256_entradas": {
+    "datos/interacciones_analisis.csv": "6b693436b04d693f41117f57925e078f9c2c57f26377bb3a76d26798dda432e8",
+    "datos/recetas_analisis.csv": "2f60ed6a440714bd230a395470dd3d04fca19ba6f956255869b6062b1f170d34",
+    "datos/origen/manifest.json": "ea1ddbe2a3c549482dc01c6b2ce8326ec826e9e250fb7836393ff85751ebea04",
+    "datos/origen/user2index.txt": "6d871f00905d789ceeaafde213e4d6beaebc8fd55a90b28d75368d3125aa85e1",
+    "datos/origen/course2index.txt": "0ee63a3a085d7e825fbc8634bde2884777523d367f9ebbb831bc938e913835dd"
+  },
+  "sha256_particiones": {
+    "resultados/particiones.csv": "1b5ee939b66a2e86441308ede73c97e7532e42c469385a777cd3478a40393979",
+    "resultados/resumen_particiones.csv": "885f26c2b3f0c862b530fa1f7dcc52cabd8062a62583ac89d345b96d6035225d"
+  },
+  "sha256_selecciones_validacion": {
+    "resultados/grilla_als_validacion.csv": "256d2e1f6671825d48a28dc49a58024786156a4ccf0425b1cbc3df27aba9ae4c",
+    "resultados/grilla_bpr_validacion.csv": "46a677015ae8ec3b34976c7c575ccc97fc9099ad116d297d4248228e3669dfb1",
+    "resultados/seleccion_lambda_validacion.csv": "44ecbd44468db4ee1537cc1874fcafdfe18528ce0afad57a0de4083866c26bbc",
+    "resultados/seleccion_beta_validacion.csv": "7c06819a5227dd3a24f1ca910d03036f751a6d22639297c04151e8632833b6ac",
+    "registros/als_validacion.json": "677c2bc94938c172453565392835be64a58e00b05d3741150b4d2f0c65b13a34",
+    "registros/bpr_validacion.json": "1694c9cbcc564180657fca9f1b56f2a1b8ccbdff2b45d7bab93a0a1ee8b53943",
+    "registros/lambda_validacion.json": "17811c6f50abdda3581e927144194923284fd667dac95c510995c79b568940d7",
+    "registros/beta_validacion.json": "c708db53043505489f0b8e2aabc3f203c0942e0eb3551f2d6e9b9a0f299aed7a"
+  },
+  "sha256_codigo": {
+    "funciones_recetas.py": "c1f9eeee2d28f7c240f0d51e09b33be9e500978910c76acf77cadb378392d06b",
+    "evaluacion_test.py": "dd833c70b9fde4d27c0fcd5804c8628ac88a9296382596b69d29fe6c68f2c1ec",
+    "seleccion_lambda.py": "6a4842e17e4074195d858aeb8856a61027fbb3080ae7f08d4f7657d6c39b2f7f",
+    "seleccion_beta.py": "c2289c0b5bb8ab198d5d97e3ac75346e7a0d6db82d2e5ae7eba29b4c5b4ee015",
+    "midterm_recetas_response_2.ipynb": "157f323818ec82e56321d320d2ab3084d82ca86abbc3ef6e6b5ae69a10d65c81"
+  },
+  "versiones": {
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.1",
+    "implicit": "0.7.3",
+    "threadpoolctl": "3.7.0",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0"
+  },
+  "python": "3.13.11",
+  "plataforma": "Windows-11-10.0.26200-SP0",
+  "semilla": 42,
+  "cpu": true,
+  "hilos_als": 1,
+  "hilos_blas": 1,
+  "politicas": {
+    "ranking": {
+      "candidatas": "todo el catalogo no visto en el entrenamiento de la fase",
+      "excluir": [
+        "recetas_vistas",
+        "IDs_invalidos",
+        "duplicados"
+      ],
+      "conservar_objetivos_sin_soporte": true,
+      "puntaje_items_sin_soporte": {
+        "valor": null,
+        "estado": "pendiente_verificacion_por_modelo_en_seleccion; no eliminar objetivos",
+        "baselines": {
+          "random": "score aleatorio reproducible en todo el catálogo",
+          "most_popular": 0,
+          "mas_saludable": "orden exacto FSA ascendente, WHO descendente e índice; no requiere soporte"
+        }
+      },
+      "desempate": [
+        "score_desc",
+        "course_idx_asc"
+      ],
+      "normalizacion": "min-max por usuario sobre candidatas no vistas",
+      "rango_cero": 0,
+      "longitud_obligatoria": 10,
+      "popularidad": "solo entrenamiento de la fase",
+      "prohibir_variables_del_historial_completo": [
+        "review_nums",
+        "aver_rate",
+        "n_interacciones_global"
+      ]
+    },
+    "als_sin_soporte": {
+      "estado": "fijada_antes_de_validacion",
+      "usar_factores_nativos": true,
+      "descripcion": "Puntuar con user_factors @ item_factors.T exactamente como los devuelve implicit, sin excluir ni sobrescribir items sin soporte. Si el factor de un item es cero, su score directo es cero; los empates siguen el desempate ascendente por course_idx.",
+      "observacion": {
+        "primera_combinacion": {
+          "factores": 32,
+          "regularizacion": 0.01,
+          "alpha": 1
+        },
+        "items_sin_soporte": 992,
+        "factores_sin_soporte_exactamente_cero": 992,
+        "scores_sin_soporte_exactamente_cero": 992,
+        "politica": "Puntuar con user_factors @ item_factors.T exactamente como los devuelve implicit, sin excluir ni sobrescribir items sin soporte. Si el factor de un item es cero, su score directo es cero; los empates siguen el desempate ascendente por course_idx.",
+        "hilos_blas_efectivos": [
+          {
+            "internal_api": "openblas",
+            "prefix": "libscipy_openblas",
+            "num_threads": 1
+          },
+          {
+            "internal_api": "openmp",
+            "prefix": "vcomp",
+            "num_threads": 12
+          },
+          {
+            "internal_api": "openblas",
+            "prefix": "libscipy_openblas",
+            "num_threads": 1
+          }
+        ]
+      }
+    },
+    "bpr_sin_soporte": "Fijada antes de evaluar: conservar catálogo completo; los ítems sin positivos pueden ser negativos y actualizar Q/bias; usar scores P@Q.T+bias aprendidos sin restaurar inicialización ni anular scores.",
+    "normalizacion": "Float64 por usuario y solo candidatas booleanas explícitas; vistos no se usan en extremos ni operaciones; rango cero devuelve cero; fase obligatoria, sin valor por defecto.",
+    "muestreo_negativo": "Hasta cinco remuestreos pueden dejar positivos como negativos; conservar y documentar, no corregir sin registrar cambio y actualizar resultados.",
+    "rng_hbpr": "Una sola default_rng(42) por corrida. Para beta>0, r.random(lote) nutricional después del paso BPR consume números que desplazan sorteos futuros de negativos/permutaciones frente a beta=0. Beta=0 no toma sorteos nutricionales. Se medirán hashes entre variantes positivas antes de afirmar igualdad."
+  },
+  "familia_prevista": [
+    {
+      "variante": "als_aditivo",
+      "base": "als",
+      "parametro": "lambda",
+      "valor": 0.2,
+      "incluir_inferencia": true,
+      "exclusion_exige_identidad_con_base": false,
+      "metricas": [
+        "nDCG@10",
+        "FSA@10"
+      ]
+    },
+    {
+      "variante": "bpr_aditivo",
+      "base": "bpr",
+      "parametro": "lambda",
+      "valor": 0.1,
+      "incluir_inferencia": true,
+      "exclusion_exige_identidad_con_base": false,
+      "metricas": [
+        "nDCG@10",
+        "FSA@10"
+      ]
+    },
+    {
+      "variante": "hbpr",
+      "base": "bpr",
+      "parametro": "beta",
+      "valor": 0.01,
+      "incluir_inferencia": true,
+      "exclusion_exige_identidad_con_base": false,
+      "metricas": [
+        "nDCG@10",
+        "FSA@10"
+      ]
+    },
+    {
+      "variante": "als_multiplicativo_fsa",
+      "base": "als",
+      "parametro": null,
+      "valor": null,
+      "incluir_inferencia": true,
+      "exclusion_exige_identidad_con_base": false,
+      "metricas": [
+        "nDCG@10",
+        "FSA@10"
+      ]
+    },
+    {
+      "variante": "bpr_multiplicativo_fsa",
+      "base": "bpr",
+      "parametro": null,
+      "valor": null,
+      "incluir_inferencia": true,
+      "exclusion_exige_identidad_con_base": false,
+      "metricas": [
+        "nDCG@10",
+        "FSA@10"
+      ]
+    }
+  ],
+  "convenciones_estadisticas": {
+    "estado": "convenciones_fijadas_08_inferencia_pendiente_09",
+    "delta": "variante - base",
+    "comparaciones": [
+      {
+        "variante": "als_aditivo",
+        "base": "als"
+      },
+      {
+        "variante": "bpr_aditivo",
+        "base": "bpr"
+      },
+      {
+        "variante": "hbpr",
+        "base": "bpr"
+      },
+      {
+        "variante": "als_multiplicativo_fsa",
+        "base": "als"
+      },
+      {
+        "variante": "bpr_multiplicativo_fsa",
+        "base": "bpr"
+      }
+    ],
+    "bootstrap": {
+      "replicas": 2000,
+      "nivel_confianza": 0.95,
+      "semilla": 42,
+      "unidad": "usuarios",
+      "pareado": true,
+      "metricas": [
+        "delta_nDCG@10",
+        "delta_FSA@10"
+      ],
+      "intervalos": "individuales, no simultaneos",
+      "metodo": "percentil_de_medias_pareadas",
+      "bilateral": true,
+      "reemplazo": true,
+      "percentiles": [
+        0.025,
+        0.975
+      ],
+      "metodo_cuantil": "linear",
+      "indices": "Misma matriz de índices de usuarios para todas las comparaciones y métricas; conservar emparejamiento."
+    },
+    "margen": {
+      "dentro": "limite_inferior_delta_ndcg >= -delta_modelo",
+      "fuera": "limite_superior_delta_ndcg < -delta_modelo",
+      "cruza": "inconcluso"
+    },
+    "wilcoxon": {
+      "pareado": true,
+      "metricas": [
+        "nDCG@10",
+        "FSA@10"
+      ],
+      "alternative": "two-sided",
+      "correccion": "Holm",
+      "alfa": 0.05,
+      "familia_maxima": 10,
+      "excluir_identicas_base_parametro_cero": true,
+      "registrar_familia_real": true,
+      "documentar": [
+        "ceros",
+        "empates",
+        "casos_sin_diferencias"
+      ],
+      "zero_method": "wilcox",
+      "method": "asymptotic",
+      "correction": false,
+      "nan_policy": "raise",
+      "alcance_holm": "Familia completa: ambas métricas de todas las comparaciones incluidas.",
+      "sin_diferencias": "Caso degenerado: W=0 y p=1 por convención; documentar y conservar en familia."
+    },
+    "criterio_mejora": "intervalo delta_nDCG dentro del margen Y FSA disminuye con evidencia Wilcoxon-Holm; reportar magnitud e intervalo delta_FSA",
+    "p_no_significativo": "no demuestra equivalencia ni conservacion de relevancia",
+    "familia_prevista_etapa08": [
+      {
+        "variante": "als_aditivo",
+        "base": "als",
+        "parametro": "lambda",
+        "valor": 0.2,
+        "incluir_inferencia": true,
+        "exclusion_exige_identidad_con_base": false,
+        "metricas": [
+          "nDCG@10",
+          "FSA@10"
+        ]
+      },
+      {
+        "variante": "bpr_aditivo",
+        "base": "bpr",
+        "parametro": "lambda",
+        "valor": 0.1,
+        "incluir_inferencia": true,
+        "exclusion_exige_identidad_con_base": false,
+        "metricas": [
+          "nDCG@10",
+          "FSA@10"
+        ]
+      },
+      {
+        "variante": "hbpr",
+        "base": "bpr",
+        "parametro": "beta",
+        "valor": 0.01,
+        "incluir_inferencia": true,
+        "exclusion_exige_identidad_con_base": false,
+        "metricas": [
+          "nDCG@10",
+          "FSA@10"
+        ]
+      },
+      {
+        "variante": "als_multiplicativo_fsa",
+        "base": "als",
+        "parametro": null,
+        "valor": null,
+        "incluir_inferencia": true,
+        "exclusion_exige_identidad_con_base": false,
+        "metricas": [
+          "nDCG@10",
+          "FSA@10"
+        ]
+      },
+      {
+        "variante": "bpr_multiplicativo_fsa",
+        "base": "bpr",
+        "parametro": null,
+        "valor": null,
+        "incluir_inferencia": true,
+        "exclusion_exige_identidad_con_base": false,
+        "metricas": [
+          "nDCG@10",
+          "FSA@10"
+        ]
+      }
+    ],
+    "contrastes_previstos": 10,
+    "convenciones_operativas_08": {
+      "origen": "Decisiones de implementación fijadas antes de test; no son citas literales del plan.",
+      "bootstrap": "Percentiles bilaterales de medias variante-base pareadas; 2000 réplicas, semilla 42, IC 95%.",
+      "wilcoxon": "Bilateral; excluir diferencias cero (wilcox); aproximación asintótica instalada; sin corrección de continuidad; alfa .05 y Holm global.",
+      "scipy_version": "1.17.1",
+      "diferencias": "Valores sin redondear; no elegir contrastes según resultados; IC individuales, no simultáneos."
+    }
+  },
+  "limitacion_test": "Test ya inspeccionado en experimentacion preliminar; no es un test nunca visto. Analisis motivados por esos resultados son exploratorios."
+}

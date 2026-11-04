@@ -1,0 +1,1904 @@
+{
+  "etapa": "05_seleccion_bpr_validacion",
+  "estado": "completa",
+  "fase": "validacion",
+  "fecha": "2026-11-04T01:00:11.561593-03:00",
+  "commit": "8bd7d7d7effb505be4a7d2074b28abad802fe0f7",
+  "python": "3.13.11",
+  "versiones": {
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "scipy": "1.17.1",
+    "threadpoolctl": "3.7.0"
+  },
+  "sha256_config_antes": "bc8cd06891063282726b950eb3afb87a04d4eaf3f749bb92bd09d77205624c07",
+  "sha256_config_cierre": "f066d05258e591b4128c517cd8ccc56a6dfcfa08153a5ed8e6aed2c399a45fd9",
+  "sha256_entradas": {
+    "datos/interacciones_analisis.csv": "6b693436b04d693f41117f57925e078f9c2c57f26377bb3a76d26798dda432e8",
+    "datos/recetas_analisis.csv": "2f60ed6a440714bd230a395470dd3d04fca19ba6f956255869b6062b1f170d34",
+    "datos/origen/manifest.json": "ea1ddbe2a3c549482dc01c6b2ce8326ec826e9e250fb7836393ff85751ebea04",
+    "datos/origen/user2index.txt": "6d871f00905d789ceeaafde213e4d6beaebc8fd55a90b28d75368d3125aa85e1",
+    "datos/origen/course2index.txt": "0ee63a3a085d7e825fbc8634bde2884777523d367f9ebbb831bc938e913835dd"
+  },
+  "sha256_particiones": {
+    "resultados/particiones.csv": "1b5ee939b66a2e86441308ede73c97e7532e42c469385a777cd3478a40393979",
+    "resultados/resumen_particiones.csv": "885f26c2b3f0c862b530fa1f7dcc52cabd8062a62583ac89d345b96d6035225d"
+  },
+  "sha256_codigo": {
+    "funciones_recetas.py": "0f9f6b2dd6561ccd46ca0ad2acbc0b6a0f5bd596d96e3aade11c05ab24485778",
+    "comprobaciones_bpr.py": "61a5338b8a167217bc8181a86d145087baec2f14ce5195e78564552356de50cb",
+    "midterm_recetas_response_2.ipynb": "50470ed76886ccc85308262260b742d15516f1fa561cc724e60ac2280059d677"
+  },
+  "sha256_artefactos": {
+    "resultados/grilla_bpr_validacion.csv": "46a677015ae8ec3b34976c7c575ccc97fc9099ad116d297d4248228e3669dfb1",
+    "resultados/bpr_train_interno_validacion.npz": "0ffc210e4d844e9e28ecafb00bb7cd56246eb27af171f0b5f699a15984d43530",
+    "resultados/metricas_bpr_validacion_por_usuario.csv": "a54ccf5770fd7a1284d11367ce6089072cdea212324564cb2a1cbc694544e55e",
+    "resultados/recomendaciones_bpr_validacion.csv": "8e3f56dffb17bfbc32327ba8667aaff06ef3a21a9b2c962180408e858b8522b2"
+  },
+  "sha256_revision_previa": "e1fd3640005d82ef669f80e0dd3c260d55265dc2cb584cb828df022ec115f812",
+  "comprobaciones_previas": {
+    "estado": "verificado",
+    "tipo": "ejemplos numéricos pequeños; no corrida experimental",
+    "diferencia_antes": 0.03500000000000001,
+    "diferencia_despues": 0.036106559529673066,
+    "comprobaciones": [
+      "Un paso sin regularización y lr=0.001 aumenta s(u,i)-s(u,j).",
+      "Índices repetidos, roles cruzados e i=j acumulan la suma de gradientes desde parámetros previos, incluidos sesgos.",
+      "Extracción inicial más cinco remuestreos: residuales conservados y contados.",
+      "Semilla fija reproduce factores, sesgos e incidencias; beta=0 no usa h ni objetivos añadidos al contexto.",
+      "Se rechaza un historial que incluye pares ajenos a train.",
+      "Sigmoide estable ante diferencia de score de gran magnitud; sin clipping."
+    ]
+  },
+  "corridas": [
+    {
+      "lr": 0.005,
+      "regularizacion": 0.001,
+      "sha256_inicializacion": {
+        "P": "56bd6d610560c967a610da0d96e37a495227973c9a44e989b4272e80a7737c41",
+        "Q": "9b22a087295f53bd3af504780d0b0e9b8a854628627dd7af3c6da16bded6e553",
+        "bias": "a6a750c8f82c3f0acedf79cf0a6e5bc5ab24176bb0948b3f93c4925ab5bc0f62"
+      },
+      "incidencias": {
+        "pares": 3869360,
+        "coincidencias_iniciales": 56701,
+        "extracciones_remuestreo": 58301,
+        "coincidencias_residuales": 0,
+        "items_sin_soporte": 992,
+        "negativos_sin_soporte": 536582,
+        "items_sin_soporte_muestreados": 992,
+        "items_sin_soporte_factor_modificado": 992,
+        "items_sin_soporte_sesgo_modificado": 992
+      },
+      "muestreo_por_epoca": [
+        {
+          "epoca": 1,
+          "pares": 96734,
+          "coincidencias_iniciales": 1405,
+          "extracciones_remuestreo": 1449,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 2,
+          "pares": 96734,
+          "coincidencias_iniciales": 1355,
+          "extracciones_remuestreo": 1413,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 3,
+          "pares": 96734,
+          "coincidencias_iniciales": 1451,
+          "extracciones_remuestreo": 1495,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 4,
+          "pares": 96734,
+          "coincidencias_iniciales": 1333,
+          "extracciones_remuestreo": 1373,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 5,
+          "pares": 96734,
+          "coincidencias_iniciales": 1493,
+          "extracciones_remuestreo": 1526,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 6,
+          "pares": 96734,
+          "coincidencias_iniciales": 1475,
+          "extracciones_remuestreo": 1508,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 7,
+          "pares": 96734,
+          "coincidencias_iniciales": 1434,
+          "extracciones_remuestreo": 1466,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 8,
+          "pares": 96734,
+          "coincidencias_iniciales": 1391,
+          "extracciones_remuestreo": 1428,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 9,
+          "pares": 96734,
+          "coincidencias_iniciales": 1361,
+          "extracciones_remuestreo": 1398,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 10,
+          "pares": 96734,
+          "coincidencias_iniciales": 1371,
+          "extracciones_remuestreo": 1404,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 11,
+          "pares": 96734,
+          "coincidencias_iniciales": 1386,
+          "extracciones_remuestreo": 1423,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 12,
+          "pares": 96734,
+          "coincidencias_iniciales": 1473,
+          "extracciones_remuestreo": 1521,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 13,
+          "pares": 96734,
+          "coincidencias_iniciales": 1450,
+          "extracciones_remuestreo": 1486,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 14,
+          "pares": 96734,
+          "coincidencias_iniciales": 1401,
+          "extracciones_remuestreo": 1449,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 15,
+          "pares": 96734,
+          "coincidencias_iniciales": 1405,
+          "extracciones_remuestreo": 1445,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 16,
+          "pares": 96734,
+          "coincidencias_iniciales": 1375,
+          "extracciones_remuestreo": 1421,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 17,
+          "pares": 96734,
+          "coincidencias_iniciales": 1452,
+          "extracciones_remuestreo": 1499,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 18,
+          "pares": 96734,
+          "coincidencias_iniciales": 1431,
+          "extracciones_remuestreo": 1481,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 19,
+          "pares": 96734,
+          "coincidencias_iniciales": 1432,
+          "extracciones_remuestreo": 1469,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 20,
+          "pares": 96734,
+          "coincidencias_iniciales": 1381,
+          "extracciones_remuestreo": 1411,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 21,
+          "pares": 96734,
+          "coincidencias_iniciales": 1452,
+          "extracciones_remuestreo": 1497,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 22,
+          "pares": 96734,
+          "coincidencias_iniciales": 1432,
+          "extracciones_remuestreo": 1460,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 23,
+          "pares": 96734,
+          "coincidencias_iniciales": 1382,
+          "extracciones_remuestreo": 1417,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 24,
+          "pares": 96734,
+          "coincidencias_iniciales": 1470,
+          "extracciones_remuestreo": 1516,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 25,
+          "pares": 96734,
+          "coincidencias_iniciales": 1492,
+          "extracciones_remuestreo": 1530,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 26,
+          "pares": 96734,
+          "coincidencias_iniciales": 1422,
+          "extracciones_remuestreo": 1459,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 27,
+          "pares": 96734,
+          "coincidencias_iniciales": 1408,
+          "extracciones_remuestreo": 1444,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 28,
+          "pares": 96734,
+          "coincidencias_iniciales": 1489,
+          "extracciones_remuestreo": 1530,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 29,
+          "pares": 96734,
+          "coincidencias_iniciales": 1402,
+          "extracciones_remuestreo": 1438,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 30,
+          "pares": 96734,
+          "coincidencias_iniciales": 1392,
+          "extracciones_remuestreo": 1432,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 31,
+          "pares": 96734,
+          "coincidencias_iniciales": 1433,
+          "extracciones_remuestreo": 1471,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 32,
+          "pares": 96734,
+          "coincidencias_iniciales": 1494,
+          "extracciones_remuestreo": 1528,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 33,
+          "pares": 96734,
+          "coincidencias_iniciales": 1369,
+          "extracciones_remuestreo": 1400,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 34,
+          "pares": 96734,
+          "coincidencias_iniciales": 1414,
+          "extracciones_remuestreo": 1472,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 35,
+          "pares": 96734,
+          "coincidencias_iniciales": 1418,
+          "extracciones_remuestreo": 1457,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 36,
+          "pares": 96734,
+          "coincidencias_iniciales": 1327,
+          "extracciones_remuestreo": 1376,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 37,
+          "pares": 96734,
+          "coincidencias_iniciales": 1405,
+          "extracciones_remuestreo": 1455,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 38,
+          "pares": 96734,
+          "coincidencias_iniciales": 1465,
+          "extracciones_remuestreo": 1507,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 39,
+          "pares": 96734,
+          "coincidencias_iniciales": 1420,
+          "extracciones_remuestreo": 1452,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 40,
+          "pares": 96734,
+          "coincidencias_iniciales": 1360,
+          "extracciones_remuestreo": 1395,
+          "coincidencias_residuales": 0
+        }
+      ]
+    },
+    {
+      "lr": 0.005,
+      "regularizacion": 0.01,
+      "sha256_inicializacion": {
+        "P": "56bd6d610560c967a610da0d96e37a495227973c9a44e989b4272e80a7737c41",
+        "Q": "9b22a087295f53bd3af504780d0b0e9b8a854628627dd7af3c6da16bded6e553",
+        "bias": "a6a750c8f82c3f0acedf79cf0a6e5bc5ab24176bb0948b3f93c4925ab5bc0f62"
+      },
+      "incidencias": {
+        "pares": 3869360,
+        "coincidencias_iniciales": 56701,
+        "extracciones_remuestreo": 58301,
+        "coincidencias_residuales": 0,
+        "items_sin_soporte": 992,
+        "negativos_sin_soporte": 536582,
+        "items_sin_soporte_muestreados": 992,
+        "items_sin_soporte_factor_modificado": 992,
+        "items_sin_soporte_sesgo_modificado": 992
+      },
+      "muestreo_por_epoca": [
+        {
+          "epoca": 1,
+          "pares": 96734,
+          "coincidencias_iniciales": 1405,
+          "extracciones_remuestreo": 1449,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 2,
+          "pares": 96734,
+          "coincidencias_iniciales": 1355,
+          "extracciones_remuestreo": 1413,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 3,
+          "pares": 96734,
+          "coincidencias_iniciales": 1451,
+          "extracciones_remuestreo": 1495,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 4,
+          "pares": 96734,
+          "coincidencias_iniciales": 1333,
+          "extracciones_remuestreo": 1373,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 5,
+          "pares": 96734,
+          "coincidencias_iniciales": 1493,
+          "extracciones_remuestreo": 1526,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 6,
+          "pares": 96734,
+          "coincidencias_iniciales": 1475,
+          "extracciones_remuestreo": 1508,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 7,
+          "pares": 96734,
+          "coincidencias_iniciales": 1434,
+          "extracciones_remuestreo": 1466,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 8,
+          "pares": 96734,
+          "coincidencias_iniciales": 1391,
+          "extracciones_remuestreo": 1428,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 9,
+          "pares": 96734,
+          "coincidencias_iniciales": 1361,
+          "extracciones_remuestreo": 1398,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 10,
+          "pares": 96734,
+          "coincidencias_iniciales": 1371,
+          "extracciones_remuestreo": 1404,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 11,
+          "pares": 96734,
+          "coincidencias_iniciales": 1386,
+          "extracciones_remuestreo": 1423,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 12,
+          "pares": 96734,
+          "coincidencias_iniciales": 1473,
+          "extracciones_remuestreo": 1521,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 13,
+          "pares": 96734,
+          "coincidencias_iniciales": 1450,
+          "extracciones_remuestreo": 1486,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 14,
+          "pares": 96734,
+          "coincidencias_iniciales": 1401,
+          "extracciones_remuestreo": 1449,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 15,
+          "pares": 96734,
+          "coincidencias_iniciales": 1405,
+          "extracciones_remuestreo": 1445,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 16,
+          "pares": 96734,
+          "coincidencias_iniciales": 1375,
+          "extracciones_remuestreo": 1421,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 17,
+          "pares": 96734,
+          "coincidencias_iniciales": 1452,
+          "extracciones_remuestreo": 1499,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 18,
+          "pares": 96734,
+          "coincidencias_iniciales": 1431,
+          "extracciones_remuestreo": 1481,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 19,
+          "pares": 96734,
+          "coincidencias_iniciales": 1432,
+          "extracciones_remuestreo": 1469,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 20,
+          "pares": 96734,
+          "coincidencias_iniciales": 1381,
+          "extracciones_remuestreo": 1411,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 21,
+          "pares": 96734,
+          "coincidencias_iniciales": 1452,
+          "extracciones_remuestreo": 1497,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 22,
+          "pares": 96734,
+          "coincidencias_iniciales": 1432,
+          "extracciones_remuestreo": 1460,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 23,
+          "pares": 96734,
+          "coincidencias_iniciales": 1382,
+          "extracciones_remuestreo": 1417,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 24,
+          "pares": 96734,
+          "coincidencias_iniciales": 1470,
+          "extracciones_remuestreo": 1516,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 25,
+          "pares": 96734,
+          "coincidencias_iniciales": 1492,
+          "extracciones_remuestreo": 1530,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 26,
+          "pares": 96734,
+          "coincidencias_iniciales": 1422,
+          "extracciones_remuestreo": 1459,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 27,
+          "pares": 96734,
+          "coincidencias_iniciales": 1408,
+          "extracciones_remuestreo": 1444,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 28,
+          "pares": 96734,
+          "coincidencias_iniciales": 1489,
+          "extracciones_remuestreo": 1530,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 29,
+          "pares": 96734,
+          "coincidencias_iniciales": 1402,
+          "extracciones_remuestreo": 1438,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 30,
+          "pares": 96734,
+          "coincidencias_iniciales": 1392,
+          "extracciones_remuestreo": 1432,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 31,
+          "pares": 96734,
+          "coincidencias_iniciales": 1433,
+          "extracciones_remuestreo": 1471,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 32,
+          "pares": 96734,
+          "coincidencias_iniciales": 1494,
+          "extracciones_remuestreo": 1528,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 33,
+          "pares": 96734,
+          "coincidencias_iniciales": 1369,
+          "extracciones_remuestreo": 1400,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 34,
+          "pares": 96734,
+          "coincidencias_iniciales": 1414,
+          "extracciones_remuestreo": 1472,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 35,
+          "pares": 96734,
+          "coincidencias_iniciales": 1418,
+          "extracciones_remuestreo": 1457,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 36,
+          "pares": 96734,
+          "coincidencias_iniciales": 1327,
+          "extracciones_remuestreo": 1376,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 37,
+          "pares": 96734,
+          "coincidencias_iniciales": 1405,
+          "extracciones_remuestreo": 1455,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 38,
+          "pares": 96734,
+          "coincidencias_iniciales": 1465,
+          "extracciones_remuestreo": 1507,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 39,
+          "pares": 96734,
+          "coincidencias_iniciales": 1420,
+          "extracciones_remuestreo": 1452,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 40,
+          "pares": 96734,
+          "coincidencias_iniciales": 1360,
+          "extracciones_remuestreo": 1395,
+          "coincidencias_residuales": 0
+        }
+      ]
+    },
+    {
+      "lr": 0.01,
+      "regularizacion": 0.001,
+      "sha256_inicializacion": {
+        "P": "56bd6d610560c967a610da0d96e37a495227973c9a44e989b4272e80a7737c41",
+        "Q": "9b22a087295f53bd3af504780d0b0e9b8a854628627dd7af3c6da16bded6e553",
+        "bias": "a6a750c8f82c3f0acedf79cf0a6e5bc5ab24176bb0948b3f93c4925ab5bc0f62"
+      },
+      "incidencias": {
+        "pares": 3869360,
+        "coincidencias_iniciales": 56701,
+        "extracciones_remuestreo": 58301,
+        "coincidencias_residuales": 0,
+        "items_sin_soporte": 992,
+        "negativos_sin_soporte": 536582,
+        "items_sin_soporte_muestreados": 992,
+        "items_sin_soporte_factor_modificado": 992,
+        "items_sin_soporte_sesgo_modificado": 992
+      },
+      "muestreo_por_epoca": [
+        {
+          "epoca": 1,
+          "pares": 96734,
+          "coincidencias_iniciales": 1405,
+          "extracciones_remuestreo": 1449,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 2,
+          "pares": 96734,
+          "coincidencias_iniciales": 1355,
+          "extracciones_remuestreo": 1413,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 3,
+          "pares": 96734,
+          "coincidencias_iniciales": 1451,
+          "extracciones_remuestreo": 1495,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 4,
+          "pares": 96734,
+          "coincidencias_iniciales": 1333,
+          "extracciones_remuestreo": 1373,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 5,
+          "pares": 96734,
+          "coincidencias_iniciales": 1493,
+          "extracciones_remuestreo": 1526,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 6,
+          "pares": 96734,
+          "coincidencias_iniciales": 1475,
+          "extracciones_remuestreo": 1508,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 7,
+          "pares": 96734,
+          "coincidencias_iniciales": 1434,
+          "extracciones_remuestreo": 1466,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 8,
+          "pares": 96734,
+          "coincidencias_iniciales": 1391,
+          "extracciones_remuestreo": 1428,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 9,
+          "pares": 96734,
+          "coincidencias_iniciales": 1361,
+          "extracciones_remuestreo": 1398,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 10,
+          "pares": 96734,
+          "coincidencias_iniciales": 1371,
+          "extracciones_remuestreo": 1404,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 11,
+          "pares": 96734,
+          "coincidencias_iniciales": 1386,
+          "extracciones_remuestreo": 1423,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 12,
+          "pares": 96734,
+          "coincidencias_iniciales": 1473,
+          "extracciones_remuestreo": 1521,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 13,
+          "pares": 96734,
+          "coincidencias_iniciales": 1450,
+          "extracciones_remuestreo": 1486,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 14,
+          "pares": 96734,
+          "coincidencias_iniciales": 1401,
+          "extracciones_remuestreo": 1449,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 15,
+          "pares": 96734,
+          "coincidencias_iniciales": 1405,
+          "extracciones_remuestreo": 1445,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 16,
+          "pares": 96734,
+          "coincidencias_iniciales": 1375,
+          "extracciones_remuestreo": 1421,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 17,
+          "pares": 96734,
+          "coincidencias_iniciales": 1452,
+          "extracciones_remuestreo": 1499,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 18,
+          "pares": 96734,
+          "coincidencias_iniciales": 1431,
+          "extracciones_remuestreo": 1481,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 19,
+          "pares": 96734,
+          "coincidencias_iniciales": 1432,
+          "extracciones_remuestreo": 1469,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 20,
+          "pares": 96734,
+          "coincidencias_iniciales": 1381,
+          "extracciones_remuestreo": 1411,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 21,
+          "pares": 96734,
+          "coincidencias_iniciales": 1452,
+          "extracciones_remuestreo": 1497,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 22,
+          "pares": 96734,
+          "coincidencias_iniciales": 1432,
+          "extracciones_remuestreo": 1460,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 23,
+          "pares": 96734,
+          "coincidencias_iniciales": 1382,
+          "extracciones_remuestreo": 1417,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 24,
+          "pares": 96734,
+          "coincidencias_iniciales": 1470,
+          "extracciones_remuestreo": 1516,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 25,
+          "pares": 96734,
+          "coincidencias_iniciales": 1492,
+          "extracciones_remuestreo": 1530,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 26,
+          "pares": 96734,
+          "coincidencias_iniciales": 1422,
+          "extracciones_remuestreo": 1459,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 27,
+          "pares": 96734,
+          "coincidencias_iniciales": 1408,
+          "extracciones_remuestreo": 1444,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 28,
+          "pares": 96734,
+          "coincidencias_iniciales": 1489,
+          "extracciones_remuestreo": 1530,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 29,
+          "pares": 96734,
+          "coincidencias_iniciales": 1402,
+          "extracciones_remuestreo": 1438,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 30,
+          "pares": 96734,
+          "coincidencias_iniciales": 1392,
+          "extracciones_remuestreo": 1432,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 31,
+          "pares": 96734,
+          "coincidencias_iniciales": 1433,
+          "extracciones_remuestreo": 1471,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 32,
+          "pares": 96734,
+          "coincidencias_iniciales": 1494,
+          "extracciones_remuestreo": 1528,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 33,
+          "pares": 96734,
+          "coincidencias_iniciales": 1369,
+          "extracciones_remuestreo": 1400,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 34,
+          "pares": 96734,
+          "coincidencias_iniciales": 1414,
+          "extracciones_remuestreo": 1472,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 35,
+          "pares": 96734,
+          "coincidencias_iniciales": 1418,
+          "extracciones_remuestreo": 1457,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 36,
+          "pares": 96734,
+          "coincidencias_iniciales": 1327,
+          "extracciones_remuestreo": 1376,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 37,
+          "pares": 96734,
+          "coincidencias_iniciales": 1405,
+          "extracciones_remuestreo": 1455,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 38,
+          "pares": 96734,
+          "coincidencias_iniciales": 1465,
+          "extracciones_remuestreo": 1507,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 39,
+          "pares": 96734,
+          "coincidencias_iniciales": 1420,
+          "extracciones_remuestreo": 1452,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 40,
+          "pares": 96734,
+          "coincidencias_iniciales": 1360,
+          "extracciones_remuestreo": 1395,
+          "coincidencias_residuales": 0
+        }
+      ]
+    },
+    {
+      "lr": 0.01,
+      "regularizacion": 0.01,
+      "sha256_inicializacion": {
+        "P": "56bd6d610560c967a610da0d96e37a495227973c9a44e989b4272e80a7737c41",
+        "Q": "9b22a087295f53bd3af504780d0b0e9b8a854628627dd7af3c6da16bded6e553",
+        "bias": "a6a750c8f82c3f0acedf79cf0a6e5bc5ab24176bb0948b3f93c4925ab5bc0f62"
+      },
+      "incidencias": {
+        "pares": 3869360,
+        "coincidencias_iniciales": 56701,
+        "extracciones_remuestreo": 58301,
+        "coincidencias_residuales": 0,
+        "items_sin_soporte": 992,
+        "negativos_sin_soporte": 536582,
+        "items_sin_soporte_muestreados": 992,
+        "items_sin_soporte_factor_modificado": 992,
+        "items_sin_soporte_sesgo_modificado": 992
+      },
+      "muestreo_por_epoca": [
+        {
+          "epoca": 1,
+          "pares": 96734,
+          "coincidencias_iniciales": 1405,
+          "extracciones_remuestreo": 1449,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 2,
+          "pares": 96734,
+          "coincidencias_iniciales": 1355,
+          "extracciones_remuestreo": 1413,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 3,
+          "pares": 96734,
+          "coincidencias_iniciales": 1451,
+          "extracciones_remuestreo": 1495,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 4,
+          "pares": 96734,
+          "coincidencias_iniciales": 1333,
+          "extracciones_remuestreo": 1373,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 5,
+          "pares": 96734,
+          "coincidencias_iniciales": 1493,
+          "extracciones_remuestreo": 1526,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 6,
+          "pares": 96734,
+          "coincidencias_iniciales": 1475,
+          "extracciones_remuestreo": 1508,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 7,
+          "pares": 96734,
+          "coincidencias_iniciales": 1434,
+          "extracciones_remuestreo": 1466,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 8,
+          "pares": 96734,
+          "coincidencias_iniciales": 1391,
+          "extracciones_remuestreo": 1428,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 9,
+          "pares": 96734,
+          "coincidencias_iniciales": 1361,
+          "extracciones_remuestreo": 1398,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 10,
+          "pares": 96734,
+          "coincidencias_iniciales": 1371,
+          "extracciones_remuestreo": 1404,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 11,
+          "pares": 96734,
+          "coincidencias_iniciales": 1386,
+          "extracciones_remuestreo": 1423,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 12,
+          "pares": 96734,
+          "coincidencias_iniciales": 1473,
+          "extracciones_remuestreo": 1521,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 13,
+          "pares": 96734,
+          "coincidencias_iniciales": 1450,
+          "extracciones_remuestreo": 1486,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 14,
+          "pares": 96734,
+          "coincidencias_iniciales": 1401,
+          "extracciones_remuestreo": 1449,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 15,
+          "pares": 96734,
+          "coincidencias_iniciales": 1405,
+          "extracciones_remuestreo": 1445,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 16,
+          "pares": 96734,
+          "coincidencias_iniciales": 1375,
+          "extracciones_remuestreo": 1421,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 17,
+          "pares": 96734,
+          "coincidencias_iniciales": 1452,
+          "extracciones_remuestreo": 1499,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 18,
+          "pares": 96734,
+          "coincidencias_iniciales": 1431,
+          "extracciones_remuestreo": 1481,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 19,
+          "pares": 96734,
+          "coincidencias_iniciales": 1432,
+          "extracciones_remuestreo": 1469,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 20,
+          "pares": 96734,
+          "coincidencias_iniciales": 1381,
+          "extracciones_remuestreo": 1411,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 21,
+          "pares": 96734,
+          "coincidencias_iniciales": 1452,
+          "extracciones_remuestreo": 1497,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 22,
+          "pares": 96734,
+          "coincidencias_iniciales": 1432,
+          "extracciones_remuestreo": 1460,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 23,
+          "pares": 96734,
+          "coincidencias_iniciales": 1382,
+          "extracciones_remuestreo": 1417,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 24,
+          "pares": 96734,
+          "coincidencias_iniciales": 1470,
+          "extracciones_remuestreo": 1516,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 25,
+          "pares": 96734,
+          "coincidencias_iniciales": 1492,
+          "extracciones_remuestreo": 1530,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 26,
+          "pares": 96734,
+          "coincidencias_iniciales": 1422,
+          "extracciones_remuestreo": 1459,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 27,
+          "pares": 96734,
+          "coincidencias_iniciales": 1408,
+          "extracciones_remuestreo": 1444,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 28,
+          "pares": 96734,
+          "coincidencias_iniciales": 1489,
+          "extracciones_remuestreo": 1530,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 29,
+          "pares": 96734,
+          "coincidencias_iniciales": 1402,
+          "extracciones_remuestreo": 1438,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 30,
+          "pares": 96734,
+          "coincidencias_iniciales": 1392,
+          "extracciones_remuestreo": 1432,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 31,
+          "pares": 96734,
+          "coincidencias_iniciales": 1433,
+          "extracciones_remuestreo": 1471,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 32,
+          "pares": 96734,
+          "coincidencias_iniciales": 1494,
+          "extracciones_remuestreo": 1528,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 33,
+          "pares": 96734,
+          "coincidencias_iniciales": 1369,
+          "extracciones_remuestreo": 1400,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 34,
+          "pares": 96734,
+          "coincidencias_iniciales": 1414,
+          "extracciones_remuestreo": 1472,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 35,
+          "pares": 96734,
+          "coincidencias_iniciales": 1418,
+          "extracciones_remuestreo": 1457,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 36,
+          "pares": 96734,
+          "coincidencias_iniciales": 1327,
+          "extracciones_remuestreo": 1376,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 37,
+          "pares": 96734,
+          "coincidencias_iniciales": 1405,
+          "extracciones_remuestreo": 1455,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 38,
+          "pares": 96734,
+          "coincidencias_iniciales": 1465,
+          "extracciones_remuestreo": 1507,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 39,
+          "pares": 96734,
+          "coincidencias_iniciales": 1420,
+          "extracciones_remuestreo": 1452,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 40,
+          "pares": 96734,
+          "coincidencias_iniciales": 1360,
+          "extracciones_remuestreo": 1395,
+          "coincidencias_residuales": 0
+        }
+      ]
+    },
+    {
+      "lr": 0.05,
+      "regularizacion": 0.001,
+      "sha256_inicializacion": {
+        "P": "56bd6d610560c967a610da0d96e37a495227973c9a44e989b4272e80a7737c41",
+        "Q": "9b22a087295f53bd3af504780d0b0e9b8a854628627dd7af3c6da16bded6e553",
+        "bias": "a6a750c8f82c3f0acedf79cf0a6e5bc5ab24176bb0948b3f93c4925ab5bc0f62"
+      },
+      "incidencias": {
+        "pares": 3869360,
+        "coincidencias_iniciales": 56701,
+        "extracciones_remuestreo": 58301,
+        "coincidencias_residuales": 0,
+        "items_sin_soporte": 992,
+        "negativos_sin_soporte": 536582,
+        "items_sin_soporte_muestreados": 992,
+        "items_sin_soporte_factor_modificado": 992,
+        "items_sin_soporte_sesgo_modificado": 992
+      },
+      "muestreo_por_epoca": [
+        {
+          "epoca": 1,
+          "pares": 96734,
+          "coincidencias_iniciales": 1405,
+          "extracciones_remuestreo": 1449,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 2,
+          "pares": 96734,
+          "coincidencias_iniciales": 1355,
+          "extracciones_remuestreo": 1413,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 3,
+          "pares": 96734,
+          "coincidencias_iniciales": 1451,
+          "extracciones_remuestreo": 1495,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 4,
+          "pares": 96734,
+          "coincidencias_iniciales": 1333,
+          "extracciones_remuestreo": 1373,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 5,
+          "pares": 96734,
+          "coincidencias_iniciales": 1493,
+          "extracciones_remuestreo": 1526,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 6,
+          "pares": 96734,
+          "coincidencias_iniciales": 1475,
+          "extracciones_remuestreo": 1508,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 7,
+          "pares": 96734,
+          "coincidencias_iniciales": 1434,
+          "extracciones_remuestreo": 1466,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 8,
+          "pares": 96734,
+          "coincidencias_iniciales": 1391,
+          "extracciones_remuestreo": 1428,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 9,
+          "pares": 96734,
+          "coincidencias_iniciales": 1361,
+          "extracciones_remuestreo": 1398,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 10,
+          "pares": 96734,
+          "coincidencias_iniciales": 1371,
+          "extracciones_remuestreo": 1404,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 11,
+          "pares": 96734,
+          "coincidencias_iniciales": 1386,
+          "extracciones_remuestreo": 1423,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 12,
+          "pares": 96734,
+          "coincidencias_iniciales": 1473,
+          "extracciones_remuestreo": 1521,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 13,
+          "pares": 96734,
+          "coincidencias_iniciales": 1450,
+          "extracciones_remuestreo": 1486,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 14,
+          "pares": 96734,
+          "coincidencias_iniciales": 1401,
+          "extracciones_remuestreo": 1449,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 15,
+          "pares": 96734,
+          "coincidencias_iniciales": 1405,
+          "extracciones_remuestreo": 1445,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 16,
+          "pares": 96734,
+          "coincidencias_iniciales": 1375,
+          "extracciones_remuestreo": 1421,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 17,
+          "pares": 96734,
+          "coincidencias_iniciales": 1452,
+          "extracciones_remuestreo": 1499,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 18,
+          "pares": 96734,
+          "coincidencias_iniciales": 1431,
+          "extracciones_remuestreo": 1481,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 19,
+          "pares": 96734,
+          "coincidencias_iniciales": 1432,
+          "extracciones_remuestreo": 1469,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 20,
+          "pares": 96734,
+          "coincidencias_iniciales": 1381,
+          "extracciones_remuestreo": 1411,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 21,
+          "pares": 96734,
+          "coincidencias_iniciales": 1452,
+          "extracciones_remuestreo": 1497,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 22,
+          "pares": 96734,
+          "coincidencias_iniciales": 1432,
+          "extracciones_remuestreo": 1460,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 23,
+          "pares": 96734,
+          "coincidencias_iniciales": 1382,
+          "extracciones_remuestreo": 1417,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 24,
+          "pares": 96734,
+          "coincidencias_iniciales": 1470,
+          "extracciones_remuestreo": 1516,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 25,
+          "pares": 96734,
+          "coincidencias_iniciales": 1492,
+          "extracciones_remuestreo": 1530,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 26,
+          "pares": 96734,
+          "coincidencias_iniciales": 1422,
+          "extracciones_remuestreo": 1459,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 27,
+          "pares": 96734,
+          "coincidencias_iniciales": 1408,
+          "extracciones_remuestreo": 1444,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 28,
+          "pares": 96734,
+          "coincidencias_iniciales": 1489,
+          "extracciones_remuestreo": 1530,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 29,
+          "pares": 96734,
+          "coincidencias_iniciales": 1402,
+          "extracciones_remuestreo": 1438,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 30,
+          "pares": 96734,
+          "coincidencias_iniciales": 1392,
+          "extracciones_remuestreo": 1432,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 31,
+          "pares": 96734,
+          "coincidencias_iniciales": 1433,
+          "extracciones_remuestreo": 1471,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 32,
+          "pares": 96734,
+          "coincidencias_iniciales": 1494,
+          "extracciones_remuestreo": 1528,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 33,
+          "pares": 96734,
+          "coincidencias_iniciales": 1369,
+          "extracciones_remuestreo": 1400,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 34,
+          "pares": 96734,
+          "coincidencias_iniciales": 1414,
+          "extracciones_remuestreo": 1472,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 35,
+          "pares": 96734,
+          "coincidencias_iniciales": 1418,
+          "extracciones_remuestreo": 1457,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 36,
+          "pares": 96734,
+          "coincidencias_iniciales": 1327,
+          "extracciones_remuestreo": 1376,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 37,
+          "pares": 96734,
+          "coincidencias_iniciales": 1405,
+          "extracciones_remuestreo": 1455,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 38,
+          "pares": 96734,
+          "coincidencias_iniciales": 1465,
+          "extracciones_remuestreo": 1507,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 39,
+          "pares": 96734,
+          "coincidencias_iniciales": 1420,
+          "extracciones_remuestreo": 1452,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 40,
+          "pares": 96734,
+          "coincidencias_iniciales": 1360,
+          "extracciones_remuestreo": 1395,
+          "coincidencias_residuales": 0
+        }
+      ]
+    },
+    {
+      "lr": 0.05,
+      "regularizacion": 0.01,
+      "sha256_inicializacion": {
+        "P": "56bd6d610560c967a610da0d96e37a495227973c9a44e989b4272e80a7737c41",
+        "Q": "9b22a087295f53bd3af504780d0b0e9b8a854628627dd7af3c6da16bded6e553",
+        "bias": "a6a750c8f82c3f0acedf79cf0a6e5bc5ab24176bb0948b3f93c4925ab5bc0f62"
+      },
+      "incidencias": {
+        "pares": 3869360,
+        "coincidencias_iniciales": 56701,
+        "extracciones_remuestreo": 58301,
+        "coincidencias_residuales": 0,
+        "items_sin_soporte": 992,
+        "negativos_sin_soporte": 536582,
+        "items_sin_soporte_muestreados": 992,
+        "items_sin_soporte_factor_modificado": 992,
+        "items_sin_soporte_sesgo_modificado": 992
+      },
+      "muestreo_por_epoca": [
+        {
+          "epoca": 1,
+          "pares": 96734,
+          "coincidencias_iniciales": 1405,
+          "extracciones_remuestreo": 1449,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 2,
+          "pares": 96734,
+          "coincidencias_iniciales": 1355,
+          "extracciones_remuestreo": 1413,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 3,
+          "pares": 96734,
+          "coincidencias_iniciales": 1451,
+          "extracciones_remuestreo": 1495,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 4,
+          "pares": 96734,
+          "coincidencias_iniciales": 1333,
+          "extracciones_remuestreo": 1373,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 5,
+          "pares": 96734,
+          "coincidencias_iniciales": 1493,
+          "extracciones_remuestreo": 1526,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 6,
+          "pares": 96734,
+          "coincidencias_iniciales": 1475,
+          "extracciones_remuestreo": 1508,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 7,
+          "pares": 96734,
+          "coincidencias_iniciales": 1434,
+          "extracciones_remuestreo": 1466,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 8,
+          "pares": 96734,
+          "coincidencias_iniciales": 1391,
+          "extracciones_remuestreo": 1428,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 9,
+          "pares": 96734,
+          "coincidencias_iniciales": 1361,
+          "extracciones_remuestreo": 1398,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 10,
+          "pares": 96734,
+          "coincidencias_iniciales": 1371,
+          "extracciones_remuestreo": 1404,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 11,
+          "pares": 96734,
+          "coincidencias_iniciales": 1386,
+          "extracciones_remuestreo": 1423,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 12,
+          "pares": 96734,
+          "coincidencias_iniciales": 1473,
+          "extracciones_remuestreo": 1521,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 13,
+          "pares": 96734,
+          "coincidencias_iniciales": 1450,
+          "extracciones_remuestreo": 1486,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 14,
+          "pares": 96734,
+          "coincidencias_iniciales": 1401,
+          "extracciones_remuestreo": 1449,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 15,
+          "pares": 96734,
+          "coincidencias_iniciales": 1405,
+          "extracciones_remuestreo": 1445,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 16,
+          "pares": 96734,
+          "coincidencias_iniciales": 1375,
+          "extracciones_remuestreo": 1421,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 17,
+          "pares": 96734,
+          "coincidencias_iniciales": 1452,
+          "extracciones_remuestreo": 1499,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 18,
+          "pares": 96734,
+          "coincidencias_iniciales": 1431,
+          "extracciones_remuestreo": 1481,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 19,
+          "pares": 96734,
+          "coincidencias_iniciales": 1432,
+          "extracciones_remuestreo": 1469,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 20,
+          "pares": 96734,
+          "coincidencias_iniciales": 1381,
+          "extracciones_remuestreo": 1411,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 21,
+          "pares": 96734,
+          "coincidencias_iniciales": 1452,
+          "extracciones_remuestreo": 1497,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 22,
+          "pares": 96734,
+          "coincidencias_iniciales": 1432,
+          "extracciones_remuestreo": 1460,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 23,
+          "pares": 96734,
+          "coincidencias_iniciales": 1382,
+          "extracciones_remuestreo": 1417,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 24,
+          "pares": 96734,
+          "coincidencias_iniciales": 1470,
+          "extracciones_remuestreo": 1516,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 25,
+          "pares": 96734,
+          "coincidencias_iniciales": 1492,
+          "extracciones_remuestreo": 1530,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 26,
+          "pares": 96734,
+          "coincidencias_iniciales": 1422,
+          "extracciones_remuestreo": 1459,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 27,
+          "pares": 96734,
+          "coincidencias_iniciales": 1408,
+          "extracciones_remuestreo": 1444,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 28,
+          "pares": 96734,
+          "coincidencias_iniciales": 1489,
+          "extracciones_remuestreo": 1530,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 29,
+          "pares": 96734,
+          "coincidencias_iniciales": 1402,
+          "extracciones_remuestreo": 1438,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 30,
+          "pares": 96734,
+          "coincidencias_iniciales": 1392,
+          "extracciones_remuestreo": 1432,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 31,
+          "pares": 96734,
+          "coincidencias_iniciales": 1433,
+          "extracciones_remuestreo": 1471,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 32,
+          "pares": 96734,
+          "coincidencias_iniciales": 1494,
+          "extracciones_remuestreo": 1528,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 33,
+          "pares": 96734,
+          "coincidencias_iniciales": 1369,
+          "extracciones_remuestreo": 1400,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 34,
+          "pares": 96734,
+          "coincidencias_iniciales": 1414,
+          "extracciones_remuestreo": 1472,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 35,
+          "pares": 96734,
+          "coincidencias_iniciales": 1418,
+          "extracciones_remuestreo": 1457,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 36,
+          "pares": 96734,
+          "coincidencias_iniciales": 1327,
+          "extracciones_remuestreo": 1376,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 37,
+          "pares": 96734,
+          "coincidencias_iniciales": 1405,
+          "extracciones_remuestreo": 1455,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 38,
+          "pares": 96734,
+          "coincidencias_iniciales": 1465,
+          "extracciones_remuestreo": 1507,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 39,
+          "pares": 96734,
+          "coincidencias_iniciales": 1420,
+          "extracciones_remuestreo": 1452,
+          "coincidencias_residuales": 0
+        },
+        {
+          "epoca": 40,
+          "pares": 96734,
+          "coincidencias_iniciales": 1360,
+          "extracciones_remuestreo": 1395,
+          "coincidencias_residuales": 0
+        }
+      ]
+    }
+  ],
+  "seleccion": {
+    "lr": 0.005,
+    "regularizacion": 0.001,
+    "factores": 64,
+    "sesgo_item": true,
+    "init_media": 0,
+    "init_std": 0.1,
+    "batch": 1024,
+    "epocas": 40,
+    "semilla": 42,
+    "intentos_negativos": 5,
+    "sesgo_inicial": 0,
+    "beta": 0,
+    "fase": "validacion",
+    "regla": "nDCG@10 descendente; regularización descendente; lr ascendente"
+  },
+  "ndcg_base_validacion": 0.07972797463425639,
+  "tiempo_segundos_total": 88.85384219999833,
+  "modelo_forma": {
+    "P": [
+      1575,
+      64
+    ],
+    "Q": [
+      7280,
+      64
+    ],
+    "bias": [
+      7280
+    ]
+  },
+  "hilos_blas_puntuacion": 1,
+  "politica_sin_soporte": "Fijada antes de evaluar: conservar catálogo completo; los ítems sin positivos pueden ser negativos y actualizar Q/bias; usar scores P@Q.T+bias aprendidos sin restaurar inicialización ni anular scores.",
+  "beta": 0,
+  "h_bpr_entrenado": false,
+  "test_ejecutado": false,
+  "fallos": []
+}

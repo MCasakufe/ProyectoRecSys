@@ -1,0 +1,85 @@
+{
+  "etapa": "03_evaluador_baselines",
+  "estado": "ejecutado_solo_validacion",
+  "ejemplo_aritmetico": {
+    "estado": "verificado",
+    "tipo": "ejemplo aritmético; no experimento ni resultado de modelos",
+    "forma_ejemplo": [
+      3,
+      14
+    ],
+    "ndcg_esperado": [
+      0.9197207891481876,
+      0.431733884398313,
+      0
+    ],
+    "cobertura_esperada": 0.7857142857142857,
+    "comprobaciones": [
+      "empate en puesto diez: menor índice",
+      "exclusión de vistos con score alto",
+      "diez índices distintos y válidos",
+      "P/R/nDCG manuales con aciertos en posiciones diferentes y cero aciertos",
+      "IDCG con menos de diez objetivos",
+      "FSA/WHO manuales por lista y media entre usuarios",
+      "cobertura global 11/14, distinta de la individual 10/14",
+      "población y denominadores explícitos",
+      "IDs alineados con mapas barajados y posiciones 1–10",
+      "IDCG limitado a diez cuando hay trece objetivos",
+      "usuario sin objetivos en constructor",
+      "usuario sin objetivos antes de dividir/indexar",
+      "score candidato no finito: nan",
+      "score candidato no finito: inf",
+      "score candidato no finito: -inf",
+      "un score no finito en vistos excluidos no contamina candidatas",
+      "receta duplicada rechazada",
+      "receta vista rechazada",
+      "índice inválido rechazado",
+      "lista corta rechazada",
+      "menos de diez candidatas rechazado",
+      "scores sin acceso a objetivos",
+      "Random repetible con semilla 42 y user_idx estable",
+      "popularidad solo de entrenamiento; sin soporte recibe cero, no se elimina",
+      "orden saludable exacto FSA/WHO/índice",
+      "diez identificadores estables"
+    ]
+  },
+  "sha256_entradas": {
+    "datos/interacciones_analisis.csv": "6b693436b04d693f41117f57925e078f9c2c57f26377bb3a76d26798dda432e8",
+    "datos/recetas_analisis.csv": "2f60ed6a440714bd230a395470dd3d04fca19ba6f956255869b6062b1f170d34",
+    "datos/origen/manifest.json": "ea1ddbe2a3c549482dc01c6b2ce8326ec826e9e250fb7836393ff85751ebea04",
+    "datos/origen/user2index.txt": "6d871f00905d789ceeaafde213e4d6beaebc8fd55a90b28d75368d3125aa85e1",
+    "datos/origen/course2index.txt": "0ee63a3a085d7e825fbc8634bde2884777523d367f9ebbb831bc938e913835dd"
+  },
+  "sha256_particiones": {
+    "resultados/particiones.csv": "1b5ee939b66a2e86441308ede73c97e7532e42c469385a777cd3478a40393979",
+    "resultados/resumen_particiones.csv": "885f26c2b3f0c862b530fa1f7dcc52cabd8062a62583ac89d345b96d6035225d"
+  },
+  "sha256_artefactos": {
+    "resultados/baselines_validacion.csv": "ff77a13a3dbcf95ced31c5793636abd5d5683260451cb2c5a9ca2f4f66ec5da3",
+    "resultados/metricas_baselines_validacion_por_usuario.csv": "865f222c1ef32c6c79b90b8206e929b82936213c9fcddbe23ac647fd5bd4984c",
+    "resultados/recomendaciones_baselines_validacion.csv": "9a0f9cc7f2c21c1eca83d0be08c7fc823fc5b99cf937084661b8513e83b1cdb6"
+  },
+  "poblacion_por_metodo": {
+    "usuarios": 1575,
+    "objetivos": 24179,
+    "posiciones_emitidas": 15750,
+    "catalogo": 7280
+  },
+  "metodos_ejecutados": [
+    "random",
+    "most_popular",
+    "mas_saludable"
+  ],
+  "filas_exportadas": {
+    "baselines_validacion": 3,
+    "metricas_baselines_validacion": 4725,
+    "recomendaciones_baselines_validacion": 47250
+  },
+  "random_repite_listas_semilla_42": true,
+  "scores_sin_objetivos": true,
+  "items_sin_soporte_conservados": 992,
+  "objetivos_sin_soporte_conservados": 597,
+  "filtro_nutricion_completa": false,
+  "evaluacion_test_ejecutada": false,
+  "entrenamiento_als_bpr_hbpr_ejecutado": false
+}

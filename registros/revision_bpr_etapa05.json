@@ -1,0 +1,27 @@
+{
+  "etapa": "05",
+  "fecha": "2026-11-04T00:52:42.142887-03:00",
+  "momento": "antes de modificar BPR y antes de las seis corridas",
+  "sha256_codigo_previo": "f01b14aa9cfcf5ed3c29802dc67e2e133a57c456d056166b32bab0dac9234ef3",
+  "sha256_plan_leido": "6ff1556727c350df191ad7612b7f93ffee169dc8fc3d4d313926b064e94df7e1",
+  "hallazgo": "La segunda actualización de bias regularizaba bias[j] después de modificar bias[i]; cuando un ítem participa en ambos roles en el lote se usaba un sesgo parcialmente actualizado. P/Q ya usaban copias previas y np.add.at.",
+  "correccion": "Tomar copias bi/bj previas y acumular todos los incrementos con np.add.at. Mantener suma por lote, signos, regularización por participante y sesgo inicial cero. Corrección de implementación para cumplir 05; no se reutilizan resultados BPR preliminares.",
+  "muestreo": "Uniforme inicial del catálogo y hasta cinco remuestreos solo contra positivos train_interno; conservar y contar colisiones residuales. Sin cambios al algoritmo.",
+  "politica_sin_soporte": "Conservar todo el catálogo; ítems sin positivos pueden muestrearse como negativos y actualizar Q/bias. Puntuar P@Q.T+bias nativos, sin restaurar inicialización ni anular scores.",
+  "extension_nutricional": "beta=0; rama compartida existente desactivada; no entrenar H-BPR.",
+  "corridas_bpr_locales_previas": [],
+  "comprobacion_previa": {
+    "estado": "verificado",
+    "tipo": "ejemplos numéricos pequeños; no corrida experimental",
+    "diferencia_antes": 0.03500000000000001,
+    "diferencia_despues": 0.036106559529673066,
+    "comprobaciones": [
+      "Un paso sin regularización y lr=0.001 aumenta s(u,i)-s(u,j).",
+      "Índices repetidos, roles cruzados e i=j acumulan la suma de gradientes desde parámetros previos, incluidos sesgos.",
+      "Extracción inicial más cinco remuestreos: residuales conservados y contados.",
+      "Semilla fija reproduce factores, sesgos e incidencias; beta=0 no usa h ni objetivos añadidos al contexto.",
+      "Se rechaza un historial que incluye pares ajenos a train.",
+      "Sigmoide estable ante diferencia de score de gran magnitud; sin clipping."
+    ]
+  }
+}

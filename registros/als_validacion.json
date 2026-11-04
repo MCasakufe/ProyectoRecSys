@@ -1,0 +1,109 @@
+{
+  "etapa": "04_seleccion_als_validacion",
+  "estado": "completa",
+  "fase": "validacion",
+  "commit_datos": "8bd7d7d7effb505be4a7d2074b28abad802fe0f7",
+  "sha256_config_final": "d5e90167a72aa3e6b3c903b0fe3a2bcb2ffbec75f7bb1180da227ac068a4d594",
+  "sha256_artefactos": {
+    "resultados/grilla_als_validacion.csv": "256d2e1f6671825d48a28dc49a58024786156a4ccf0425b1cbc3df27aba9ae4c",
+    "resultados/als_train_interno_validacion.npz": "37b3961418c8aa730c2293a6b498c0bb5d555af7e2d645427893b120444a806f"
+  },
+  "sha256_entradas_y_split": {
+    "datos/interacciones_analisis.csv": "6b693436b04d693f41117f57925e078f9c2c57f26377bb3a76d26798dda432e8",
+    "datos/recetas_analisis.csv": "2f60ed6a440714bd230a395470dd3d04fca19ba6f956255869b6062b1f170d34",
+    "datos/origen/manifest.json": "ea1ddbe2a3c549482dc01c6b2ce8326ec826e9e250fb7836393ff85751ebea04",
+    "datos/origen/user2index.txt": "6d871f00905d789ceeaafde213e4d6beaebc8fd55a90b28d75368d3125aa85e1",
+    "datos/origen/course2index.txt": "0ee63a3a085d7e825fbc8634bde2884777523d367f9ebbb831bc938e913835dd",
+    "resultados/particiones.csv": "1b5ee939b66a2e86441308ede73c97e7532e42c469385a777cd3478a40393979",
+    "resultados/resumen_particiones.csv": "885f26c2b3f0c862b530fa1f7dcc52cabd8062a62583ac89d345b96d6035225d"
+  },
+  "sha256_codigo": {
+    "funciones_recetas.py": "f01b14aa9cfcf5ed3c29802dc67e2e133a57c456d056166b32bab0dac9234ef3",
+    "midterm_recetas_response_2.ipynb": "2d4fb6c1ada869f26247e3b1c352f3ebde158c1b0f408f15879d633a9164e35f"
+  },
+  "versiones": {
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "scipy": "1.17.1",
+    "implicit": "0.7.3",
+    "threadpoolctl": "3.7.0"
+  },
+  "api_implicit": {
+    "entrada_fit": "CSR: filas usuarios, columnas recetas",
+    "factores": {
+      "user_factors": [
+        1575,
+        32
+      ],
+      "item_factors": [
+        7280,
+        32
+      ]
+    },
+    "alpha_aplicaciones": 1,
+    "uso_gpu": false,
+    "hilos_als": 1,
+    "hilos_blas": 1,
+    "hilos_blas_antes_de_limitar": [
+      {
+        "internal_api": "openblas",
+        "prefix": "libscipy_openblas",
+        "num_threads": 12
+      },
+      {
+        "internal_api": "openmp",
+        "prefix": "vcomp",
+        "num_threads": 12
+      },
+      {
+        "internal_api": "openblas",
+        "prefix": "libscipy_openblas",
+        "num_threads": 12
+      }
+    ]
+  },
+  "politica_items_sin_soporte": {
+    "primera_combinacion": {
+      "factores": 32,
+      "regularizacion": 0.01,
+      "alpha": 1
+    },
+    "items_sin_soporte": 992,
+    "factores_sin_soporte_exactamente_cero": 992,
+    "scores_sin_soporte_exactamente_cero": 992,
+    "politica": "Puntuar con user_factors @ item_factors.T exactamente como los devuelve implicit, sin excluir ni sobrescribir items sin soporte. Si el factor de un item es cero, su score directo es cero; los empates siguen el desempate ascendente por course_idx.",
+    "hilos_blas_efectivos": [
+      {
+        "internal_api": "openblas",
+        "prefix": "libscipy_openblas",
+        "num_threads": 1
+      },
+      {
+        "internal_api": "openmp",
+        "prefix": "vcomp",
+        "num_threads": 12
+      },
+      {
+        "internal_api": "openblas",
+        "prefix": "libscipy_openblas",
+        "num_threads": 1
+      }
+    ]
+  },
+  "combinaciones": 12,
+  "tiempo_segundos_total": 32.15567720004765,
+  "ganador": {
+    "factores": 32,
+    "regularizacion": 0.01,
+    "alpha": 10,
+    "iteraciones": 20,
+    "semilla": 42,
+    "nDCG@10": 0.06383974887469965,
+    "segundos_entrenamiento": 1.0906700000050478,
+    "segundos_evaluacion": 1.2292279999965103,
+    "segundos_total": 2.3694095000100788
+  },
+  "ndcg_base_cero": false,
+  "test_ejecutado": false,
+  "fallos": []
+}

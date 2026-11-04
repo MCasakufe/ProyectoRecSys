@@ -1,0 +1,148 @@
+{
+  "repository": "https://github.com/WUT-IDEA/MealRecPlus",
+  "commit": "8bd7d7d7effb505be4a7d2074b28abad802fe0f7",
+  "downloaded_at_utc": "2026-10-06T05:58:53.593404+00:00",
+  "dataset": "MealRec+H",
+  "files": [
+    {
+      "path": "course_category.txt",
+      "source_path": "MealRec+/MealRec+H/course_category.txt",
+      "url": "https://raw.githubusercontent.com/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/MealRec%2B/MealRec%2BH/course_category.txt",
+      "bytes": 69264,
+      "sha256": "c2f9fcf27d567333b51db07e293f681dd1596ed02baceb51e415584e963a8e48"
+    },
+    {
+      "path": "healthiness/course_fsa.txt",
+      "source_path": "MealRec+/MealRec+H/healthiness/course_fsa.txt",
+      "url": "https://raw.githubusercontent.com/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/MealRec%2B/MealRec%2BH/healthiness/course_fsa.txt",
+      "bytes": 18039,
+      "sha256": "86fe737c8d017686932898759fbb45dc8fc46232f1b500d3b5ad5e70c488f697"
+    },
+    {
+      "path": "healthiness/course_who.txt",
+      "source_path": "MealRec+/MealRec+H/healthiness/course_who.txt",
+      "url": "https://raw.githubusercontent.com/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/MealRec%2B/MealRec%2BH/healthiness/course_who.txt",
+      "bytes": 14560,
+      "sha256": "b91841ffe61f549dbec5a8bdb04d8330ce0a915eec0e3d91695310b9c2e3e5ff"
+    },
+    {
+      "path": "healthiness/meal_fsa.txt",
+      "source_path": "MealRec+/MealRec+H/healthiness/meal_fsa.txt",
+      "url": "https://raw.githubusercontent.com/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/MealRec%2B/MealRec%2BH/healthiness/meal_fsa.txt",
+      "bytes": 51620,
+      "sha256": "c01193c21e1b5a07fcf8bf75c6dd4a973e611bca91d3185938acf57f84425f28"
+    },
+    {
+      "path": "healthiness/meal_who.txt",
+      "source_path": "MealRec+/MealRec+H/healthiness/meal_who.txt",
+      "url": "https://raw.githubusercontent.com/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/MealRec%2B/MealRec%2BH/healthiness/meal_who.txt",
+      "bytes": 53220,
+      "sha256": "c77ea94cd2b0f412e01187a8ca723e0d1451b71dce71bd37f5e767c5000e7bda"
+    },
+    {
+      "path": "healthiness/user_fsa.txt",
+      "source_path": "MealRec+/MealRec+H/healthiness/user_fsa.txt",
+      "url": "https://raw.githubusercontent.com/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/MealRec%2B/MealRec%2BH/healthiness/user_fsa.txt",
+      "bytes": 24518,
+      "sha256": "b2a8e73342b34a47d6496dd512415d7ad1c8fcf70ea5498fe4ed6592b3eff636"
+    },
+    {
+      "path": "healthiness/user_who.txt",
+      "source_path": "MealRec+/MealRec+H/healthiness/user_who.txt",
+      "url": "https://raw.githubusercontent.com/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/MealRec%2B/MealRec%2BH/healthiness/user_who.txt",
+      "bytes": 25996,
+      "sha256": "d7022d4e575bb5a1d2124fb9897295f972f8cef4dcdabef71794968ca6985f48"
+    },
+    {
+      "path": "meal_course.txt",
+      "source_path": "MealRec+/MealRec+H/meal_course.txt",
+      "url": "https://raw.githubusercontent.com/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/MealRec%2B/MealRec%2BH/meal_course.txt",
+      "bytes": 100287,
+      "sha256": "d629c2a8d5e95a608e0a83ffed046f43eb3487c3c61fa067f8a992d65384a6fe"
+    },
+    {
+      "path": "meta_data/DateNote.txt",
+      "source_path": "MealRec+/MealRec+H/meta_data/DateNote.txt",
+      "url": "https://raw.githubusercontent.com/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/MealRec%2B/MealRec%2BH/meta_data/DateNote.txt",
+      "bytes": 271,
+      "sha256": "20e2c41d460d692b9e06882bccd289c885736c4304bc6461a389f5a86d7e9e45"
+    },
+    {
+      "path": "meta_data/course.zip",
+      "source_path": "MealRec+/MealRec+H/meta_data/course.zip",
+      "url": "https://media.githubusercontent.com/media/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/MealRec%2B/MealRec%2BH/meta_data/course.zip",
+      "bytes": 195052658,
+      "sha256": "00f10920166e21bbf2a581c835027cc413c7bc96c79053e4a8cfe0774dbff7ce"
+    },
+    {
+      "path": "meta_data/course2index.txt",
+      "source_path": "MealRec+/MealRec+H/meta_data/course2index.txt",
+      "url": "https://raw.githubusercontent.com/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/MealRec%2B/MealRec%2BH/meta_data/course2index.txt",
+      "bytes": 80565,
+      "sha256": "0ee63a3a085d7e825fbc8634bde2884777523d367f9ebbb831bc938e913835dd"
+    },
+    {
+      "path": "meta_data/user2index.txt",
+      "source_path": "MealRec+/MealRec+H/meta_data/user2index.txt",
+      "url": "https://raw.githubusercontent.com/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/MealRec%2B/MealRec%2BH/meta_data/user2index.txt",
+      "bytes": 18841,
+      "sha256": "6d871f00905d789ceeaafde213e4d6beaebc8fd55a90b28d75368d3125aa85e1"
+    },
+    {
+      "path": "meta_data/user_course.zip",
+      "source_path": "MealRec+/MealRec+H/meta_data/user_course.zip",
+      "url": "https://media.githubusercontent.com/media/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/MealRec%2B/MealRec%2BH/meta_data/user_course.zip",
+      "bytes": 1880922,
+      "sha256": "661892a6c73ad03dec66b74d8d92ddfb87cef3a6150ab0bfd178ae178c8e62e7"
+    },
+    {
+      "path": "user_course.txt",
+      "source_path": "MealRec+/MealRec+H/user_course.txt",
+      "url": "https://raw.githubusercontent.com/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/MealRec%2B/MealRec%2BH/user_course.txt",
+      "bytes": 1287430,
+      "sha256": "05433944d431045d0b904a12da87c378e70d4b6c9ddb72d7f6d4bb0a837ccc21"
+    },
+    {
+      "path": "user_meal_test.txt",
+      "source_path": "MealRec+/MealRec+H/user_meal_test.txt",
+      "url": "https://raw.githubusercontent.com/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/MealRec%2B/MealRec%2BH/user_meal_test.txt",
+      "bytes": 39806,
+      "sha256": "946070f62fe4c06d19ff45fcecab2b0b755067700ed5c3fc4db437cfafd9e79e"
+    },
+    {
+      "path": "user_meal_train.txt",
+      "source_path": "MealRec+/MealRec+H/user_meal_train.txt",
+      "url": "https://raw.githubusercontent.com/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/MealRec%2B/MealRec%2BH/user_meal_train.txt",
+      "bytes": 318480,
+      "sha256": "1fa4763f443c7e2714dd84efbe4955a109a333c163dbbd15890c6e88cfa22c15"
+    },
+    {
+      "path": "user_meal_tune.txt",
+      "source_path": "MealRec+/MealRec+H/user_meal_tune.txt",
+      "url": "https://raw.githubusercontent.com/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/MealRec%2B/MealRec%2BH/user_meal_tune.txt",
+      "bytes": 39857,
+      "sha256": "b340c168ac70bd997cd4fdabdde1f0e336f09130422c34da0f74daf239dfd5f2"
+    },
+    {
+      "path": "fuente/data_load.py",
+      "source_path": "MealRec+/data_load.py",
+      "url": "https://raw.githubusercontent.com/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/MealRec%2B/data_load.py",
+      "bytes": 8659,
+      "sha256": "d0ca109c9d04ad7d24a717a4057ea1e271e10a87b375267787c88a1664ec2fd8"
+    },
+    {
+      "path": "fuente/README.md",
+      "source_path": "README.md",
+      "url": "https://raw.githubusercontent.com/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/README.md",
+      "bytes": 3225,
+      "sha256": "354dae9abb5a7103b4e4c457a661206ca827164c5a30cadda1187a3ee7bb6aa0"
+    },
+    {
+      "path": "fuente/healthiness_eval.py",
+      "source_path": "healthiness_eval.py",
+      "url": "https://raw.githubusercontent.com/WUT-IDEA/MealRecPlus/8bd7d7d7effb505be4a7d2074b28abad802fe0f7/healthiness_eval.py",
+      "bytes": 5962,
+      "sha256": "93373e1a216d406e895af66fed8ace5fa2b5d821e4dc41ead4dfe589c974e1c1"
+    }
+  ]
+}

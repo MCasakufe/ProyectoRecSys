@@ -1,0 +1,169 @@
+{
+  "etapa": "11_evidencia_descriptiva",
+  "estado": "completa",
+  "fecha": "2026-11-04T07:40:30.875449-03:00",
+  "sha256_fuentes_y_salidas_previas": {
+    "datos/interacciones_analisis.csv": "6b693436b04d693f41117f57925e078f9c2c57f26377bb3a76d26798dda432e8",
+    "datos/recetas_analisis.csv": "2f60ed6a440714bd230a395470dd3d04fca19ba6f956255869b6062b1f170d34",
+    "datos/origen/manifest.json": "ea1ddbe2a3c549482dc01c6b2ce8326ec826e9e250fb7836393ff85751ebea04",
+    "datos/origen/user2index.txt": "6d871f00905d789ceeaafde213e4d6beaebc8fd55a90b28d75368d3125aa85e1",
+    "datos/origen/course2index.txt": "0ee63a3a085d7e825fbc8634bde2884777523d367f9ebbb831bc938e913835dd",
+    "resultados/particiones.csv": "1b5ee939b66a2e86441308ede73c97e7532e42c469385a777cd3478a40393979",
+    "resultados/resumen_particiones.csv": "885f26c2b3f0c862b530fa1f7dcc52cabd8062a62583ac89d345b96d6035225d",
+    "resultados/seleccion_lambda_validacion.csv": "44ecbd44468db4ee1537cc1874fcafdfe18528ce0afad57a0de4083866c26bbc",
+    "resultados/metricas_aditivos_validacion_por_usuario.csv": "5275474540665174b744cfb23b58140cd41585d33ca48b1a0046c4aa84c72d05",
+    "resultados/recomendaciones_aditivos_validacion.csv": "dda16c8b006522dffe0f1e91865e35d8896b85426143f8d16b754eddbd90423d",
+    "resultados/seleccion_beta_validacion.csv": "7c06819a5227dd3a24f1ca910d03036f751a6d22639297c04151e8632833b6ac",
+    "resultados/hbpr_train_interno_validacion.npz": "f0d6714fad3173afc8ab86be04b890a1ff9bd7d5fb368e186f31c23dddc5d667",
+    "resultados/metricas_hbpr_validacion_por_usuario.csv": "e5284a8ee2ecb14fef97e0b791659eac0033fa9bf63e1eb53a957949384c3246",
+    "resultados/recomendaciones_hbpr_validacion.csv": "f9a70ce08cb5d8a2dbd0e9415d3211b59e6399bc2bf6336377487b81157d26db",
+    "resultados/recomendaciones.csv": "7e5e6b935b632be84d4b4d1a9fe69372cedf8dc5e44c3844c2b5f05f39d64b7e",
+    "resultados/metricas_por_usuario.csv": "a2358963745ae1aca8e36fb2f84734a2725d7705604c5a68d836f2a51a852df6",
+    "resultados/baselines_midterm.csv": "23be5589dacf95d806991b6bea209c12e9b1092bfdc251eafab1b15e23fdeb79",
+    "resultados/comparacion_test.csv": "24492dacf5ec57fefe81864f065c35bacf3a8c0f5a60d42bece74a7f3add685d",
+    "resultados/als_entrenamiento_exterior.npz": "af496d0cd6365897f0df8da4e7015a20299172378d916390f2e1f6ed595be9dc",
+    "resultados/bpr_entrenamiento_exterior.npz": "3ebc62b9bbaa44382b4ef9b2f6172399e7395cf02f871ce10483ea6ffcfe6691",
+    "resultados/hbpr_entrenamiento_exterior.npz": "5c2f7d701477b280d835789a2f94e41bc901dce74d0479bf9b2071d2ab1a8ef9",
+    "resultados/intervalos_bootstrap.csv": "025aa227f7982413f2a7f030a1a1eb40e828b4e111c0553e780b6529e8957927",
+    "resultados/wilcoxon_holm.csv": "9880bd5c066be8671c3f01b6494558b667532d4b826ef441807af4e2971e53fd",
+    "resultados/nutricion_completa_recomendaciones.csv": "ff5e2876265c7765cb8312d30e85a0215708172f782ca58bf65243be9fa9ea80",
+    "resultados/nutricion_completa_por_usuario.csv": "41ea10af79fb67bb516f4532435ed55d12b031bfe579ef18d611e5e68494feeb",
+    "resultados/config_congelada.json": "7a2c625503dd459512428ba3b2259aabe5483da94a899a5dbab104cfe656b980",
+    "config.json": "7a2c625503dd459512428ba3b2259aabe5483da94a899a5dbab104cfe656b980"
+  },
+  "sha256_artefactos": {
+    "resultados/motivacion_nutricional.csv": "d0533d53ec9b30276df29ead7c1eaebeff11c660d9b942890af2a91adcc58726",
+    "resultados/motivacion_nutricional_por_usuario.csv": "e1ed23f449247fcb3d3a51c29ec53e36fb7c95b709c5ea588435180bf86a601c",
+    "resultados/cola_larga_recetas.csv": "387a640a7f35270fb2d88da0d5a5309e88744f815cea0e16fe9df9ef45b3fc9e",
+    "resultados/figuras/cola_larga.png": "a4ba5288ff0218f52c5c48ee7b8d51076f3c9dae430a9f22452b0b2c4142270b",
+    "resultados/figuras/seleccion_lambda_validacion.png": "a5acacc8a819756b9db947530f1d9c2fe2acbb3bb7dc242b43829b472a2c02a0",
+    "resultados/figuras/seleccion_beta_validacion.png": "c6a00299105a5cfaa9dcabd5ad2ff09d6c87ca314b0277f14859028b4b84ed0d",
+    "resultados/figuras/compromiso_test.png": "e42d39688ea946ec76a34b4683b5b0d9d27b95f9cef68e7f6bf124c5e0a29540"
+  },
+  "sha256_codigo": {
+    "evidencia_h2.py": "28a487f18e002bc6d60fa7ca050fb207ecde437d8d87b474f9355d2b3f02c43d",
+    "inferencia_test.py": "9185321010bad17fa53bb90dcc93ab198c99082cc5292081d48b0dd001611683",
+    "midterm_recetas_response_2.ipynb": "9b44354919e5ac22b260a05f136b11d519a4413b9fae494e6559c65f677c0965"
+  },
+  "versiones": {
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.1"
+  },
+  "filas": {
+    "resultados/motivacion_nutricional.csv": 2,
+    "resultados/motivacion_nutricional_por_usuario.csv": 1575,
+    "resultados/cola_larga_recetas.csv": 7280
+  },
+  "motivacion": {
+    "opciones_operativas_11": {
+      "zero_method": "wilcox",
+      "correction": false,
+      "method": "asymptotic",
+      "nan_policy": "raise"
+    },
+    "alternativas": {
+      "FSA": "greater",
+      "WHO": "less"
+    },
+    "diferencia": "media de interacciones del usuario - media uniforme del catálogo",
+    "familia": "dos contrastes motivacionales separados de Holm test; p crudos, sin corrección adicional",
+    "uso": "dataset completo descriptivo; no feature, causalidad ni consumo confirmado"
+  },
+  "concentracion": {
+    "recetas_top_10_por_ciento": 728,
+    "interacciones_top_10_por_ciento": 91535,
+    "proporcion_interacciones_top_10_por_ciento": 0.6055984862518856
+  },
+  "pruebas_pequenas": [
+    "Tres promedios distintos comprobados a mano, sin ponderar usuarios por historial.",
+    "Delta usuario-catálogo y direcciones unilaterales: rangos W_FSA=3 y W_WHO=0.",
+    "Vector todo cero: p=1 sin invocar rutina; población y ceros conservados.",
+    "Frecuencias incluyen ceros y desempatan por índice; permutaciones conservan resultados."
+  ],
+  "resolucion_dpi": 300,
+  "parametros_marcados": {
+    "lambda_als": 0.2,
+    "lambda_bpr": 0.1,
+    "beta_hbpr": 0.01
+  },
+  "inspeccion_visual": {
+    "estado": "verificado",
+    "figuras": [
+      "resultados/figuras/cola_larga.png",
+      "resultados/figuras/seleccion_lambda_validacion.png",
+      "resultados/figuras/seleccion_beta_validacion.png",
+      "resultados/figuras/compromiso_test.png"
+    ],
+    "fecha": "2026-11-04T07:46:04.240306-03:00",
+    "notas": "Las cuatro imágenes finales se abrieron e inspeccionaron: textos completos, sin recortes, λ fuera de paneles, referencias/umbral y selección visibles, etiquetas de test separadas mediante líneas guía sin mover puntos."
+  },
+  "entrenamientos_ejecutados": false,
+  "familia_Holm_test_modificada": false,
+  "selecciones_modificadas": false,
+  "segundos_total": 1.5537669000041205,
+  "fallos": [],
+  "ajuste_visual": {
+    "motivo": "Separar pie y etiqueta de eje; trasladar leyenda nDCG y separar etiquetas cercanas de test sin mover los puntos. La leyenda λ queda fuera de los seis paneles para mantener visibles todos los puntos. Los denominadores de todos los subtítulos se leen de las tablas.",
+    "segundos_redibujado": 3.098566500004381,
+    "datos_y_contrastes_recalculados": false
+  },
+  "verificacion_independiente": {
+    "estado": "verificado",
+    "medias_y_deltas_bincount_por_indices_explicitos": true,
+    "usuarios_verificados": 1575,
+    "interacciones_verificadas": 151148,
+    "recetas_verificadas": 7280,
+    "rangos_W_varianza_empates_y_p_unilaterales_manuales": true,
+    "frecuencias_orden_concentracion_numpy_independientes": true,
+    "umbrales_y_parametros_congelados_verificados": true,
+    "figuras_dimensiones_dpi_y_PNG_validos": {
+      "resultados/figuras/cola_larga.png": {
+        "pixeles": [
+          3000,
+          1230
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ]
+      },
+      "resultados/figuras/seleccion_lambda_validacion.png": {
+        "pixeles": [
+          3300,
+          1950
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ]
+      },
+      "resultados/figuras/seleccion_beta_validacion.png": {
+        "pixeles": [
+          3300,
+          1260
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ]
+      },
+      "resultados/figuras/compromiso_test.png": {
+        "pixeles": [
+          3240,
+          1830
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ]
+      }
+    },
+    "fuentes_y_salidas_previas_intactas": true,
+    "tolerancia_medias_absoluta": 1e-14,
+    "tolerancia_p_relativa": 1e-12,
+    "entrenamientos_ejecutados": false
+  },
+  "fecha_cierre": "2026-11-04T07:46:04.240319-03:00"
+}

@@ -1,0 +1,122 @@
+{
+  "esquema": 1,
+  "dataset": "MealRec+H",
+  "repository": "https://github.com/WUT-IDEA/MealRecPlus",
+  "commit": "8bd7d7d7effb505be4a7d2074b28abad802fe0f7",
+  "importado_en_utc": "2026-11-04T02:39:18.418210+00:00",
+  "uso": "Origen documental; las ejecuciones normales verifican solo destinos locales, nunca reabren Propuesta.",
+  "archivos": [
+    {
+      "tipo": "entrada",
+      "origen": "Proyecto/Propuesta/resultados/tablas/interacciones_analisis.csv",
+      "destino": "datos/interacciones_analisis.csv",
+      "bytes": 7422725,
+      "sha256_origen": "6b693436b04d693f41117f57925e078f9c2c57f26377bb3a76d26798dda432e8",
+      "sha256_copia": "6b693436b04d693f41117f57925e078f9c2c57f26377bb3a76d26798dda432e8"
+    },
+    {
+      "tipo": "entrada",
+      "origen": "Proyecto/Propuesta/resultados/tablas/recetas_analisis.csv",
+      "destino": "datos/recetas_analisis.csv",
+      "bytes": 4236919,
+      "sha256_origen": "2f60ed6a440714bd230a395470dd3d04fca19ba6f956255869b6062b1f170d34",
+      "sha256_copia": "2f60ed6a440714bd230a395470dd3d04fca19ba6f956255869b6062b1f170d34"
+    },
+    {
+      "tipo": "entrada",
+      "origen": "Proyecto/Propuesta/datos/MealRec+H/manifest.json",
+      "destino": "datos/origen/manifest.json",
+      "bytes": 7851,
+      "sha256_origen": "ea1ddbe2a3c549482dc01c6b2ce8326ec826e9e250fb7836393ff85751ebea04",
+      "sha256_copia": "ea1ddbe2a3c549482dc01c6b2ce8326ec826e9e250fb7836393ff85751ebea04"
+    },
+    {
+      "tipo": "entrada",
+      "origen": "Proyecto/Propuesta/datos/MealRec+H/meta_data/user2index.txt",
+      "destino": "datos/origen/user2index.txt",
+      "bytes": 18841,
+      "sha256_origen": "6d871f00905d789ceeaafde213e4d6beaebc8fd55a90b28d75368d3125aa85e1",
+      "sha256_copia": "6d871f00905d789ceeaafde213e4d6beaebc8fd55a90b28d75368d3125aa85e1"
+    },
+    {
+      "tipo": "entrada",
+      "origen": "Proyecto/Propuesta/datos/MealRec+H/meta_data/course2index.txt",
+      "destino": "datos/origen/course2index.txt",
+      "bytes": 80565,
+      "sha256_origen": "0ee63a3a085d7e825fbc8634bde2884777523d367f9ebbb831bc938e913835dd",
+      "sha256_copia": "0ee63a3a085d7e825fbc8634bde2884777523d367f9ebbb831bc938e913835dd"
+    },
+    {
+      "tipo": "codigo_adaptado",
+      "origen": "Proyecto/Propuesta/descargar_mealrec.py",
+      "destino": "preparacion_datos/descargar_mealrec.py",
+      "bytes": 5391,
+      "sha256_origen": "2a36297c7bcffd5d65db23cfccd3805308ad84dd1baf032858ef083d7ebe9dcd",
+      "sha256_copia_antes_de_adaptacion": "2a36297c7bcffd5d65db23cfccd3805308ad84dd1baf032858ef083d7ebe9dcd",
+      "sha256_copia": "1e8b1f69857e55a85b1ec5ee923bcbaa0683062fede7528eaf977361d470f265",
+      "bytes_antes_de_adaptacion": 4365,
+      "adaptacion": "Raiz Entrega; entradas mínimas locales; commit fijo; sin main, informes ni rutas de Propuesta; regeneración separada, sin sobrescribir CSV activos."
+    },
+    {
+      "tipo": "codigo_adaptado",
+      "origen": "Proyecto/Propuesta/analizar_mealrec.py",
+      "destino": "preparacion_datos/analizar_mealrec.py",
+      "bytes": 8946,
+      "sha256_origen": "e7f889ff2a8e00e159fec34d6f5c8329cec3e91301c5605ef7fe3ac8fb71e030",
+      "sha256_copia_antes_de_adaptacion": "e7f889ff2a8e00e159fec34d6f5c8329cec3e91301c5605ef7fe3ac8fb71e030",
+      "sha256_copia": "da5ef2aabaf8202e65b550413760037fb259286edc32df770f0f93c18c5b3fdd",
+      "bytes_antes_de_adaptacion": 50382,
+      "adaptacion": "Raiz Entrega; entradas mínimas locales; commit fijo; sin main, informes ni rutas de Propuesta; regeneración separada, sin sobrescribir CSV activos."
+    },
+    {
+      "tipo": "insumo_opcional",
+      "origen": "Proyecto/Propuesta/datos/MealRec+H/meta_data/user_course.csv",
+      "destino": "preparacion_datos/insumos/user_course.csv",
+      "bytes": 6369850,
+      "sha256_origen": "691a0215225fb4e2080ed9c961f103185fc952eab7583cc5119904413bda13a6",
+      "sha256_copia": "691a0215225fb4e2080ed9c961f103185fc952eab7583cc5119904413bda13a6"
+    },
+    {
+      "tipo": "insumo_opcional",
+      "origen": "Proyecto/Propuesta/datos/MealRec+H/healthiness/course_fsa.txt",
+      "destino": "preparacion_datos/insumos/course_fsa.txt",
+      "bytes": 18039,
+      "sha256_origen": "86fe737c8d017686932898759fbb45dc8fc46232f1b500d3b5ad5e70c488f697",
+      "sha256_copia": "86fe737c8d017686932898759fbb45dc8fc46232f1b500d3b5ad5e70c488f697"
+    },
+    {
+      "tipo": "insumo_opcional",
+      "origen": "Proyecto/Propuesta/datos/MealRec+H/healthiness/course_who.txt",
+      "destino": "preparacion_datos/insumos/course_who.txt",
+      "bytes": 14560,
+      "sha256_origen": "b91841ffe61f549dbec5a8bdb04d8330ce0a915eec0e3d91695310b9c2e3e5ff",
+      "sha256_copia": "b91841ffe61f549dbec5a8bdb04d8330ce0a915eec0e3d91695310b9c2e3e5ff"
+    },
+    {
+      "tipo": "insumo_opcional_reducido",
+      "origen": "Proyecto/Propuesta/datos/MealRec+H/meta_data/course.csv",
+      "destino": "preparacion_datos/insumos/course_sin_resenas.csv",
+      "columnas_conservadas": [
+        "course_id",
+        "course_name",
+        "category",
+        "ingredients",
+        "nutritions",
+        "tags"
+      ],
+      "transformacion": "pandas.read_csv(usecols=...); to_csv(index=False, encoding=utf-8-sig). Sin reseñas, ratings agregados ni review_nums.",
+      "bytes_origen": 706051874,
+      "sha256_origen": "89e499b9f02f85f261af67b5af5c13e6eec77cf9930afa82891076564826fbe5",
+      "bytes": 25076609,
+      "sha256_copia": "7cc67fc8a99a247cd05ad339d889f63e5e7aa9adcaa1e3c25e195524c41adbdb",
+      "sha256_zip_fuente_segun_manifest": "00f10920166e21bbf2a581c835027cc413c7bc96c79053e4a8cfe0774dbff7ce"
+    }
+  ],
+  "antecedentes_preliminares": {
+    "notebook_original_sha256": "193c83cb9020d305d4cc5e8378c4e2c28af96a0f0b433aa4774140ff0385fba4",
+    "notebook_original_celdas": 16,
+    "pdf_preliminar_sha256": "9f3a9892b21307601572ee2c11ff490a42a41ae2a01e8ff65404d44de37996cb",
+    "pdf_modificado": false
+  },
+  "insumos_opcionales": "Se incluyen solo cuatro recursos necesarios para regenerar los dos CSV. course_sin_resenas.csv es una proyección de seis columnas del original; no es copia byte a byte. Sus hashes diferenciados documentan esa transformación."
+}

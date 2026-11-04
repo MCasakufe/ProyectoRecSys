@@ -1,0 +1,362 @@
+{
+  "etapa": "09_inferencia_test",
+  "estado": "completa",
+  "fase": "test",
+  "fecha": "2026-11-04T02:03:12.880832-03:00",
+  "sha256_config_congelada": "7a2c625503dd459512428ba3b2259aabe5483da94a899a5dbab104cfe656b980",
+  "sha256_metricas_test": "a2358963745ae1aca8e36fb2f84734a2725d7705604c5a68d836f2a51a852df6",
+  "sha256_registro_test": "5f5304ef26babb1ee74e845902ff4236d85542251433e9df878aaac182a40c1e",
+  "sha256_usuarios": "6d871f00905d789ceeaafde213e4d6beaebc8fd55a90b28d75368d3125aa85e1",
+  "sha256_codigo": {
+    "inferencia_test.py": "9185321010bad17fa53bb90dcc93ab198c99082cc5292081d48b0dd001611683",
+    "comprobaciones_inferencia.py": "9794c88ff8f9a0e792da8f62f5d1c86bd8823ad6a8e7bc57e3d28d1a30b92347",
+    "midterm_recetas_response_2.ipynb": "83465ae525f7eaec13601baab3d73e38059d27e7011346024705b7197d037043"
+  },
+  "sha256_artefactos": {
+    "resultados/intervalos_bootstrap.csv": "025aa227f7982413f2a7f030a1a1eb40e828b4e111c0553e780b6529e8957927",
+    "resultados/wilcoxon_holm.csv": "9880bd5c066be8671c3f01b6494558b667532d4b826ef441807af4e2971e53fd"
+  },
+  "versiones": {
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "scipy": "1.17.1"
+  },
+  "opciones_congeladas": {
+    "estado": "convenciones_fijadas_08_inferencia_pendiente_09",
+    "delta": "variante - base",
+    "comparaciones": [
+      {
+        "variante": "als_aditivo",
+        "base": "als"
+      },
+      {
+        "variante": "bpr_aditivo",
+        "base": "bpr"
+      },
+      {
+        "variante": "hbpr",
+        "base": "bpr"
+      },
+      {
+        "variante": "als_multiplicativo_fsa",
+        "base": "als"
+      },
+      {
+        "variante": "bpr_multiplicativo_fsa",
+        "base": "bpr"
+      }
+    ],
+    "bootstrap": {
+      "replicas": 2000,
+      "nivel_confianza": 0.95,
+      "semilla": 42,
+      "unidad": "usuarios",
+      "pareado": true,
+      "metricas": [
+        "delta_nDCG@10",
+        "delta_FSA@10"
+      ],
+      "intervalos": "individuales, no simultaneos",
+      "metodo": "percentil_de_medias_pareadas",
+      "bilateral": true,
+      "reemplazo": true,
+      "percentiles": [
+        0.025,
+        0.975
+      ],
+      "metodo_cuantil": "linear",
+      "indices": "Misma matriz de índices de usuarios para todas las comparaciones y métricas; conservar emparejamiento."
+    },
+    "margen": {
+      "dentro": "limite_inferior_delta_ndcg >= -delta_modelo",
+      "fuera": "limite_superior_delta_ndcg < -delta_modelo",
+      "cruza": "inconcluso"
+    },
+    "wilcoxon": {
+      "pareado": true,
+      "metricas": [
+        "nDCG@10",
+        "FSA@10"
+      ],
+      "alternative": "two-sided",
+      "correccion": "Holm",
+      "alfa": 0.05,
+      "familia_maxima": 10,
+      "excluir_identicas_base_parametro_cero": true,
+      "registrar_familia_real": true,
+      "documentar": [
+        "ceros",
+        "empates",
+        "casos_sin_diferencias"
+      ],
+      "zero_method": "wilcox",
+      "method": "asymptotic",
+      "correction": false,
+      "nan_policy": "raise",
+      "alcance_holm": "Familia completa: ambas métricas de todas las comparaciones incluidas.",
+      "sin_diferencias": "Caso degenerado: W=0 y p=1 por convención; documentar y conservar en familia."
+    },
+    "criterio_mejora": "intervalo delta_nDCG dentro del margen Y FSA disminuye con evidencia Wilcoxon-Holm; reportar magnitud e intervalo delta_FSA",
+    "p_no_significativo": "no demuestra equivalencia ni conservacion de relevancia",
+    "familia_prevista_etapa08": [
+      {
+        "variante": "als_aditivo",
+        "base": "als",
+        "parametro": "lambda",
+        "valor": 0.2,
+        "incluir_inferencia": true,
+        "exclusion_exige_identidad_con_base": false,
+        "metricas": [
+          "nDCG@10",
+          "FSA@10"
+        ]
+      },
+      {
+        "variante": "bpr_aditivo",
+        "base": "bpr",
+        "parametro": "lambda",
+        "valor": 0.1,
+        "incluir_inferencia": true,
+        "exclusion_exige_identidad_con_base": false,
+        "metricas": [
+          "nDCG@10",
+          "FSA@10"
+        ]
+      },
+      {
+        "variante": "hbpr",
+        "base": "bpr",
+        "parametro": "beta",
+        "valor": 0.01,
+        "incluir_inferencia": true,
+        "exclusion_exige_identidad_con_base": false,
+        "metricas": [
+          "nDCG@10",
+          "FSA@10"
+        ]
+      },
+      {
+        "variante": "als_multiplicativo_fsa",
+        "base": "als",
+        "parametro": null,
+        "valor": null,
+        "incluir_inferencia": true,
+        "exclusion_exige_identidad_con_base": false,
+        "metricas": [
+          "nDCG@10",
+          "FSA@10"
+        ]
+      },
+      {
+        "variante": "bpr_multiplicativo_fsa",
+        "base": "bpr",
+        "parametro": null,
+        "valor": null,
+        "incluir_inferencia": true,
+        "exclusion_exige_identidad_con_base": false,
+        "metricas": [
+          "nDCG@10",
+          "FSA@10"
+        ]
+      }
+    ],
+    "contrastes_previstos": 10,
+    "convenciones_operativas_08": {
+      "origen": "Decisiones de implementación fijadas antes de test; no son citas literales del plan.",
+      "bootstrap": "Percentiles bilaterales de medias variante-base pareadas; 2000 réplicas, semilla 42, IC 95%.",
+      "wilcoxon": "Bilateral; excluir diferencias cero (wilcox); aproximación asintótica instalada; sin corrección de continuidad; alfa .05 y Holm global.",
+      "scipy_version": "1.17.1",
+      "diferencias": "Valores sin redondear; no elegir contrastes según resultados; IC individuales, no simultáneos."
+    }
+  },
+  "familia": [
+    {
+      "variante": "als_aditivo",
+      "base": "als",
+      "parametro": "lambda",
+      "valor": 0.2,
+      "incluir_inferencia": true,
+      "exclusion_exige_identidad_con_base": false,
+      "metricas": [
+        "nDCG@10",
+        "FSA@10"
+      ]
+    },
+    {
+      "variante": "bpr_aditivo",
+      "base": "bpr",
+      "parametro": "lambda",
+      "valor": 0.1,
+      "incluir_inferencia": true,
+      "exclusion_exige_identidad_con_base": false,
+      "metricas": [
+        "nDCG@10",
+        "FSA@10"
+      ]
+    },
+    {
+      "variante": "hbpr",
+      "base": "bpr",
+      "parametro": "beta",
+      "valor": 0.01,
+      "incluir_inferencia": true,
+      "exclusion_exige_identidad_con_base": false,
+      "metricas": [
+        "nDCG@10",
+        "FSA@10"
+      ]
+    },
+    {
+      "variante": "als_multiplicativo_fsa",
+      "base": "als",
+      "parametro": null,
+      "valor": null,
+      "incluir_inferencia": true,
+      "exclusion_exige_identidad_con_base": false,
+      "metricas": [
+        "nDCG@10",
+        "FSA@10"
+      ]
+    },
+    {
+      "variante": "bpr_multiplicativo_fsa",
+      "base": "bpr",
+      "parametro": null,
+      "valor": null,
+      "incluir_inferencia": true,
+      "exclusion_exige_identidad_con_base": false,
+      "metricas": [
+        "nDCG@10",
+        "FSA@10"
+      ]
+    }
+  ],
+  "n_familia_real": 10,
+  "n_filas": 10,
+  "poblacion_comun": 1575,
+  "unidad_bootstrap": "usuario",
+  "remuestreo_compartido_todos_contrastes": true,
+  "sha256_indices_bootstrap": "e9b52619fb5746f91a6b5da4d4e3c64d90f81b28c11baef9687806ae84705168",
+  "forma_indices": [
+    2000,
+    1575
+  ],
+  "dtype_indices": "int64",
+  "orden_usuarios": "user_idx ascendente, user_id ascendente; unión por ambas claves",
+  "pruebas_pequenas": {
+    "estado": "verificado",
+    "tipo": "casos numéricos pequeños; no experimento",
+    "comprobaciones": [
+      "Unión por user_id/user_idx tras permutar filas y signo variante-base comprobados a mano.",
+      "Poblaciones parciales y observaciones duplicadas se rechazan.",
+      "Holm manual de una familia conjunta, incluidos empates, restaura el orden original.",
+      "Vector todo cero: W=0/p=1 y rutina no invocada; no se elimina por ese resultado de una familia planificada.",
+      "Wilcoxon asintótico manual: rangos con empate absoluto, cero excluido y sin continuidad.",
+      "IC dentro/fuera/cruzando -delta y desigualdades exactas en ambos límites comprobados.",
+      "Medias/percentiles bootstrap manuales y 2000 réplicas reproducibles con semilla 42.",
+      "Etiqueta conjunta requiere IC, reducción media FSA y Holm; parámetro cero/igualdad FSA no son mejora."
+    ]
+  },
+  "resumen_comparaciones": [
+    {
+      "variante": "als_aditivo",
+      "base": "als",
+      "efecto_delta_ndcg": -0.005891448990928289,
+      "ic_delta_ndcg": [
+        -0.008863479777532105,
+        -0.0030744804083403473
+      ],
+      "delta_referencia": 0.0031919874437349826,
+      "interpretacion_margen": "inconcluso_respecto_del_margen",
+      "efecto_delta_FSA": -1.1643809523809525,
+      "ic_delta_FSA": [
+        -1.1923904761904762,
+        -1.1352984126984127
+      ],
+      "p_holm_FSA": 1.6857489239446624e-256,
+      "cumple_criterio_conjunto": false,
+      "etiqueta": "sin evidencia conjunta de mejora nutricional con relevancia dentro del margen"
+    },
+    {
+      "variante": "bpr_aditivo",
+      "base": "bpr",
+      "efecto_delta_ndcg": -0.001678325356104994,
+      "ic_delta_ndcg": [
+        -0.0037169670758913855,
+        0.00027387703167678246
+      ],
+      "delta_referencia": 0.00398639873171282,
+      "interpretacion_margen": "evidencia_perdida_dentro_del_margen",
+      "efecto_delta_FSA": -0.8108571428571428,
+      "ic_delta_FSA": [
+        -0.828126984126984,
+        -0.793457142857143
+      ],
+      "p_holm_FSA": 1.0009479818700817e-250,
+      "cumple_criterio_conjunto": true,
+      "etiqueta": "mejora nutricional con relevancia dentro del margen"
+    },
+    {
+      "variante": "hbpr",
+      "base": "bpr",
+      "efecto_delta_ndcg": -0.004465176633799557,
+      "ic_delta_ndcg": [
+        -0.00739021901327256,
+        -0.0017157148810626542
+      ],
+      "delta_referencia": 0.00398639873171282,
+      "interpretacion_margen": "inconcluso_respecto_del_margen",
+      "efecto_delta_FSA": -0.8632380952380954,
+      "ic_delta_FSA": [
+        -0.8812698412698411,
+        -0.8436174603174602
+      ],
+      "p_holm_FSA": 2.301433561580564e-255,
+      "cumple_criterio_conjunto": false,
+      "etiqueta": "sin evidencia conjunta de mejora nutricional con relevancia dentro del margen"
+    },
+    {
+      "variante": "als_multiplicativo_fsa",
+      "base": "als",
+      "efecto_delta_ndcg": -0.040988557975521145,
+      "ic_delta_ndcg": [
+        -0.046702564706459934,
+        -0.03506150559119823
+      ],
+      "delta_referencia": 0.0031919874437349826,
+      "interpretacion_margen": "evidencia_perdida_superior_al_margen",
+      "efecto_delta_FSA": -4.106920634920635,
+      "ic_delta_FSA": [
+        -4.139049206349206,
+        -4.0755412698412705
+      ],
+      "p_holm_FSA": 5.039467215543023e-258,
+      "cumple_criterio_conjunto": false,
+      "etiqueta": "sin evidencia conjunta de mejora nutricional con relevancia dentro del margen"
+    },
+    {
+      "variante": "bpr_multiplicativo_fsa",
+      "base": "bpr",
+      "efecto_delta_ndcg": -0.06460869540584804,
+      "ic_delta_ndcg": [
+        -0.07147225481605066,
+        -0.05788475826623689
+      ],
+      "delta_referencia": 0.00398639873171282,
+      "interpretacion_margen": "evidencia_perdida_superior_al_margen",
+      "efecto_delta_FSA": -4.826603174603174,
+      "ic_delta_FSA": [
+        -4.841463492063492,
+        -4.812125396825397
+      ],
+      "p_holm_FSA": 2.7932779855752954e-258,
+      "cumple_criterio_conjunto": false,
+      "etiqueta": "sin evidencia conjunta de mejora nutricional con relevancia dentro del margen"
+    }
+  ],
+  "segundos_total": 0.3061974000011105,
+  "entrenamientos_ejecutados": false,
+  "selecciones_modificadas": false,
+  "intervalos_simultaneos": false,
+  "fallos": []
+}

@@ -1,0 +1,122 @@
+{
+  "etapa": "10_nutricion_completa_listas",
+  "estado": "completa",
+  "fase": "test",
+  "fecha": "2026-11-04T07:30:03.107819-03:00",
+  "sha256_config_congelada": "7a2c625503dd459512428ba3b2259aabe5483da94a899a5dbab104cfe656b980",
+  "sha256_fuentes": {
+    "datos/recetas_analisis.csv": "2f60ed6a440714bd230a395470dd3d04fca19ba6f956255869b6062b1f170d34",
+    "datos/origen/course2index.txt": "0ee63a3a085d7e825fbc8634bde2884777523d367f9ebbb831bc938e913835dd",
+    "datos/origen/user2index.txt": "6d871f00905d789ceeaafde213e4d6beaebc8fd55a90b28d75368d3125aa85e1",
+    "resultados/recomendaciones.csv": "7e5e6b935b632be84d4b4d1a9fe69372cedf8dc5e44c3844c2b5f05f39d64b7e",
+    "resultados/metricas_por_usuario.csv": "a2358963745ae1aca8e36fb2f84734a2725d7705604c5a68d836f2a51a852df6",
+    "resultados/comparacion_test.csv": "24492dacf5ec57fefe81864f065c35bacf3a8c0f5a60d42bece74a7f3add685d"
+  },
+  "sha256_salidas_08_09_protegidas": {
+    "resultados/recomendaciones.csv": "7e5e6b935b632be84d4b4d1a9fe69372cedf8dc5e44c3844c2b5f05f39d64b7e",
+    "resultados/metricas_por_usuario.csv": "a2358963745ae1aca8e36fb2f84734a2725d7705604c5a68d836f2a51a852df6",
+    "resultados/baselines_midterm.csv": "23be5589dacf95d806991b6bea209c12e9b1092bfdc251eafab1b15e23fdeb79",
+    "resultados/comparacion_test.csv": "24492dacf5ec57fefe81864f065c35bacf3a8c0f5a60d42bece74a7f3add685d",
+    "resultados/als_entrenamiento_exterior.npz": "af496d0cd6365897f0df8da4e7015a20299172378d916390f2e1f6ed595be9dc",
+    "resultados/bpr_entrenamiento_exterior.npz": "3ebc62b9bbaa44382b4ef9b2f6172399e7395cf02f871ce10483ea6ffcfe6691",
+    "resultados/hbpr_entrenamiento_exterior.npz": "5c2f7d701477b280d835789a2f94e41bc901dce74d0479bf9b2071d2ab1a8ef9",
+    "resultados/intervalos_bootstrap.csv": "025aa227f7982413f2a7f030a1a1eb40e828b4e111c0553e780b6529e8957927",
+    "resultados/wilcoxon_holm.csv": "9880bd5c066be8671c3f01b6494558b667532d4b826ef441807af4e2971e53fd"
+  },
+  "sha256_artefactos": {
+    "resultados/nutricion_completa_recomendaciones.csv": "ff5e2876265c7765cb8312d30e85a0215708172f782ca58bf65243be9fa9ea80",
+    "resultados/nutricion_completa_por_usuario.csv": "41ea10af79fb67bb516f4532435ed55d12b031bfe579ef18d611e5e68494feeb"
+  },
+  "sha256_codigo": {
+    "nutricion_listas.py": "8f49c62ba0cd0f8df09d34eb370916b8b7cac4874ce8978f32547fd61b955c4b",
+    "comprobaciones_nutricion_completa.py": "ff6f403cd5a97ec63f8f63050ad245c8416afd7216267822bae67b5c1c957c16",
+    "midterm_recetas_response_2.ipynb": "cfec4e419e4920ca41adb7fbc44074c16f6dc4045a7cc3b27d81a5ecabac993e"
+  },
+  "versiones": {
+    "numpy": "2.5.2",
+    "pandas": "3.0.5"
+  },
+  "catalogo": {
+    "recetas_totales": 7280,
+    "recetas_completas": 3434,
+    "proporcion_recetas_completas": 0.4717032967032967
+  },
+  "filas": {
+    "recomendaciones_leidas": 157500,
+    "resumen_metodos": 10,
+    "detalle_usuario_metodo": 15750
+  },
+  "etiquetas_visibles": {
+    "fsa_media_posiciones_nutricion_completa": "FSA entre posiciones con nutrición completa",
+    "who_media_posiciones_nutricion_completa": "WHO entre posiciones con nutrición completa"
+  },
+  "pruebas_pequenas": {
+    "estado": "verificado",
+    "tipo": "casos pequeños calculables; no corrida experimental",
+    "comprobaciones": [
+      "Usuario sin posiciones completas conserva NaN condicional y medias totales; no se elimina de la población total.",
+      "Media por usuario: FSA=(4+11)/2=7.5 y WHO=(7+1)/2=4; difieren de agrupar las tres posiciones completas.",
+      "Método entero sin observaciones completas conserva NaN, denominador condicional cero y exposición cero.",
+      "Completitud del catálogo 3/5 se distingue de exposición de posiciones 3/6.",
+      "Cadena False se lee como bool falso, sin truthiness.",
+      "Permutar metadatos y recomendaciones conserva resultados gracias a la unión explícita por ID/índice.",
+      "ID/índice discordante y metadatos duplicados se rechazan sin expandir ni descartar filas."
+    ]
+  },
+  "asociaciones_descriptivas": [
+    {
+      "variante": "als_aditivo",
+      "base": "als",
+      "delta_FSA_todas_posiciones": -1.1643809523809523,
+      "delta_proporcion_exposicion_completa": 0.0073015873015873645,
+      "delta_puntos_porcentuales_exposicion": 0.7301587301587364,
+      "reduccion_FSA_coincide_menor_exposicion_completa": false,
+      "tipo": "asociación descriptiva; sin diferencia condicional ni contraste estadístico"
+    },
+    {
+      "variante": "bpr_aditivo",
+      "base": "bpr",
+      "delta_FSA_todas_posiciones": -0.8108571428571434,
+      "delta_proporcion_exposicion_completa": 0.031682539682539756,
+      "delta_puntos_porcentuales_exposicion": 3.1682539682539756,
+      "reduccion_FSA_coincide_menor_exposicion_completa": false,
+      "tipo": "asociación descriptiva; sin diferencia condicional ni contraste estadístico"
+    },
+    {
+      "variante": "hbpr",
+      "base": "bpr",
+      "delta_FSA_todas_posiciones": -0.8632380952380956,
+      "delta_proporcion_exposicion_completa": 0.021714285714285797,
+      "delta_puntos_porcentuales_exposicion": 2.1714285714285797,
+      "reduccion_FSA_coincide_menor_exposicion_completa": false,
+      "tipo": "asociación descriptiva; sin diferencia condicional ni contraste estadístico"
+    },
+    {
+      "variante": "als_multiplicativo_fsa",
+      "base": "als",
+      "delta_FSA_todas_posiciones": -4.106920634920635,
+      "delta_proporcion_exposicion_completa": -0.1749841269841269,
+      "delta_puntos_porcentuales_exposicion": -17.49841269841269,
+      "reduccion_FSA_coincide_menor_exposicion_completa": true,
+      "tipo": "asociación descriptiva; sin diferencia condicional ni contraste estadístico"
+    },
+    {
+      "variante": "bpr_multiplicativo_fsa",
+      "base": "bpr",
+      "delta_FSA_todas_posiciones": -4.826603174603174,
+      "delta_proporcion_exposicion_completa": -0.2940952380952381,
+      "delta_puntos_porcentuales_exposicion": -29.409523809523808,
+      "reduccion_FSA_coincide_menor_exposicion_completa": true,
+      "tipo": "asociación descriptiva; sin diferencia condicional ni contraste estadístico"
+    }
+  ],
+  "media_condicional": "Media entre usuarios con al menos una posición completa; cada usuario pesa uno, no cada posición.",
+  "sin_observaciones": "NaN/ausente; nunca cero",
+  "listas_originales_alteradas": false,
+  "catalogo_restringido": false,
+  "entrenamientos_ejecutados": false,
+  "contrastes_estadisticos_nuevos": false,
+  "diferencias_condicionales_calculadas": false,
+  "segundos_total": 0.5776125000120373,
+  "fallos": []
+}

@@ -1,0 +1,866 @@
+{
+  "estado": "verificado",
+  "copia_temporal": "C:\\Users\\maxca\\Desktop\\Sistemas Recomendadores\\Proyecto\\Avance\\Entrega\\_reproduccion_12_t78jcajj",
+  "paquete": "C:\\Users\\maxca\\Desktop\\Sistemas Recomendadores\\Proyecto\\Avance\\Entrega\\_reproduccion_12_t78jcajj\\paquete",
+  "entorno": "C:\\Users\\maxca\\Desktop\\Sistemas Recomendadores\\Proyecto\\Avance\\Entrega\\_reproduccion_12_t78jcajj\\entorno",
+  "instalacion_nueva_dependencias": false,
+  "aislamiento": "venv nuevo con system-site-packages; kernel, directorio, configuración Jupyter/IPython y datos aislados",
+  "archivos_copiados": {
+    "comprobaciones_bpr.py": "61a5338b8a167217bc8181a86d145087baec2f14ce5195e78564552356de50cb",
+    "comprobaciones_evaluador.py": "6e9164cf3a4145c3085fd80429c10fbf118c8e66822656806d574983290e8ffc",
+    "comprobaciones_hbpr.py": "216e4d89848daee06986ce1a2382e89f1b1276167d92eeb8322b84a5db7e1e81",
+    "comprobaciones_inferencia.py": "9794c88ff8f9a0e792da8f62f5d1c86bd8823ad6a8e7bc57e3d28d1a30b92347",
+    "comprobaciones_nutricion_completa.py": "ff6f403cd5a97ec63f8f63050ad245c8416afd7216267822bae67b5c1c957c16",
+    "comprobaciones_reordenamientos.py": "f7fbe31d7eab7481b56c53020dfba7ac341bd21b070b2dc58909306221907cb7",
+    "config.json": "7a2c625503dd459512428ba3b2259aabe5483da94a899a5dbab104cfe656b980",
+    "evaluacion_test.py": "dd833c70b9fde4d27c0fcd5804c8628ac88a9296382596b69d29fe6c68f2c1ec",
+    "evidencia_h2.py": "28a487f18e002bc6d60fa7ca050fb207ecde437d8d87b474f9355d2b3f02c43d",
+    "funciones_recetas.py": "31386754a47bc0603482bf652a2403835753eb85bcbe3b1885b108cfc083539c",
+    "inferencia_test.py": "9185321010bad17fa53bb90dcc93ab198c99082cc5292081d48b0dd001611683",
+    "informe_intermedio_grupo11.pdf": "9f3a9892b21307601572ee2c11ff490a42a41ae2a01e8ff65404d44de37996cb",
+    "integracion_recetas.py": "88ead129e1228020f372578b23b31639f8d8a706e39d23377cf3f839414b5aea",
+    "midterm_recetas_response_2.ipynb": "0557e9a26d0741209f2b00bea67b4b1e5065a30ba09af2080e665fe5b7524ec9",
+    "nutricion_listas.py": "8f49c62ba0cd0f8df09d34eb370916b8b7cac4874ce8978f32547fd61b955c4b",
+    "README.md": "06f302675ac303bc3206d0fcdafb1ba57ee79688227b03eba47cf5af89b2b483",
+    "requirements.txt": "536a6e525ef5e513033bb35ab047be222819e3ee66ce76dec5b2efa32bc687f7",
+    "seleccion_beta.py": "c2289c0b5bb8ab198d5d97e3ac75346e7a0d6db82d2e5ae7eba29b4c5b4ee015",
+    "seleccion_lambda.py": "6a4842e17e4074195d858aeb8856a61027fbb3080ae7f08d4f7657d6c39b2f7f",
+    "verificar_reproduccion.py": "f97a43a9311383c1a2b5ef5bbfb8f3ac0a81d296afbac71bf0796900db415855",
+    "datos/interacciones_analisis.csv": "6b693436b04d693f41117f57925e078f9c2c57f26377bb3a76d26798dda432e8",
+    "datos/procedencia.json": "35b4fad23480a5dbba48b97064d1ed4ffbca3bf823fc92246b79371608c2d0cb",
+    "datos/recetas_analisis.csv": "2f60ed6a440714bd230a395470dd3d04fca19ba6f956255869b6062b1f170d34",
+    "preparacion_datos/analizar_mealrec.py": "da5ef2aabaf8202e65b550413760037fb259286edc32df770f0f93c18c5b3fdd",
+    "preparacion_datos/descargar_mealrec.py": "1e8b1f69857e55a85b1ec5ee923bcbaa0683062fede7528eaf977361d470f265",
+    "preparacion_datos/insumos/course_fsa.txt": "86fe737c8d017686932898759fbb45dc8fc46232f1b500d3b5ad5e70c488f697",
+    "preparacion_datos/insumos/course_sin_resenas.csv": "7cc67fc8a99a247cd05ad339d889f63e5e7aa9adcaa1e3c25e195524c41adbdb",
+    "preparacion_datos/insumos/course_who.txt": "b91841ffe61f549dbec5a8bdb04d8330ce0a915eec0e3d91695310b9c2e3e5ff",
+    "preparacion_datos/insumos/manifest.json": "3e32e21badcfd7b4c6a2e6c625b072899bb217f2e28dce156872eccf4903e17c",
+    "preparacion_datos/insumos/user_course.csv": "691a0215225fb4e2080ed9c961f103185fc952eab7583cc5119904413bda13a6",
+    "datos/origen/course2index.txt": "0ee63a3a085d7e825fbc8634bde2884777523d367f9ebbb831bc938e913835dd",
+    "datos/origen/manifest.json": "ea1ddbe2a3c549482dc01c6b2ce8326ec826e9e250fb7836393ff85751ebea04",
+    "datos/origen/user2index.txt": "6d871f00905d789ceeaafde213e4d6beaebc8fd55a90b28d75368d3125aa85e1"
+  },
+  "fallos": [],
+  "runtime_comprobado": {
+    "python": "3.13.11 (tags/v3.13.11:6278944, Dec  5 2025, 16:26:58) [MSC v.1944 64 bit (AMD64)]",
+    "ejecutable": "C:\\Users\\maxca\\Desktop\\Sistemas Recomendadores\\Proyecto\\Avance\\Entrega\\_reproduccion_12_t78jcajj\\entorno\\Scripts\\python.exe",
+    "prefix": "C:\\Users\\maxca\\Desktop\\Sistemas Recomendadores\\Proyecto\\Avance\\Entrega\\_reproduccion_12_t78jcajj\\entorno",
+    "versiones": {
+      "numpy": "2.5.2",
+      "pandas": "3.0.5",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.1",
+      "implicit": "0.7.3",
+      "threadpoolctl": "3.7.0",
+      "ipykernel": "7.3.0",
+      "nbformat": "5.11.1",
+      "nbclient": "0.11.0",
+      "jupyter_client": "8.9.1"
+    }
+  },
+  "comando_dependencias": {
+    "argv": [
+      "C:\\Users\\maxca\\Desktop\\Sistemas Recomendadores\\Proyecto\\Avance\\Entrega\\_reproduccion_12_t78jcajj\\entorno\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--dry-run",
+      "-r",
+      "requirements.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "Requirement already satisfied: numpy==2.5.2 in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from -r requirements.txt (line 3)) (2.5.2)\nRequirement already satisfied: pandas==3.0.5 in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from -r requirements.txt (line 4)) (3.0.5)\nRequirement already satisfied: scipy==1.17.1 in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from -r requirements.txt (line 5)) (1.17.1)\nRequirement already satisfied: matplotlib==3.11.1 in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from -r requirements.txt (line 6)) (3.11.1)\nRequirement already satisfied: implicit==0.7.3 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from -r requirements.txt (line 7)) (0.7.3)\nRequirement already satisfied: threadpoolctl==3.7.0 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from -r requirements.txt (line 8)) (3.7.0)\nRequirement already satisfied: ipykernel==7.3.0 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from -r requirements.txt (line 9)) (7.3.0)\nRequirement already satisfied: nbformat==5.11.1 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from -r requirements.txt (line 11)) (5.11.1)\nRequirement already satisfied: nbclient==0.11.0 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from -r requirements.txt (line 12)) (0.11.0)\nRequirement already satisfied: jupyter_client==8.9.1 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from -r requirements.txt (line 13)) (8.9.1)\nRequirement already satisfied: python-dateutil>=2.8.2 in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from pandas==3.0.5->-r requirements.txt (line 4)) (2.9.0.post0)\nRequirement already satisfied: tzdata in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from pandas==3.0.5->-r requirements.txt (line 4)) (2026.1)\nRequirement already satisfied: contourpy>=1.0.1 in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from matplotlib==3.11.1->-r requirements.txt (line 6)) (1.3.3)\nRequirement already satisfied: cycler>=0.10 in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from matplotlib==3.11.1->-r requirements.txt (line 6)) (0.12.1)\nRequirement already satisfied: fonttools>=4.28.2 in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from matplotlib==3.11.1->-r requirements.txt (line 6)) (4.63.0)\nRequirement already satisfied: kiwisolver>=1.3.1 in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from matplotlib==3.11.1->-r requirements.txt (line 6)) (1.5.0)\nRequirement already satisfied: packaging>=20.0 in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from matplotlib==3.11.1->-r requirements.txt (line 6)) (26.0)\nRequirement already satisfied: pillow>=9 in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from matplotlib==3.11.1->-r requirements.txt (line 6)) (11.3.0)\nRequirement already satisfied: pyparsing>=3 in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from matplotlib==3.11.1->-r requirements.txt (line 6)) (3.3.2)\nRequirement already satisfied: tqdm>=4.27 in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from implicit==0.7.3->-r requirements.txt (line 7)) (4.67.3)\nRequirement already satisfied: comm>=0.1.1 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from ipykernel==7.3.0->-r requirements.txt (line 9)) (0.2.3)\nRequirement already satisfied: debugpy>=1.6.5 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from ipykernel==7.3.0->-r requirements.txt (line 9)) (1.8.21)\nRequirement already satisfied: ipython>=7.23.1 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from ipykernel==7.3.0->-r requirements.txt (line 9)) (9.14.1)\nRequirement already satisfied: jupyter-core!=6.0.*,>=5.1 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from ipykernel==7.3.0->-r requirements.txt (line 9)) (5.9.1)\nRequirement already satisfied: matplotlib-inline>=0.1 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from ipykernel==7.3.0->-r requirements.txt (line 9)) (0.2.2)\nRequirement already satisfied: nest-asyncio2>=1.7.0 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from ipykernel==7.3.0->-r requirements.txt (line 9)) (1.7.2)\nRequirement already satisfied: psutil>=5.7 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from ipykernel==7.3.0->-r requirements.txt (line 9)) (7.2.2)\nRequirement already satisfied: pyzmq>=25 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from ipykernel==7.3.0->-r requirements.txt (line 9)) (27.1.0)\nRequirement already satisfied: tornado>=6.4.1 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from ipykernel==7.3.0->-r requirements.txt (line 9)) (6.5.7)\nRequirement already satisfied: traitlets>=5.4.0 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from ipykernel==7.3.0->-r requirements.txt (line 9)) (5.15.1)\nRequirement already satisfied: fastjsonschema>=2.15 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from nbformat==5.11.1->-r requirements.txt (line 11)) (2.22.3)\nRequirement already satisfied: jsonschema>=2.6 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from nbformat==5.11.1->-r requirements.txt (line 11)) (4.26.0)\nRequirement already satisfied: typing-extensions>=4.13.0 in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from jupyter_client==8.9.1->-r requirements.txt (line 13)) (4.15.0)\nRequirement already satisfied: colorama>=0.4.4 in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from ipython>=7.23.1->ipykernel==7.3.0->-r requirements.txt (line 9)) (0.4.6)\nRequirement already satisfied: decorator>=5.1.0 in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from ipython>=7.23.1->ipykernel==7.3.0->-r requirements.txt (line 9)) (5.2.1)\nRequirement already satisfied: ipython-pygments-lexers>=1.0.0 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from ipython>=7.23.1->ipykernel==7.3.0->-r requirements.txt (line 9)) (1.1.1)\nRequirement already satisfied: jedi>=0.18.2 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from ipython>=7.23.1->ipykernel==7.3.0->-r requirements.txt (line 9)) (0.20.0)\nRequirement already satisfied: prompt_toolkit<3.1.0,>=3.0.41 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from ipython>=7.23.1->ipykernel==7.3.0->-r requirements.txt (line 9)) (3.0.52)\nRequirement already satisfied: pygments>=2.14.0 in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from ipython>=7.23.1->ipykernel==7.3.0->-r requirements.txt (line 9)) (2.20.0)\nRequirement already satisfied: stack_data>=0.6.0 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from ipython>=7.23.1->ipykernel==7.3.0->-r requirements.txt (line 9)) (0.6.3)\nRequirement already satisfied: wcwidth in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from prompt_toolkit<3.1.0,>=3.0.41->ipython>=7.23.1->ipykernel==7.3.0->-r requirements.txt (line 9)) (0.8.1)\nRequirement already satisfied: parso<0.9.0,>=0.8.6 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from jedi>=0.18.2->ipython>=7.23.1->ipykernel==7.3.0->-r requirements.txt (line 9)) (0.8.7)\nRequirement already satisfied: attrs>=22.2.0 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from jsonschema>=2.6->nbformat==5.11.1->-r requirements.txt (line 11)) (26.1.0)\nRequirement already satisfied: jsonschema-specifications>=2023.03.6 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from jsonschema>=2.6->nbformat==5.11.1->-r requirements.txt (line 11)) (2025.9.1)\nRequirement already satisfied: referencing>=0.28.4 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from jsonschema>=2.6->nbformat==5.11.1->-r requirements.txt (line 11)) (0.37.0)\nRequirement already satisfied: rpds-py>=0.25.0 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from jsonschema>=2.6->nbformat==5.11.1->-r requirements.txt (line 11)) (2026.9.1)\nRequirement already satisfied: platformdirs>=2.5 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from jupyter-core!=6.0.*,>=5.1->ipykernel==7.3.0->-r requirements.txt (line 9)) (4.10.0)\nRequirement already satisfied: six>=1.5 in C:\\Users\\maxca\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages (from python-dateutil>=2.8.2->pandas==3.0.5->-r requirements.txt (line 4)) (1.17.0)\nRequirement already satisfied: executing>=1.2.0 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from stack_data>=0.6.0->ipython>=7.23.1->ipykernel==7.3.0->-r requirements.txt (line 9)) (2.2.1)\nRequirement already satisfied: asttokens>=2.1.0 in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from stack_data>=0.6.0->ipython>=7.23.1->ipykernel==7.3.0->-r requirements.txt (line 9)) (3.0.1)\nRequirement already satisfied: pure-eval in C:\\Users\\maxca\\AppData\\Roaming\\Python\\Python313\\site-packages (from stack_data>=0.6.0->ipython>=7.23.1->ipykernel==7.3.0->-r requirements.txt (line 9)) (0.2.3)\n",
+    "stderr": ""
+  },
+  "prueba_arranque_kernel": "correcta",
+  "segundos_notebook": 272.0332509,
+  "celdas_ejecutadas": [
+    {
+      "celda": 2,
+      "execution_count": 1,
+      "segundos_desde_inicio": 8.886547999994946
+    },
+    {
+      "celda": 4,
+      "execution_count": 2,
+      "segundos_desde_inicio": 9.196584699995583
+    },
+    {
+      "celda": 6,
+      "execution_count": 3,
+      "segundos_desde_inicio": 9.201788899998064
+    },
+    {
+      "celda": 8,
+      "execution_count": 4,
+      "segundos_desde_inicio": 9.258187399987946
+    },
+    {
+      "celda": 10,
+      "execution_count": 5,
+      "segundos_desde_inicio": 10.438130999988061
+    },
+    {
+      "celda": 12,
+      "execution_count": 6,
+      "segundos_desde_inicio": 10.538908799993806
+    },
+    {
+      "celda": 14,
+      "execution_count": 7,
+      "segundos_desde_inicio": 10.610805799995433
+    },
+    {
+      "celda": 16,
+      "execution_count": 8,
+      "segundos_desde_inicio": 10.63232189998962
+    },
+    {
+      "celda": 18,
+      "execution_count": 9,
+      "segundos_desde_inicio": 12.930228099998203
+    },
+    {
+      "celda": 20,
+      "execution_count": 10,
+      "segundos_desde_inicio": 13.085765600000741
+    },
+    {
+      "celda": 22,
+      "execution_count": 11,
+      "segundos_desde_inicio": 26.868139799989876
+    },
+    {
+      "celda": 24,
+      "execution_count": 12,
+      "segundos_desde_inicio": 94.70791089998966
+    },
+    {
+      "celda": 26,
+      "execution_count": 13,
+      "segundos_desde_inicio": 119.57380539999576
+    },
+    {
+      "celda": 28,
+      "execution_count": 14,
+      "segundos_desde_inicio": 233.58515800000168
+    },
+    {
+      "celda": 30,
+      "execution_count": 15,
+      "segundos_desde_inicio": 273.757981799994
+    },
+    {
+      "celda": 32,
+      "execution_count": 16,
+      "segundos_desde_inicio": 274.9806527999899
+    },
+    {
+      "celda": 34,
+      "execution_count": 17,
+      "segundos_desde_inicio": 275.7886953999987
+    },
+    {
+      "celda": 36,
+      "execution_count": 18,
+      "segundos_desde_inicio": 277.4935165999923
+    },
+    {
+      "celda": 38,
+      "execution_count": 19,
+      "segundos_desde_inicio": 277.5014106999879
+    }
+  ],
+  "segundos_total": 277.5448810999951,
+  "tablas_comparadas": [
+    {
+      "archivo": "resultados/baselines_midterm.csv",
+      "filas": 5,
+      "sha256_previo": "23be5589dacf95d806991b6bea209c12e9b1092bfdc251eafab1b15e23fdeb79",
+      "sha256_reproducido": "23be5589dacf95d806991b6bea209c12e9b1092bfdc251eafab1b15e23fdeb79",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/baselines_validacion.csv",
+      "filas": 3,
+      "sha256_previo": "ff77a13a3dbcf95ced31c5793636abd5d5683260451cb2c5a9ca2f4f66ec5da3",
+      "sha256_reproducido": "ff77a13a3dbcf95ced31c5793636abd5d5683260451cb2c5a9ca2f4f66ec5da3",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/cola_larga_recetas.csv",
+      "filas": 7280,
+      "sha256_previo": "387a640a7f35270fb2d88da0d5a5309e88744f815cea0e16fe9df9ef45b3fc9e",
+      "sha256_reproducido": "387a640a7f35270fb2d88da0d5a5309e88744f815cea0e16fe9df9ef45b3fc9e",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/comparacion_test.csv",
+      "filas": 10,
+      "sha256_previo": "24492dacf5ec57fefe81864f065c35bacf3a8c0f5a60d42bece74a7f3add685d",
+      "sha256_reproducido": "24492dacf5ec57fefe81864f065c35bacf3a8c0f5a60d42bece74a7f3add685d",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/grilla_als_validacion.csv",
+      "filas": 12,
+      "sha256_previo": "256d2e1f6671825d48a28dc49a58024786156a4ccf0425b1cbc3df27aba9ae4c",
+      "sha256_reproducido": "a2390a53487079fd1c212025f1a8bf14da4520e14a81c4fc5fe4f3e6213d5ecb",
+      "igualdad_bytes": false,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [
+        "segundos_entrenamiento",
+        "segundos_puntuacion",
+        "segundos_evaluacion",
+        "segundos_total"
+      ],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/grilla_bpr_validacion.csv",
+      "filas": 6,
+      "sha256_previo": "46a677015ae8ec3b34976c7c575ccc97fc9099ad116d297d4248228e3669dfb1",
+      "sha256_reproducido": "f1fc166cf9b2b6a5cd229a5d74f8d3121c79a0b36cf1f700ba19344026eda8e8",
+      "igualdad_bytes": false,
+      "columnas_nuevas_instrumentacion_cero": [
+        "pares_nutricionales_actualizados",
+        "pares_nutricionales_descartados",
+        "pares_nutricionales_empate_distintos",
+        "pares_nutricionales_misma_receta",
+        "pares_nutricionales_propuestos"
+      ],
+      "columnas_operativas_excluidas": [
+        "segundos_entrenamiento",
+        "segundos_puntuacion",
+        "segundos_evaluacion",
+        "segundos_total"
+      ],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/intervalos_bootstrap.csv",
+      "filas": 10,
+      "sha256_previo": "025aa227f7982413f2a7f030a1a1eb40e828b4e111c0553e780b6529e8957927",
+      "sha256_reproducido": "025aa227f7982413f2a7f030a1a1eb40e828b4e111c0553e780b6529e8957927",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/metricas_aditivos_validacion_por_usuario.csv",
+      "filas": 3150,
+      "sha256_previo": "5275474540665174b744cfb23b58140cd41585d33ca48b1a0046c4aa84c72d05",
+      "sha256_reproducido": "5275474540665174b744cfb23b58140cd41585d33ca48b1a0046c4aa84c72d05",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/metricas_baselines_validacion_por_usuario.csv",
+      "filas": 4725,
+      "sha256_previo": "865f222c1ef32c6c79b90b8206e929b82936213c9fcddbe23ac647fd5bd4984c",
+      "sha256_reproducido": "865f222c1ef32c6c79b90b8206e929b82936213c9fcddbe23ac647fd5bd4984c",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/metricas_bpr_validacion_por_usuario.csv",
+      "filas": 1575,
+      "sha256_previo": "a54ccf5770fd7a1284d11367ce6089072cdea212324564cb2a1cbc694544e55e",
+      "sha256_reproducido": "a54ccf5770fd7a1284d11367ce6089072cdea212324564cb2a1cbc694544e55e",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/metricas_hbpr_validacion_por_usuario.csv",
+      "filas": 1575,
+      "sha256_previo": "e5284a8ee2ecb14fef97e0b791659eac0033fa9bf63e1eb53a957949384c3246",
+      "sha256_reproducido": "e5284a8ee2ecb14fef97e0b791659eac0033fa9bf63e1eb53a957949384c3246",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/metricas_por_usuario.csv",
+      "filas": 15750,
+      "sha256_previo": "a2358963745ae1aca8e36fb2f84734a2725d7705604c5a68d836f2a51a852df6",
+      "sha256_reproducido": "a2358963745ae1aca8e36fb2f84734a2725d7705604c5a68d836f2a51a852df6",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/motivacion_nutricional.csv",
+      "filas": 2,
+      "sha256_previo": "d0533d53ec9b30276df29ead7c1eaebeff11c660d9b942890af2a91adcc58726",
+      "sha256_reproducido": "d0533d53ec9b30276df29ead7c1eaebeff11c660d9b942890af2a91adcc58726",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/motivacion_nutricional_por_usuario.csv",
+      "filas": 1575,
+      "sha256_previo": "e1ed23f449247fcb3d3a51c29ec53e36fb7c95b709c5ea588435180bf86a601c",
+      "sha256_reproducido": "e1ed23f449247fcb3d3a51c29ec53e36fb7c95b709c5ea588435180bf86a601c",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/nutricion_completa_por_usuario.csv",
+      "filas": 15750,
+      "sha256_previo": "41ea10af79fb67bb516f4532435ed55d12b031bfe579ef18d611e5e68494feeb",
+      "sha256_reproducido": "41ea10af79fb67bb516f4532435ed55d12b031bfe579ef18d611e5e68494feeb",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/nutricion_completa_recomendaciones.csv",
+      "filas": 10,
+      "sha256_previo": "ff5e2876265c7765cb8312d30e85a0215708172f782ca58bf65243be9fa9ea80",
+      "sha256_reproducido": "ff5e2876265c7765cb8312d30e85a0215708172f782ca58bf65243be9fa9ea80",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/particiones.csv",
+      "filas": 151148,
+      "sha256_previo": "1b5ee939b66a2e86441308ede73c97e7532e42c469385a777cd3478a40393979",
+      "sha256_reproducido": "1b5ee939b66a2e86441308ede73c97e7532e42c469385a777cd3478a40393979",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/recomendaciones.csv",
+      "filas": 157500,
+      "sha256_previo": "7e5e6b935b632be84d4b4d1a9fe69372cedf8dc5e44c3844c2b5f05f39d64b7e",
+      "sha256_reproducido": "7e5e6b935b632be84d4b4d1a9fe69372cedf8dc5e44c3844c2b5f05f39d64b7e",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/recomendaciones_aditivos_validacion.csv",
+      "filas": 31500,
+      "sha256_previo": "dda16c8b006522dffe0f1e91865e35d8896b85426143f8d16b754eddbd90423d",
+      "sha256_reproducido": "dda16c8b006522dffe0f1e91865e35d8896b85426143f8d16b754eddbd90423d",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/recomendaciones_baselines_validacion.csv",
+      "filas": 47250,
+      "sha256_previo": "9a0f9cc7f2c21c1eca83d0be08c7fc823fc5b99cf937084661b8513e83b1cdb6",
+      "sha256_reproducido": "9a0f9cc7f2c21c1eca83d0be08c7fc823fc5b99cf937084661b8513e83b1cdb6",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/recomendaciones_bpr_validacion.csv",
+      "filas": 15750,
+      "sha256_previo": "8e3f56dffb17bfbc32327ba8667aaff06ef3a21a9b2c962180408e858b8522b2",
+      "sha256_reproducido": "8e3f56dffb17bfbc32327ba8667aaff06ef3a21a9b2c962180408e858b8522b2",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/recomendaciones_hbpr_validacion.csv",
+      "filas": 15750,
+      "sha256_previo": "f9a70ce08cb5d8a2dbd0e9415d3211b59e6399bc2bf6336377487b81157d26db",
+      "sha256_reproducido": "f9a70ce08cb5d8a2dbd0e9415d3211b59e6399bc2bf6336377487b81157d26db",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/resumen_particiones.csv",
+      "filas": 4,
+      "sha256_previo": "885f26c2b3f0c862b530fa1f7dcc52cabd8062a62583ac89d345b96d6035225d",
+      "sha256_reproducido": "885f26c2b3f0c862b530fa1f7dcc52cabd8062a62583ac89d345b96d6035225d",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/seleccion_beta_validacion.csv",
+      "filas": 7,
+      "sha256_previo": "7c06819a5227dd3a24f1ca910d03036f751a6d22639297c04151e8632833b6ac",
+      "sha256_reproducido": "25e6e71707c8ffcda33ba7cad426011c55a8c2ee8cb968a6200e72a1ce87dab4",
+      "igualdad_bytes": false,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [
+        "segundos_entrenamiento_etapa07",
+        "segundos_puntuacion_etapa07",
+        "segundos_evaluacion_etapa07",
+        "segundos_entrenamiento_origen",
+        "segundos_total_etapa07"
+      ],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/seleccion_lambda_validacion.csv",
+      "filas": 24,
+      "sha256_previo": "44ecbd44468db4ee1537cc1874fcafdfe18528ce0afad57a0de4083866c26bbc",
+      "sha256_reproducido": "87726b4b156568b34371099e7e133d4eb5263d64868d986c9aa64e010824910e",
+      "igualdad_bytes": false,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [
+        "segundos"
+      ],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    },
+    {
+      "archivo": "resultados/wilcoxon_holm.csv",
+      "filas": 10,
+      "sha256_previo": "9880bd5c066be8671c3f01b6494558b667532d4b826ef441807af4e2971e53fd",
+      "sha256_reproducido": "9880bd5c066be8671c3f01b6494558b667532d4b826ef441807af4e2971e53fd",
+      "igualdad_bytes": true,
+      "columnas_nuevas_instrumentacion_cero": [],
+      "columnas_operativas_excluidas": [],
+      "comparacion": "IDs/listas/decisiones exactos; resto atol=1e-14 y rtol=1e-12; p solo rtol=1e-12"
+    }
+  ],
+  "modelos_comparados": [
+    {
+      "archivo": "resultados/als_entrenamiento_exterior.npz",
+      "arrays_identicos": [
+        "user_factors",
+        "item_factors",
+        "factores",
+        "regularizacion",
+        "alpha",
+        "iteraciones",
+        "semilla"
+      ]
+    },
+    {
+      "archivo": "resultados/als_train_interno_validacion.npz",
+      "arrays_identicos": [
+        "user_factors",
+        "item_factors",
+        "factores",
+        "regularizacion",
+        "alpha",
+        "iteraciones",
+        "semilla"
+      ]
+    },
+    {
+      "archivo": "resultados/bpr_entrenamiento_exterior.npz",
+      "arrays_identicos": [
+        "P",
+        "Q",
+        "bias",
+        "beta",
+        "factores",
+        "lr",
+        "regularizacion",
+        "epocas",
+        "batch",
+        "semilla",
+        "intentos_negativos",
+        "init_std"
+      ]
+    },
+    {
+      "archivo": "resultados/bpr_train_interno_validacion.npz",
+      "arrays_identicos": [
+        "P",
+        "Q",
+        "bias",
+        "lr",
+        "regularizacion",
+        "beta",
+        "factores",
+        "semilla",
+        "epocas",
+        "batch"
+      ]
+    },
+    {
+      "archivo": "resultados/hbpr_entrenamiento_exterior.npz",
+      "arrays_identicos": [
+        "P",
+        "Q",
+        "bias",
+        "beta",
+        "factores",
+        "lr",
+        "regularizacion",
+        "epocas",
+        "batch",
+        "semilla",
+        "intentos_negativos",
+        "init_std"
+      ]
+    },
+    {
+      "archivo": "resultados/hbpr_train_interno_validacion.npz",
+      "arrays_identicos": [
+        "P",
+        "Q",
+        "bias",
+        "beta",
+        "factores",
+        "lr",
+        "regularizacion",
+        "epocas",
+        "batch",
+        "semilla",
+        "intentos_negativos",
+        "init_std"
+      ]
+    }
+  ],
+  "comparacion_antes_test": {
+    "estado": "coinciden_decisiones_y_protocolo",
+    "momento": "después de congelar y antes de cualquier métrica test",
+    "sha256_referencia": "7a2c625503dd459512428ba3b2259aabe5483da94a899a5dbab104cfe656b980",
+    "sha256_config_regenerada": "62f2740de1080a2ef1506c23aa9b00514954eb610097068444ef35452daefd52",
+    "diferencias_operativas": [
+      {
+        "campo": "hbpr.referencia_bpr_etapa07.sha256_grilla_bpr",
+        "anterior": "46a677015ae8ec3b34976c7c575ccc97fc9099ad116d297d4248228e3669dfb1",
+        "reproduccion": "f1fc166cf9b2b6a5cd229a5d74f8d3121c79a0b36cf1f700ba19344026eda8e8",
+        "causa": "Hash de artefacto/registro regenerado o descripción operativa del entorno."
+      },
+      {
+        "campo": "hbpr.referencia_bpr_etapa07.sha256_registro_margen06",
+        "anterior": "17811c6f50abdda3581e927144194923284fd667dac95c510995c79b568940d7",
+        "reproduccion": "697e6ce5dc6b9859b016955675e97208693e48b817ebc1b1725f5d8d2b87dbb2",
+        "causa": "Hash de artefacto/registro regenerado o descripción operativa del entorno."
+      }
+    ]
+  },
+  "accesos": {
+    "lecturas_proyecto": [
+      "__pycache__/comprobaciones_bpr.cpython-313.pyc",
+      "__pycache__/comprobaciones_evaluador.cpython-313.pyc",
+      "__pycache__/comprobaciones_hbpr.cpython-313.pyc",
+      "__pycache__/comprobaciones_inferencia.cpython-313.pyc",
+      "__pycache__/comprobaciones_nutricion_completa.cpython-313.pyc",
+      "__pycache__/comprobaciones_reordenamientos.cpython-313.pyc",
+      "__pycache__/evaluacion_test.cpython-313.pyc",
+      "__pycache__/evidencia_h2.cpython-313.pyc",
+      "__pycache__/inferencia_test.cpython-313.pyc",
+      "__pycache__/nutricion_listas.cpython-313.pyc",
+      "__pycache__/seleccion_beta.cpython-313.pyc",
+      "__pycache__/seleccion_lambda.cpython-313.pyc",
+      "comprobaciones_bpr.py",
+      "comprobaciones_evaluador.py",
+      "comprobaciones_hbpr.py",
+      "comprobaciones_inferencia.py",
+      "comprobaciones_nutricion_completa.py",
+      "comprobaciones_reordenamientos.py",
+      "config.json",
+      "datos/interacciones_analisis.csv",
+      "datos/origen/course2index.txt",
+      "datos/origen/manifest.json",
+      "datos/origen/user2index.txt",
+      "datos/procedencia.json",
+      "datos/recetas_analisis.csv",
+      "evaluacion_test.py",
+      "evidencia_h2.py",
+      "funciones_recetas.py",
+      "inferencia_test.py",
+      "integracion_recetas.py",
+      "midterm_recetas_response_2.ipynb",
+      "nutricion_listas.py",
+      "preparacion_datos/analizar_mealrec.py",
+      "preparacion_datos/descargar_mealrec.py",
+      "registros/als_validacion.json",
+      "registros/beta_validacion.json",
+      "registros/bpr_validacion.json",
+      "registros/config_referencia_reproduccion.json",
+      "registros/congelamiento_etapa08.json",
+      "registros/estado_cola_05_12.json",
+      "registros/evaluacion_test.json",
+      "registros/inferencia_etapa09.json",
+      "registros/lambda_validacion.json",
+      "registros/nutricion_completa_etapa10.json",
+      "registros/revision_bpr_etapa05.json",
+      "registros/revision_hbpr_etapa07.json",
+      "registros/validacion_etapa02.json",
+      "registros/verificacion_etapa03.json",
+      "resultados/als_entrenamiento_exterior.npz",
+      "resultados/als_train_interno_validacion.npz",
+      "resultados/baselines_midterm.csv",
+      "resultados/baselines_validacion.csv",
+      "resultados/bpr_entrenamiento_exterior.npz",
+      "resultados/bpr_train_interno_validacion.npz",
+      "resultados/cola_larga_recetas.csv",
+      "resultados/comparacion_test.csv",
+      "resultados/config_congelada.json",
+      "resultados/figuras/cola_larga.png",
+      "resultados/figuras/compromiso_test.png",
+      "resultados/figuras/seleccion_beta_validacion.png",
+      "resultados/figuras/seleccion_lambda_validacion.png",
+      "resultados/grilla_als_validacion.csv",
+      "resultados/grilla_bpr_validacion.csv",
+      "resultados/hbpr_entrenamiento_exterior.npz",
+      "resultados/hbpr_train_interno_validacion.npz",
+      "resultados/intervalos_bootstrap.csv",
+      "resultados/metricas_aditivos_validacion_por_usuario.csv",
+      "resultados/metricas_baselines_validacion_por_usuario.csv",
+      "resultados/metricas_bpr_validacion_por_usuario.csv",
+      "resultados/metricas_hbpr_validacion_por_usuario.csv",
+      "resultados/metricas_por_usuario.csv",
+      "resultados/motivacion_nutricional.csv",
+      "resultados/motivacion_nutricional_por_usuario.csv",
+      "resultados/nutricion_completa_por_usuario.csv",
+      "resultados/nutricion_completa_recomendaciones.csv",
+      "resultados/particiones.csv",
+      "resultados/recomendaciones.csv",
+      "resultados/recomendaciones_aditivos_validacion.csv",
+      "resultados/recomendaciones_baselines_validacion.csv",
+      "resultados/recomendaciones_bpr_validacion.csv",
+      "resultados/recomendaciones_hbpr_validacion.csv",
+      "resultados/resumen_particiones.csv",
+      "resultados/seleccion_beta_validacion.csv",
+      "resultados/seleccion_lambda_validacion.csv",
+      "resultados/wilcoxon_holm.csv",
+      "seleccion_beta.py",
+      "seleccion_lambda.py",
+      "verificar_reproduccion.py"
+    ],
+    "escrituras_proyecto": [
+      "config.json",
+      "registros/als_validacion.json",
+      "registros/beta_validacion.json",
+      "registros/bpr_validacion.json",
+      "registros/comparacion_pre_test_reproduccion.json",
+      "registros/congelamiento_etapa08.json",
+      "registros/ejecuciones.jsonl",
+      "registros/estado_cola_05_12.json",
+      "registros/evaluacion_test.json",
+      "registros/evidencia_etapa11.json",
+      "registros/inferencia_etapa09.json",
+      "registros/lambda_validacion.json",
+      "registros/nutricion_completa_etapa10.json",
+      "registros/revision_bpr_etapa05.json",
+      "registros/revision_hbpr_etapa07.json",
+      "registros/validacion_etapa02.json",
+      "registros/verificacion_etapa03.json",
+      "resultados/als_entrenamiento_exterior.npz",
+      "resultados/als_train_interno_validacion.npz",
+      "resultados/baselines_midterm.csv",
+      "resultados/baselines_validacion.csv",
+      "resultados/bpr_entrenamiento_exterior.npz",
+      "resultados/bpr_train_interno_validacion.npz",
+      "resultados/cola_larga_recetas.csv",
+      "resultados/comparacion_test.csv",
+      "resultados/config_congelada.json",
+      "resultados/figuras/cola_larga.png",
+      "resultados/figuras/compromiso_test.png",
+      "resultados/figuras/seleccion_beta_validacion.png",
+      "resultados/figuras/seleccion_lambda_validacion.png",
+      "resultados/grilla_als_validacion.csv",
+      "resultados/grilla_bpr_validacion.csv",
+      "resultados/hbpr_entrenamiento_exterior.npz",
+      "resultados/hbpr_train_interno_validacion.npz",
+      "resultados/intervalos_bootstrap.csv",
+      "resultados/metricas_aditivos_validacion_por_usuario.csv",
+      "resultados/metricas_baselines_validacion_por_usuario.csv",
+      "resultados/metricas_bpr_validacion_por_usuario.csv",
+      "resultados/metricas_hbpr_validacion_por_usuario.csv",
+      "resultados/metricas_por_usuario.csv",
+      "resultados/motivacion_nutricional.csv",
+      "resultados/motivacion_nutricional_por_usuario.csv",
+      "resultados/nutricion_completa_por_usuario.csv",
+      "resultados/nutricion_completa_recomendaciones.csv",
+      "resultados/particiones.csv",
+      "resultados/recomendaciones.csv",
+      "resultados/recomendaciones_aditivos_validacion.csv",
+      "resultados/recomendaciones_baselines_validacion.csv",
+      "resultados/recomendaciones_bpr_validacion.csv",
+      "resultados/recomendaciones_hbpr_validacion.csv",
+      "resultados/resumen_particiones.csv",
+      "resultados/seleccion_beta_validacion.csv",
+      "resultados/seleccion_lambda_validacion.csv",
+      "resultados/wilcoxon_holm.csv"
+    ],
+    "accesos_proyecto_fuera_de_copia": 0,
+    "control": "Audit hook de Python rechaza accesos del proyecto fuera de la copia; no incluye librerías del intérprete."
+  },
+  "incidencia_comparador": {
+    "error_inicial": [
+      "ValueError: Esquema distinto: grilla_bpr_validacion.csv"
+    ],
+    "causa": "Cinco contadores nutricionales reales en cero añadidos al entrenador compartido en 07; orden distinto de columnas beta. No cambió entrenamiento, selección ni listas.",
+    "correccion": "Comparar columnas comunes por nombre; aceptar solo los cinco contadores extra de BPR y comprobar cero en sus seis filas. No rellenar métricas ni eliminar columnas de las tablas producidas.",
+    "reentrenamiento_o_reejecucion_notebook": false,
+    "segundos_cotejo_corregido": 1.1720427999971434
+  },
+  "inspeccion_visual_reproduccion": {
+    "estado": "verificado",
+    "figuras": [
+      "resultados/figuras/cola_larga.png",
+      "resultados/figuras/seleccion_lambda_validacion.png",
+      "resultados/figuras/seleccion_beta_validacion.png",
+      "resultados/figuras/compromiso_test.png"
+    ],
+    "fecha": "2026-11-04T08:20:07.238705-03:00",
+    "notas": "Cuatro PNG de la reproducción abiertos e inspeccionados; fases, marcas, ejes y leyendas legibles, sin recortes."
+  },
+  "figuras_comparadas": {
+    "resultados/figuras/cola_larga.png": {
+      "sha256_previo": "a4ba5288ff0218f52c5c48ee7b8d51076f3c9dae430a9f22452b0b2c4142270b",
+      "sha256_reproducido": "a4ba5288ff0218f52c5c48ee7b8d51076f3c9dae430a9f22452b0b2c4142270b",
+      "igualdad_bytes": true
+    },
+    "resultados/figuras/seleccion_lambda_validacion.png": {
+      "sha256_previo": "a5acacc8a819756b9db947530f1d9c2fe2acbb3bb7dc242b43829b472a2c02a0",
+      "sha256_reproducido": "a5acacc8a819756b9db947530f1d9c2fe2acbb3bb7dc242b43829b472a2c02a0",
+      "igualdad_bytes": true
+    },
+    "resultados/figuras/seleccion_beta_validacion.png": {
+      "sha256_previo": "c6a00299105a5cfaa9dcabd5ad2ff09d6c87ca314b0277f14859028b4b84ed0d",
+      "sha256_reproducido": "c6a00299105a5cfaa9dcabd5ad2ff09d6c87ca314b0277f14859028b4b84ed0d",
+      "igualdad_bytes": true
+    },
+    "resultados/figuras/compromiso_test.png": {
+      "sha256_previo": "e42d39688ea946ec76a34b4683b5b0d9d27b95f9cef68e7f6bf124c5e0a29540",
+      "sha256_reproducido": "e42d39688ea946ec76a34b4683b5b0d9d27b95f9cef68e7f6bf124c5e0a29540",
+      "igualdad_bytes": true
+    }
+  },
+  "sha256_notebook_ejecutado": "81992ba7c5d14d018e6f6778d0a2ed1859b657fd1fa322a16961dceca30c85d5",
+  "sha256_log_reproduccion": "9823f4e25d7182ad5211d05d2e44e37d0c7ad02d1619f86ecfd41665402551e5",
+  "codigo_ejecutado": {
+    "comprobaciones_bpr.py": "61a5338b8a167217bc8181a86d145087baec2f14ce5195e78564552356de50cb",
+    "comprobaciones_evaluador.py": "6e9164cf3a4145c3085fd80429c10fbf118c8e66822656806d574983290e8ffc",
+    "comprobaciones_hbpr.py": "216e4d89848daee06986ce1a2382e89f1b1276167d92eeb8322b84a5db7e1e81",
+    "comprobaciones_inferencia.py": "9794c88ff8f9a0e792da8f62f5d1c86bd8823ad6a8e7bc57e3d28d1a30b92347",
+    "comprobaciones_nutricion_completa.py": "ff6f403cd5a97ec63f8f63050ad245c8416afd7216267822bae67b5c1c957c16",
+    "comprobaciones_reordenamientos.py": "f7fbe31d7eab7481b56c53020dfba7ac341bd21b070b2dc58909306221907cb7",
+    "evaluacion_test.py": "dd833c70b9fde4d27c0fcd5804c8628ac88a9296382596b69d29fe6c68f2c1ec",
+    "evidencia_h2.py": "28a487f18e002bc6d60fa7ca050fb207ecde437d8d87b474f9355d2b3f02c43d",
+    "funciones_recetas.py": "31386754a47bc0603482bf652a2403835753eb85bcbe3b1885b108cfc083539c",
+    "inferencia_test.py": "9185321010bad17fa53bb90dcc93ab198c99082cc5292081d48b0dd001611683",
+    "integracion_recetas.py": "88ead129e1228020f372578b23b31639f8d8a706e39d23377cf3f839414b5aea",
+    "nutricion_listas.py": "8f49c62ba0cd0f8df09d34eb370916b8b7cac4874ce8978f32547fd61b955c4b",
+    "seleccion_beta.py": "c2289c0b5bb8ab198d5d97e3ac75346e7a0d6db82d2e5ae7eba29b4c5b4ee015",
+    "seleccion_lambda.py": "6a4842e17e4074195d858aeb8856a61027fbb3080ae7f08d4f7657d6c39b2f7f",
+    "verificar_reproduccion.py": "f97a43a9311383c1a2b5ef5bbfb8f3ac0a81d296afbac71bf0796900db415855",
+    "preparacion_datos/analizar_mealrec.py": "da5ef2aabaf8202e65b550413760037fb259286edc32df770f0f93c18c5b3fdd",
+    "preparacion_datos/descargar_mealrec.py": "1e8b1f69857e55a85b1ec5ee923bcbaa0683062fede7528eaf977361d470f265"
+  },
+  "codigo_final": {
+    "comprobaciones_bpr.py": "61a5338b8a167217bc8181a86d145087baec2f14ce5195e78564552356de50cb",
+    "comprobaciones_evaluador.py": "6e9164cf3a4145c3085fd80429c10fbf118c8e66822656806d574983290e8ffc",
+    "comprobaciones_hbpr.py": "216e4d89848daee06986ce1a2382e89f1b1276167d92eeb8322b84a5db7e1e81",
+    "comprobaciones_inferencia.py": "9794c88ff8f9a0e792da8f62f5d1c86bd8823ad6a8e7bc57e3d28d1a30b92347",
+    "comprobaciones_nutricion_completa.py": "ff6f403cd5a97ec63f8f63050ad245c8416afd7216267822bae67b5c1c957c16",
+    "comprobaciones_reordenamientos.py": "f7fbe31d7eab7481b56c53020dfba7ac341bd21b070b2dc58909306221907cb7",
+    "evaluacion_test.py": "dd833c70b9fde4d27c0fcd5804c8628ac88a9296382596b69d29fe6c68f2c1ec",
+    "evidencia_h2.py": "28a487f18e002bc6d60fa7ca050fb207ecde437d8d87b474f9355d2b3f02c43d",
+    "funciones_recetas.py": "31386754a47bc0603482bf652a2403835753eb85bcbe3b1885b108cfc083539c",
+    "inferencia_test.py": "9185321010bad17fa53bb90dcc93ab198c99082cc5292081d48b0dd001611683",
+    "integracion_recetas.py": "88ead129e1228020f372578b23b31639f8d8a706e39d23377cf3f839414b5aea",
+    "nutricion_listas.py": "8f49c62ba0cd0f8df09d34eb370916b8b7cac4874ce8978f32547fd61b955c4b",
+    "seleccion_beta.py": "c2289c0b5bb8ab198d5d97e3ac75346e7a0d6db82d2e5ae7eba29b4c5b4ee015",
+    "seleccion_lambda.py": "6a4842e17e4074195d858aeb8856a61027fbb3080ae7f08d4f7657d6c39b2f7f",
+    "verificar_reproduccion.py": "af7d1c610e3aad62690c207c25bef67dc1c0da2e78af5d9437d04bf379ee2aa0",
+    "preparacion_datos/analizar_mealrec.py": "da5ef2aabaf8202e65b550413760037fb259286edc32df770f0f93c18c5b3fdd",
+    "preparacion_datos/descargar_mealrec.py": "1e8b1f69857e55a85b1ec5ee923bcbaa0683062fede7528eaf977361d470f265"
+  },
+  "cambios_posteriores_solo_control_externo": {
+    "archivo": "verificar_reproduccion.py",
+    "cambios": "Comparador por nombre/contadores cero, raíz portable sin profundidad fija, cierre explícito de KernelManager y autorización de invocación explícita tras cierre; ninguna función matemática cambió.",
+    "calculo_completo_repetido": false
+  },
+  "prueba_cierre_kernel_posterior": {
+    "estado": "verificado",
+    "alcance": "solo 2+2; no entrenamiento ni repetición del notebook completo",
+    "kernel_cerrado": true
+  },
+  "revision_estatica": {
+    "estado": "verificado",
+    "rutas_config_relativas_dentro_de_Entrega": 42,
+    "celdas_codigo_sin_colab_rutas_absolutas_Propuesta": 19,
+    "modulos_python_validados": 15,
+    "lecturas_proyecto_en_copia": 88,
+    "entradas_requeridas_leidas_en_copia": [
+      "datos/interacciones_analisis.csv",
+      "datos/origen/course2index.txt",
+      "datos/origen/manifest.json",
+      "datos/origen/user2index.txt",
+      "datos/procedencia.json",
+      "datos/recetas_analisis.csv"
+    ],
+    "archivos_entorno_no_son_datos": "Intérprete/dependencias compartidas fuera del paquete; sus ubicaciones/versiones están registradas.",
+    "preparacion_opcional": "ROOT relativo al archivo; commit fijo; salidas datos/regenerados y preparacion_datos/insumos; no se ejecutó descarga."
+  },
+  "limpieza": {
+    "estado": "completada",
+    "directorios_creados": [
+      "_reproduccion_12_gfn3545i",
+      "_reproduccion_12_2u8w_j10",
+      "_reproduccion_12_6mn9s08f",
+      "_reproduccion_12_t78jcajj",
+      "tmp/pdfs"
+    ],
+    "fecha": "2026-11-04T08:26:59.917925-03:00",
+    "procedimiento": "PowerShell nativo, rutas absolutas resueltas verificadas como hijos exactos de Entrega, rechazo de reparse points; solo cuatro copias propias y tmp/pdfs.",
+    "entornos_distribuidos": false,
+    "resultados_originales_borrados": false
+  },
+  "fecha_cierre": "2026-11-04T08:26:59.917937-03:00",
+  "sha256_codigo_final": {
+    "comprobaciones_bpr.py": "61a5338b8a167217bc8181a86d145087baec2f14ce5195e78564552356de50cb",
+    "comprobaciones_evaluador.py": "6e9164cf3a4145c3085fd80429c10fbf118c8e66822656806d574983290e8ffc",
+    "comprobaciones_hbpr.py": "216e4d89848daee06986ce1a2382e89f1b1276167d92eeb8322b84a5db7e1e81",
+    "comprobaciones_inferencia.py": "9794c88ff8f9a0e792da8f62f5d1c86bd8823ad6a8e7bc57e3d28d1a30b92347",
+    "comprobaciones_nutricion_completa.py": "ff6f403cd5a97ec63f8f63050ad245c8416afd7216267822bae67b5c1c957c16",
+    "comprobaciones_reordenamientos.py": "f7fbe31d7eab7481b56c53020dfba7ac341bd21b070b2dc58909306221907cb7",
+    "evaluacion_test.py": "dd833c70b9fde4d27c0fcd5804c8628ac88a9296382596b69d29fe6c68f2c1ec",
+    "evidencia_h2.py": "28a487f18e002bc6d60fa7ca050fb207ecde437d8d87b474f9355d2b3f02c43d",
+    "funciones_recetas.py": "31386754a47bc0603482bf652a2403835753eb85bcbe3b1885b108cfc083539c",
+    "inferencia_test.py": "9185321010bad17fa53bb90dcc93ab198c99082cc5292081d48b0dd001611683",
+    "integracion_recetas.py": "88ead129e1228020f372578b23b31639f8d8a706e39d23377cf3f839414b5aea",
+    "nutricion_listas.py": "8f49c62ba0cd0f8df09d34eb370916b8b7cac4874ce8978f32547fd61b955c4b",
+    "seleccion_beta.py": "c2289c0b5bb8ab198d5d97e3ac75346e7a0d6db82d2e5ae7eba29b4c5b4ee015",
+    "seleccion_lambda.py": "6a4842e17e4074195d858aeb8856a61027fbb3080ae7f08d4f7657d6c39b2f7f",
+    "verificar_reproduccion.py": "af7d1c610e3aad62690c207c25bef67dc1c0da2e78af5d9437d04bf379ee2aa0"
+  },
+  "sha256_dependencias": "536a6e525ef5e513033bb35ab047be222819e3ee66ce76dec5b2efa32bc687f7"
+}

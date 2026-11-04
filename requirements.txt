@@ -1,0 +1,13 @@
+# Entorno comprobado: CPython 3.13.11, Windows x64.
+# Versiones de cálculo y kernel; reproducción integral comprobada en etapa 12.
+numpy==2.5.2
+pandas==3.0.5
+scipy==1.17.1
+matplotlib==3.11.1
+implicit==0.7.3
+threadpoolctl==3.7.0
+ipykernel==7.3.0
+# Verificación del notebook en un kernel limpio:
+nbformat==5.11.1
+nbclient==0.11.0
+jupyter_client==8.9.1
