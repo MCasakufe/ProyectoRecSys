@@ -1,0 +1,357 @@
+\documentclass[10pt, a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla, es-nodecimaldot]{babel}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{url}
+\usepackage{hyperref}
+
+\captionsetup{font=small, labelfont=bf}
+\setlength{\parskip}{0.25em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.85}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\hypersetup{colorlinks=true, linkcolor=blue!70!black, citecolor=blue!70!black, urlcolor=blue!70!black}
+
+\begin{document}
+
+\begin{center}
+    \vspace*{-0.6cm}
+    \rule{\linewidth}{1pt}\par\vspace{0.35cm}
+    {\Large \textbf{Recomendación de recetas con balance entre relevancia y calidad nutricional}\par}
+    \vspace{0.15cm}
+    {\normalsize Informe intermedio (Midterm)\par}
+    \vspace{0.2cm}
+    \rule{\linewidth}{0.4pt}\par\vspace{0.3cm}
+    {\textbf{Juan Barra} \qquad \textbf{Max Casassus} \qquad \textbf{Isabel Quezada}\par}
+    \vspace{0.15cm}
+    {\small Grupo 11 --- IIC3633 Sistemas Recomendadores (2026-2), Pontificia Universidad Católica de Chile\par}
+    {\small 6 de noviembre de 2026 --- Código: \url{https://github.com/MCasakufe/ProyectoRecSys}\par}
+    \vspace{0.1cm}
+\end{center}
+
+\section{Problema y formulación de la tarea}
+
+Un recomendador entrenado únicamente con el historial tiende a reproducir los hábitos observados. La calidad nutricional de cada receta se mide con dos puntajes que provee MealRec+H \cite{li2024mealrec}. El puntaje FSA, basado en el sistema de semáforo de la Food Standards Agency del Reino Unido \cite{li2024mealrec, trattner2017investigating}, asigna 1, 2 o 3 puntos a la grasa, la grasa saturada, los azúcares y el sodio según su nivel, y los suma: va de 4 a 12, y un valor menor indica una receta más sana. El puntaje WHO cuenta cuántas recomendaciones de la Organización Mundial de la Salud cumple la receta entre proteínas, carbohidratos, azúcares, sodio, grasa, grasa saturada y fibra \cite{howard2012nutritional}: va de 0 a 7, y un valor mayor indica una receta más sana.
+
+En este conjunto, las recetas que valoran los usuarios son menos saludables que el catálogo. El FSA medio por usuario es 9,33 frente a 9,12 del catálogo, y el 79,75\% de los usuarios queda por encima (Wilcoxon de una muestra, unilateral, $p \approx 1{,}3 \cdot 10^{-145}$)\footnote{La propuesta reportó 9,29: ese valor promedia por interacción, mientras que aquí se promedia por usuario, que es la unidad del test.}. Con WHO el resultado es análogo: 2,04 frente a 2,21, con un 82,29\% de los usuarios por debajo ($p \approx 1{,}2 \cdot 10^{-161}$). Por otro lado, priorizar en exceso el criterio nutricional produce listas poco relevantes. El proyecto cuantifica este compromiso y compara dos formas de incorporar la nutrición: durante el entrenamiento y mediante un reordenamiento posterior.
+
+\paragraph{Formulación.} Sea $U$ el conjunto de usuarios, $I$ el de recetas e $I_u^+ \subset I$ las recetas que el usuario $u$ valoró en entrenamiento. Para cada $u \in U$, el sistema produce una lista ordenada $L_u$ de 10 recetas de $I \setminus I_u^+$. Una receta es relevante para $u$ si pertenece a su conjunto de prueba $T_u$. Se busca maximizar la relevancia de $L_u$ y su calidad nutricional, y medir cuánta relevancia se pierde por cada mejora nutricional. Las métricas de predicción de notas (RMSE y MAE) se excluyen: las notas solo toman los valores 4 y 5, por lo que el problema se trata como retroalimentación implícita.
+
+\section{Trabajos previos y aporte}
+
+Bastías et al. \cite{bastias2025food} usan MealRec+, pero recomiendan menús completos a partir de interacciones usuario-menú, usan la partición provista por el dataset, aplican un reordenamiento lineal con un peso fijo de 0,4 para la salud (barriendo ese peso solo para LightFM), incorporan la salud dentro de un modelo solo como atributo de entrada de DeepFM y no reportan tests de significancia. Arenas et al. \cite{arenas2025hibridos} trabajan con Food.com y MealRecPlus con una partición aleatoria 75/25; incorporan FSA y WHO como atributos categóricos de LightFM y proponen un post-procesado por etiquetas dietéticas elegidas por el usuario, pero no miden la calidad nutricional de las listas. Anusch et al. \cite{anusch2026sellos} trabajan con Food.com y los sellos de advertencia de la Ley 20.606; integran la salud como atributos del \emph{embedding}, como reordenamiento posterior por cuotas de salud y como \emph{reward shaping} de un agente de Deep Q-Learning. Fermandois et al. \cite{fermandois2025recipe} comparan modelos tradicionales con LLMs en Food.com, evaluando con RMSE y MAE. En los informes de G02, G07 y G10 no se encontraron intervalos de confianza ni contrastes estadísticos.
+
+El presente trabajo se distingue en cinco aspectos: (i) la unidad de recomendación es la receta individual de MealRec+H, con 151.148 valoraciones usuario-receta y una partición temporal por usuario; (ii) se caracteriza la completitud de la información nutricional y se reportan FSA y WHO también entre las posiciones con nutrición completa; (iii) se comparan los reordenamientos aditivo y multiplicativo, evaluando ambos con FSA@10 y WHO@10; (iv) se propone H-BPR, una variante que incorpora la salud en la función objetivo de BPR, y se compara con el reordenamiento a igual FSA@10 (no se realizó una revisión exhaustiva de trabajos que modifiquen BPR con objetivos nutricionales, por lo que no se afirma su novedad global); y (v) los parámetros nutricionales se eligen en validación con una regla fijada de antemano y las diferencias se evalúan con intervalos bootstrap frente a un margen de relevancia y con Wilcoxon corregido por Holm.
+
+\section{Progreso: datos, protocolo y métodos}
+
+MealRec+H contiene 1.575 usuarios, 7.280 recetas y 151.148 valoraciones (densidad de 1,32\%). El 10\% más popular de las recetas concentra el 60,56\% de las valoraciones (Figura~\ref{fig:popularidad}, Anexo~B). De los ocho atributos nutricionales (energía, grasa total, grasa saturada, sodio, carbohidratos, fibra, azúcares y proteína), solo 3.434 recetas (47,17\%) los tienen todos completos y con unidad válida; azúcares es el de menor cobertura (50,4\%). Como FSA y WHO dependen de los azúcares y aun así están disponibles para las 7.280 recetas, parte de los puntajes podría basarse en información incompleta; no se encontró documentación sobre cómo se calcularon en esos casos.
+
+\paragraph{Partición.} Para cada usuario con $n_u$ valoraciones, las $\max(1, \text{redondeo}(0{,}2\, n_u))$ más recientes se asignan a prueba (120.913 de entrenamiento y 30.235 de prueba). El mismo criterio dentro de entrenamiento genera un entrenamiento interno y una validación (96.734 / 24.179). El orden lo da el campo \texttt{dateLastModified}, cuya semántica exacta el dataset no documenta; se asume que aproxima el orden temporal. Los candidatos son todas las recetas no vistas en el entrenamiento de cada fase, y los empates se resuelven por índice de receta.
+
+\paragraph{Métricas.} Con $\text{hit}_u(k) = 1$ si la receta en la posición $k$ de $L_u$ pertenece a $T_u$: $\text{P@10} = \sum_k \text{hit}_u(k)/10$, $\text{R@10} = \sum_k \text{hit}_u(k) / |T_u|$ y $\text{nDCG@10} = \text{DCG}_u / \text{IDCG}_u$, con $\text{DCG}_u = \sum_{k=1}^{10} \text{hit}_u(k) / \log_2(k+1)$ e $\text{IDCG}_u = \sum_{k=1}^{\min(|T_u|, 10)} 1 / \log_2(k+1)$. FSA@10 y WHO@10 son el puntaje medio de las 10 recetas de $L_u$. Todas se promedian sobre los 1.575 usuarios. La cobertura es $\text{Cob.@10} = |\bigcup_u L_u| / |I|$.
+
+\paragraph{Modelos de referencia.} Random; Most Popular (frecuencia en el entrenamiento de la fase); Más saludable (FSA ascendente, desempate por WHO descendente); ALS \cite{hu2008collaborative}, con la biblioteca \texttt{implicit}; y BPR-MF \cite{rendle2009bpr}, de implementación propia. SVD, usado en la propuesta, se reemplazó por estos modelos de ranking porque optimiza la predicción de notas.
+
+\paragraph{Reordenamiento.} Sea $h_i = (12 - \text{FSA}_i)/8 \in [0,1]$ el puntaje nutricional y $\hat{s}_{ui}$ el puntaje del modelo normalizado por usuario a $[0,1]$ (min-max sobre las candidatas). El aditivo es $\tilde{s}_{ui} = (1 - \lambda)\hat{s}_{ui} + \lambda h_i$ con doce valores de $\lambda$ entre 0 y 1, más densos cerca de 0. El multiplicativo es $\hat{s}_{ui}(13 - \text{FSA}_i)$, siguiendo \cite{trattner2017investigating} en la forma descrita en \cite{li2024mealrec}; se aplica sobre el puntaje normalizado porque los puntajes de ALS y BPR pueden ser negativos.
+
+\paragraph{H-BPR.} Sea $\hat{x}_{ui} = p_u^\top q_i + b_i$ el puntaje de BPR-MF y $\hat{x}_{uij} = \hat{x}_{ui} - \hat{x}_{uj}$. H-BPR agrega un término de salud al objetivo de BPR:
+\begin{equation*}
+\textstyle \mathcal{L}_{\text{H-BPR}} = \sum_{(u,i,j) \in D_S} \ln \sigma(\hat{x}_{uij}) + \beta \sum_{(u,a,b) \in D_H} \ln \sigma(\hat{x}_{uab}) - \lambda_\Theta \|\Theta\|^2,
+\end{equation*}
+donde $D_S$ contiene las tripletas de BPR ($i \in I_u^+$, $j \notin I_u^+$) y $D_H = \{(u,a,b) : a,b \in I_u^+, h_a > h_b\}$. El segundo término enseña al modelo a ordenar más arriba la receta más sana entre dos recetas que el usuario ya valoró. Por cada par $(u,i)$ muestreado se toma un negativo $j$ y una segunda receta positiva; el par se ordena a favor de la más sana y se descarta si ambas tienen el mismo FSA. La regularización se aplica solo en el paso BPR, por lo que $\beta = 0$ recupera exactamente BPR-MF.
+
+\section{Experimentación y evaluación}
+
+\paragraph{Selección en validación.} Todos los parámetros se eligen con el entrenamiento interno y la validación, y luego se reentrena con el entrenamiento completo antes de evaluar en prueba. ALS y BPR se eligen por nDCG@10 (Tabla~\ref{tab:grillas}). Para el aditivo (por separado en ALS y BPR) y para H-BPR (con BPR como referencia) se fija de antemano la regla: entre las configuraciones que conservan al menos el 95\% del nDCG@10 base de validación, elegir la de menor FSA@10 (desempate por mayor WHO, mayor nDCG y menor parámetro). Se obtienen $\lambda_{\text{ALS}} = 0{,}20$, $\lambda_{\text{BPR}} = 0{,}10$ y $\beta = 0{,}01$ (Figuras~\ref{fig:lambda} y~\ref{fig:beta}, Tablas~\ref{tab:lambda} y~\ref{tab:beta}). El multiplicativo no tiene parámetros.
+
+\paragraph{Criterio estadístico.} Cada variante se compara con su modelo base mediante $\Delta = \text{variante} - \text{base}$ por usuario. Para $\Delta$nDCG@10 y $\Delta$FSA@10 se calculan intervalos bootstrap pareados del 95\% (2.000 remuestreos de usuarios, percentil, semilla 42). El margen de relevancia es $\delta_M = 0{,}05 \cdot \text{nDCG}_{\text{val}}(M)$, fijado en validación ($\delta_{\text{ALS}} = 0{,}0032$, $\delta_{\text{BPR}} = 0{,}0040$). Si el límite inferior del intervalo de $\Delta$nDCG es mayor o igual que $-\delta_M$, la pérdida está \emph{dentro} del margen; si el superior es menor, es \emph{superior} al margen; en otro caso el resultado es \emph{inconcluso}. Además se aplica Wilcoxon pareado y bilateral sobre nDCG@10 y FSA@10, con corrección de Holm sobre la familia de 10 contrastes (5 variantes $\times$ 2 métricas). Una variante se describe como \emph{mejora nutricional con relevancia dentro del margen} si su intervalo de $\Delta$nDCG está dentro del margen y FSA@10 baja con evidencia en el contraste corregido. Un $p > 0{,}05$ no se interpreta como equivalencia.
+
+\begin{table}[!t]
+\centering
+\caption{Modelos de referencia en prueba (1.575 usuarios). En negrita, el mejor valor de cada columna.}
+\label{tab:referencia}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Modelo & P@10 & R@10 & nDCG@10 & FSA@10 $\downarrow$ & WHO@10 $\uparrow$ & Cob.@10 \\
+\midrule
+Random & 0,0023 & 0,0013 & 0,0024 & 9,1281 & 2,2123 & 88,19\% \\
+Most Popular & \textbf{0,0890} & \textbf{0,0586} & \textbf{0,1004} & 10,0036 & 1,7717 & 0,49\% \\
+Más saludable & 0,0064 & 0,0042 & 0,0051 & \textbf{4,0000} & \textbf{4,6985} & 0,19\% \\
+ALS & 0,0691 & 0,0506 & 0,0759 & 9,5786 & 1,9218 & 8,72\% \\
+BPR & 0,0874 & 0,0578 & 0,1000 & 9,9229 & 1,7353 & 0,66\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Variantes nutricionales en prueba, con el parámetro elegido en validación. $\Delta$ es la diferencia media por usuario frente al modelo base (ALS o BPR), con su intervalo bootstrap del 95\%. $p_{\text{Holm}}$ corresponde al Wilcoxon de nDCG@10; todos los contrastes de FSA@10 tienen $p_{\text{Holm}} < 10^{-249}$ (Tabla~\ref{tab:wilcoxon}).}
+\label{tab:estrategias}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrlrrrrr}
+\toprule
+Variante & Parám. & nDCG@10 & $\Delta$nDCG@10 [IC 95\%] & $-\delta_M$ & Margen & $p_{\text{Holm}}$ & FSA@10 & $\Delta$FSA@10 [IC 95\%] & WHO@10 & Cob.@10 \\
+\midrule
+ALS + aditivo & $\lambda=0,20$ & 0,0700 & $-$0,0059 [$-$0,0089; $-$0,0031] & $-$0,0032 & inconcluso & $5{,}6\cdot 10^{-7}$ & 8,41 & $-$1,16 [$-$1,19; $-$1,14] & 2,27 & 8,60\% \\
+BPR + aditivo & $\lambda=0,10$ & 0,0983 & $-$0,0017 [$-$0,0037; 0,0003] & $-$0,0040 & dentro & 0,0029 & 9,11 & $-$0,81 [$-$0,83; $-$0,79] & 1,96 & 0,70\% \\
+H-BPR & $\beta=0,01$ & 0,0955 & $-$0,0045 [$-$0,0074; $-$0,0017] & $-$0,0040 & inconcluso & 0,0029 & 9,06 & $-$0,86 [$-$0,88; $-$0,84] & 1,94 & 0,78\% \\
+ALS + multiplicativo & -- & 0,0349 & $-$0,0410 [$-$0,0467; $-$0,0351] & $-$0,0032 & superior & $9{,}9\cdot 10^{-40}$ & 5,47 & $-$4,11 [$-$4,14; $-$4,08] & 3,23 & 3,87\% \\
+BPR + multiplicativo & -- & 0,0354 & $-$0,0646 [$-$0,0715; $-$0,0579] & $-$0,0040 & superior & $1{,}9\cdot 10^{-64}$ & 5,10 & $-$4,83 [$-$4,84; $-$4,81] & 3,68 & 0,54\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.72\linewidth, trim=0 25 0 35, clip]{figuras/compromiso_test.png}
+\caption{nDCG@10 frente a FSA@10 (izquierda) y WHO@10 (derecha) para las diez configuraciones evaluadas en prueba. Los puntos no se conectan porque en prueba no se barren parámetros.}
+\label{fig:compromiso}
+\end{figure}
+
+\section{Análisis preliminar de resultados}
+
+\paragraph{Modelos de referencia.} Ningún modelo personalizado supera a Most Popular (Tabla~\ref{tab:referencia}). La diferencia de nDCG@10 entre BPR y Most Popular (0,1000 frente a 0,1004) no es significativa (Wilcoxon pareado, $p = 0{,}776$, test individual), lo que no demuestra que sean equivalentes; en promedio, el 85,1\% de las recetas del top-10 de BPR coincide con el de Most Popular, por lo que BPR reproduce casi por completo la popularidad. ALS queda un 24,5\% por debajo de Most Popular en nDCG@10 ($p = 3{,}9 \cdot 10^{-14}$), pero su cobertura (8,72\%) es trece veces la de BPR (0,66\%) y solo el 32,0\% de su top-10 coincide con Most Popular. Los tres modelos que usan el historial obtienen un FSA@10 superior al promedio del catálogo (9,12), coherente con el sesgo descrito en la Sección~1.
+
+\paragraph{Reordenamiento aditivo.} Sobre BPR, con $\lambda = 0{,}10$, FSA@10 baja un 8,2\% (de 9,92 a 9,11) y WHO@10 sube un 12,7\%, con una pérdida de nDCG@10 del 1,7\%. Esa pérdida es detectable ($p_{\text{Holm}} = 0{,}003$), pero su intervalo $[-0{,}0037; 0{,}0003]$ queda por encima de $-\delta_{\text{BPR}} = -0{,}0040$: es la única variante que cumple el criterio conjunto. Sobre ALS, $\lambda = 0{,}20$ reduce FSA@10 un 12,2\%, pero nDCG@10 cae un 7,8\% y el intervalo cruza el margen, por lo que el resultado es inconcluso. En validación conservaba el 95,3\% del nDCG base: el umbral de validación no garantiza el mismo comportamiento en prueba.
+
+\paragraph{H-BPR.} Con $\beta = 0{,}01$, FSA@10 baja un 8,7\% y nDCG@10 cae un 4,5\%; el intervalo $[-0{,}0074; -0{,}0017]$ cruza $-\delta_{\text{BPR}}$, por lo que el resultado es inconcluso. En validación, a igual FSA@10 (interpolando la curva del aditivo sobre BPR), el aditivo obtiene un nDCG@10 mayor para todos los $\beta$ evaluados, con ventajas entre 2,0\% y 15,2\% (Tabla~\ref{tab:beta}). Con la formulación actual, incorporar la salud durante el entrenamiento no mejora el compromiso frente al reordenamiento: es un resultado negativo preliminar.
+
+\paragraph{Multiplicativo.} Reduce FSA@10 a 5,47 (ALS) y 5,10 (BPR) y eleva WHO@10 a 3,23 y 3,68, pero nDCG@10 cae un 54,0\% y un 64,6\%, con pérdidas superiores al margen.
+
+\paragraph{Completitud nutricional.} (Tabla~\ref{tab:nutricion}, Anexo~B.) Para el aditivo y H-BPR, las medias entre posiciones completas casi no difieren de las medias sobre todas las posiciones, y la proporción de posiciones completas se mantiene o sube (BPR: 89,6\%; BPR + aditivo: 92,8\%; H-BPR: 91,8\%). En cambio, el multiplicativo baja esa proporción al 57,6\% (ALS) y 60,2\% (BPR), y Más saludable solo tiene un 8,0\% de posiciones completas, con 315 usuarios sin ninguna. Las estrategias más agresivas logran parte de su mejora con recetas cuyos puntajes podrían basarse en información incompleta; la asociación no implica causalidad, pero obliga a interpretar sus FSA y WHO con cautela.
+
+\paragraph{FSA, WHO y cobertura.} Minimizar FSA no maximiza WHO: con FSA@10 = 4,00, Más saludable obtiene WHO@10 = 4,70 y el aditivo con $\lambda = 1$ (validación), 3,28. Con el $\lambda$ elegido la cobertura casi no cambia (ALS: 8,72\% a 8,60\%; BPR: 0,66\% a 0,70\%), pero la coincidencia del top-10 de BPR con Most Popular baja del 85,1\% al 73,8\% (H-BPR: 69,4\%).
+
+\section{Problemas identificados}
+
+\begin{enumerate}\setlength{\itemsep}{0pt}
+    \item \textbf{Sesgo de popularidad.} Ningún modelo supera a Most Popular y BPR coincide en gran parte con sus listas.
+    \item \textbf{Bordes de las grillas.} Se eligen el menor número de factores y la menor tasa de aprendizaje evaluados.
+    \item \textbf{H-BPR.} El término de salud trata igual a pares con diferencias nutricionales grandes y pequeñas.
+    \item \textbf{Una semilla y solo FSA.} No se mide la variabilidad del entrenamiento, y $h_i$ ignora WHO.
+    \item \textbf{Completitud.} Las mayores mejoras coinciden con más recetas de nutrición incompleta.
+    \item \textbf{Prueba ya inspeccionada} en una experimentación preliminar; hoy todo se elige en validación, pero lo motivado por prueba es exploratorio.
+\end{enumerate}
+
+\section{Revisión del plan propuesto y ajustes}
+
+Respecto de la propuesta se hicieron cuatro ajustes justificados: SVD se reemplazó por modelos de ranking, la partición aleatoria por una temporal por usuario con validación separada, la elección de $\lambda$ y $\beta$ se trasladó a validación con una regla fijada de antemano, y el criterio basado en Bonferroni y en la ausencia de significancia se reemplazó por intervalos bootstrap frente a un margen y por Holm. Las restricciones por ingredientes no forman parte del compromiso: requieren una evaluación de compatibilidad independiente y se solapan con el post-procesado dietético de \cite{arenas2025hibridos}. La Tabla~\ref{tab:planificacion} resume el plan hasta la entrega final.
+
+\begin{center}
+\captionof{table}{Planificación hasta la entrega final.}
+\label{tab:planificacion}
+\footnotesize
+\begin{tabular}{lp{13.5cm}}
+\toprule
+Fechas & Actividades \\
+\midrule
+9--15 nov & Grillas ampliadas (con iteraciones y épocas); tres semillas; H-BPR ponderado por $|h_a - h_b|$; $h_i$ que combine FSA y WHO. \\
+16--22 nov & TF-IDF sobre ingredientes y LightFM \cite{kula2015metadata} con atributos (comparable con \cite{bastias2025food}); reordenamiento sobre ambos. \\
+23--29 nov & Blending CF+CB \cite{burke2002hybrid}; experimentos sobre las 3.434 recetas con nutrición completa. \\
+30 nov--8 dic & Póster (3 dic) y paper final (8 dic). \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\small
+\bibitem{li2024mealrec}
+Li, M., Li, L., Tao, X., \& Huang, J. X. (2024). MealRec+: A Meal Recommendation Dataset with Meal-Course Affiliation for Personalization and Healthiness. \textit{SIGIR '24}. \url{https://doi.org/10.1145/3626772.3657857}
+
+\bibitem{trattner2017investigating}
+Trattner, C., \& Elsweiler, D. (2017). Investigating the Healthiness of Internet-Sourced Recipes: Implications for Meal Planning and Recommender Systems. \textit{WWW '17}, 489--498. \url{https://doi.org/10.1145/3038912.3052573}
+
+\bibitem{howard2012nutritional}
+Howard, S., Adams, J., \& White, M. (2012). Nutritional content of supermarket ready meals and recipes by television chefs in the United Kingdom: cross sectional study. \textit{BMJ}, 345, e7607. \url{https://doi.org/10.1136/bmj.e7607}
+
+\bibitem{hu2008collaborative}
+Hu, Y., Koren, Y., \& Volinsky, C. (2008). Collaborative filtering for implicit feedback datasets. \textit{ICDM 2008}, 263--272. \url{https://doi.org/10.1109/ICDM.2008.22}
+
+\bibitem{rendle2009bpr}
+Rendle, S., Freudenthaler, C., Gantner, Z., \& Schmidt-Thieme, L. (2009). BPR: Bayesian personalized ranking from implicit feedback. \textit{UAI 2009}, 452--461.
+
+\bibitem{burke2002hybrid}
+Burke, R. (2002). Hybrid recommender systems: Survey and experiments. \textit{UMUAI}, 12(4), 331--370. \url{https://doi.org/10.1023/A:1021240730564}
+
+\bibitem{kula2015metadata}
+Kula, M. (2015). Metadata Embeddings for User and Item Cold-start Recommendations. \textit{CBRecSys 2015}, CEUR-WS Vol. 1448, 14--21.
+
+\bibitem{bastias2025food}
+Bastías Mendoza, A., Mundaca Zúñiga, A., \& Riquelme Le Roy, A. (2025). Food Recommender System: Balancing User Preferences and Health. Proyecto final IIC3633, 2025-2, PUC Chile.
+
+\bibitem{arenas2025hibridos}
+Arenas, F., Rebolledo, S., \& Romero, A. (2025). Sistemas Híbridos de Recomendación de Recetas Saludables y Personalizadas. Proyecto final IIC3633, 2025-1, PUC Chile.
+
+\bibitem{anusch2026sellos}
+Anusch, C., Villalobos, J., \& Villegas, A. (2026). Los Sistemas Recomendadores Conocen a los Sellos de Advertencia: Modelos Recomendadores de Recetas Consciente de la Nutrición. Proyecto final IIC3633, 2026-1, PUC Chile.
+
+\bibitem{fermandois2025recipe}
+Fermandois, A., Lara, E., \& Rojas, L. (2025). Recipe Recommendation and Promoting Healthier Alternatives: A Comparative Study between Traditional Models and LLMs. Proyecto final IIC3633, 2025-2, PUC Chile.
+\end{thebibliography}
+
+\newpage
+\appendix
+\section*{Anexo A. Detalles de implementación}
+
+Los experimentos se ejecutaron localmente con Python 3.13.11, NumPy 2.5.2, pandas 3.0.5, SciPy 1.17.1, matplotlib 3.11.1 e implicit 0.7.3, con semilla 42. El repositorio incluye la configuración (\texttt{config.json}), los registros de cada etapa y una reproducción completa desde un kernel nuevo, cuyas salidas coinciden con las reportadas.
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item \textbf{ALS.} Matriz binaria usuario-receta de entrenamiento; 20 iteraciones. Grilla: factores $\in \{32, 64\}$, regularización $\in \{0{,}01; 0{,}1\}$ y peso de confianza $\alpha \in \{1, 10, 40\}$.
+    \item \textbf{BPR-MF y H-BPR.} Implementación propia en NumPy con 64 factores, sesgo de ítem, inicialización $\mathcal{N}(0;\, 0{,}1^2)$, lotes de 1.024 pares y 40 épocas. Los negativos se muestrean uniformemente con hasta cinco intentos cuando coinciden con un positivo (en validación no quedaron coincidencias residuales). Las 992 recetas sin positivos en el entrenamiento interno se conservan como candidatas y pueden aparecer como negativos. Grilla: tasa de aprendizaje $\in \{0{,}005; 0{,}01; 0{,}05\}$ y regularización $\in \{0{,}001; 0{,}01\}$. H-BPR usa los hiperparámetros elegidos para BPR y $\beta \in \{0; 0{,}01; 0{,}02; 0{,}05; 0{,}10; 0{,}25; 0{,}50\}$; de 3.869.360 pares nutricionales propuestos, 3.014.232 (77,9\%) se usaron y el resto se descartó por empate de FSA.
+    \item \textbf{Tests.} \texttt{scipy.stats.wilcoxon} con \texttt{zero\_method="wilcox"} (excluye diferencias nulas) y aproximación asintótica: de una muestra y unilateral para la comparación con el catálogo, y pareado y bilateral para las variantes. Bootstrap percentil de medias pareadas con 2.000 remuestreos de usuarios. Los intervalos son individuales: Holm corrige los $p$-valores, no los intervalos.
+\end{itemize}
+
+\section*{Anexo B. Figuras y tablas complementarias}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figuras/cola_larga.png}
+\caption{Valoraciones por receta (izquierda) y porcentaje acumulado del historial (derecha). La línea punteada marca el 10\% de recetas más populares.}
+\label{fig:popularidad}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figuras/seleccion_lambda_validacion.png}
+\caption{Selección de $\lambda$ en validación para el aditivo sobre ALS y BPR.}
+\label{fig:lambda}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figuras/seleccion_beta_validacion.png}
+\caption{Selección de $\beta$ en validación para H-BPR.}
+\label{fig:beta}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Selección de hiperparámetros en validación (nDCG@10). En negrita, la configuración elegida.}
+\label{tab:grillas}
+\small
+\begin{tabular}{rrrr|rrr}
+\toprule
+\multicolumn{4}{c|}{ALS (12 combinaciones)} & \multicolumn{3}{c}{BPR (6 combinaciones)} \\
+\midrule
+Factores & Regularización & $\alpha$ & nDCG@10 & Tasa de apr. & Regularización & nDCG@10 \\
+\midrule
+\textbf{32} & \textbf{0,01} & \textbf{10} & \textbf{0,0638} & \textbf{0,005} & \textbf{0,001} & \textbf{0,0797} \\
+32 & 0,10 & 10 & 0,0636 & 0,005 & 0,010 & 0,0793 \\
+32 & 0,01 & 1 & 0,0623 & 0,010 & 0,010 & 0,0786 \\
+32 & 0,10 & 1 & 0,0622 & 0,010 & 0,001 & 0,0786 \\
+64 & 0,10 & 10 & 0,0544 & 0,050 & 0,010 & 0,0578 \\
+64 & 0,01 & 10 & 0,0543 & 0,050 & 0,001 & 0,0542 \\
+64 & 0,10 & 1 & 0,0489 &  &  &  \\
+64 & 0,01 & 1 & 0,0488 &  &  &  \\
+64 & 0,01 & 40 & 0,0446 &  &  &  \\
+64 & 0,10 & 40 & 0,0438 &  &  &  \\
+32 & 0,01 & 40 & 0,0384 &  &  &  \\
+32 & 0,10 & 40 & 0,0381 &  &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Reordenamiento aditivo en validación. «Admisible» indica que conserva al menos el 95\% del nDCG@10 base (umbral ALS: 0,0606; BPR: 0,0757). En negrita, el $\lambda$ elegido.}
+\label{tab:lambda}
+\small
+\begin{tabular}{r|rrrc|rrrc}
+\toprule
+ & \multicolumn{4}{c|}{ALS} & \multicolumn{4}{c}{BPR} \\
+$\lambda$ & nDCG@10 & FSA@10 & WHO@10 & Adm. & nDCG@10 & FSA@10 & WHO@10 & Adm. \\
+\midrule
+0,00 & 0,0638 & 9,57 & 1,93 & sí & 0,0797 & 9,86 & 1,77 & sí \\
+0,02 & 0,0642 & 9,52 & 1,94 & sí & 0,0792 & 9,79 & 1,78 & sí \\
+0,05 & 0,0641 & 9,41 & 1,97 & sí & 0,0788 & 9,60 & 1,82 & sí \\
+0,10 & 0,0629 & 9,19 & 2,04 & sí & \textbf{0,0773} & \textbf{9,04} & \textbf{1,98} & \textbf{sí} \\
+0,15 & 0,0618 & 8,91 & 2,13 & sí & 0,0755 & 8,61 & 2,14 & no \\
+0,20 & \textbf{0,0608} & \textbf{8,58} & \textbf{2,23} & \textbf{sí} & 0,0717 & 8,33 & 2,25 & no \\
+0,30 & 0,0534 & 7,63 & 2,54 & no & 0,0608 & 7,56 & 2,43 & no \\
+0,40 & 0,0417 & 6,19 & 2,96 & no & 0,0396 & 5,93 & 3,18 & no \\
+0,50 & 0,0274 & 4,69 & 3,26 & no & 0,0320 & 4,93 & 3,70 & no \\
+0,60 & 0,0213 & 4,19 & 3,23 & no & 0,0273 & 4,47 & 3,73 & no \\
+0,80 & 0,0169 & 4,01 & 3,03 & no & 0,0202 & 4,03 & 3,15 & no \\
+1,00 & 0,0120 & 4,00 & 3,28 & no & 0,0120 & 4,00 & 3,28 & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{H-BPR en validación y comparación con el aditivo sobre BPR a igual FSA@10 (interpolación lineal de la curva aditiva de la Tabla~\ref{tab:lambda}). En negrita, el $\beta$ elegido.}
+\label{tab:beta}
+\small
+\begin{tabular}{rrrrcrr}
+\toprule
+$\beta$ & nDCG@10 & FSA@10 & WHO@10 & Adm. & nDCG@10 aditivo & Ventaja del aditivo \\
+\midrule
+0,00 & 0,0797 & 9,86 & 1,77 & sí & -- & -- \\
+\textbf{0,01} & \textbf{0,0767} & \textbf{9,37} & \textbf{1,83} & \textbf{sí} & \textbf{0,0782} & \textbf{2,0\%} \\
+0,02 & 0,0720 & 8,86 & 1,94 & no & 0,0765 & 6,2\% \\
+0,05 & 0,0589 & 7,99 & 2,25 & no & 0,0668 & 13,4\% \\
+0,10 & 0,0521 & 7,47 & 2,38 & no & 0,0596 & 14,5\% \\
+0,25 & 0,0412 & 6,53 & 2,87 & no & 0,0474 & 15,2\% \\
+0,50 & 0,0357 & 5,84 & 3,26 & no & 0,0389 & 8,9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Wilcoxon pareado y bilateral en prueba. $n_0$: usuarios con diferencia nula (excluidos); $n$: usuarios usados en el test. Familia de Holm: 10 contrastes.}
+\label{tab:wilcoxon}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Variante & Métrica & $n_0$ & $n$ & $p$ crudo & $p_{\text{Holm}}$ \\
+\midrule
+ALS + aditivo & nDCG@10 & 791 & 784 & $1{,}9\cdot 10^{-7}$ & $5{,}6\cdot 10^{-7}$ \\
+ALS + aditivo & FSA@10 & 10 & 1.565 & $2{,}1\cdot 10^{-257}$ & $1{,}7\cdot 10^{-256}$ \\
+BPR + aditivo & nDCG@10 & 859 & 716 & 0,0016 & 0,0029 \\
+BPR + aditivo & FSA@10 & 48 & 1.527 & $1{,}7\cdot 10^{-251}$ & $1{,}0\cdot 10^{-250}$ \\
+H-BPR & nDCG@10 & 702 & 873 & 0,0015 & 0,0029 \\
+H-BPR & FSA@10 & 18 & 1.557 & $3{,}3\cdot 10^{-256}$ & $2{,}3\cdot 10^{-255}$ \\
+ALS + multiplicativo & nDCG@10 & 617 & 958 & $2{,}5\cdot 10^{-40}$ & $9{,}9\cdot 10^{-40}$ \\
+ALS + multiplicativo & FSA@10 & 0 & 1.575 & $5{,}6\cdot 10^{-259}$ & $5{,}0\cdot 10^{-258}$ \\
+BPR + multiplicativo & nDCG@10 & 511 & 1.064 & $3{,}7\cdot 10^{-65}$ & $1{,}9\cdot 10^{-64}$ \\
+BPR + multiplicativo & FSA@10 & 0 & 1.575 & $2{,}8\cdot 10^{-259}$ & $2{,}8\cdot 10^{-258}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{FSA@10 y WHO@10 sobre todas las posiciones y solo sobre las posiciones cuya receta tiene los ocho atributos nutricionales completos (15.750 posiciones por método; el catálogo tiene un 47,17\% de recetas completas). Las medias condicionales se calculan por usuario y se promedian entre los usuarios con al menos una posición completa.}
+\label{tab:nutricion}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & Posiciones & Usuarios & \multicolumn{2}{c}{FSA@10 $\downarrow$} & \multicolumn{2}{c}{WHO@10 $\uparrow$} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Método & completas (\%) & incluidos & Todas & Completas & Todas & Completas \\
+\midrule
+Random & 7.438 (47,2\%) & 1.574 & 9,13 & 9,23 & 2,21 & 2,05 \\
+Most Popular & 13.643 (86,6\%) & 1.575 & 10,00 & 9,85 & 1,77 & 1,68 \\
+Más saludable & 1.261 (8,0\%) & 1.260 & 4,00 & 4,00 & 4,70 & 4,00 \\
+ALS & 11.827 (75,1\%) & 1.575 & 9,58 & 9,54 & 1,92 & 1,85 \\
+BPR & 14.110 (89,6\%) & 1.575 & 9,92 & 9,81 & 1,74 & 1,67 \\
+ALS + aditivo & 11.942 (75,8\%) & 1.575 & 8,41 & 8,43 & 2,27 & 2,26 \\
+BPR + aditivo & 14.609 (92,8\%) & 1.575 & 9,11 & 9,08 & 1,96 & 1,93 \\
+H-BPR & 14.452 (91,8\%) & 1.575 & 9,06 & 9,06 & 1,94 & 1,91 \\
+ALS + multiplicativo & 9.071 (57,6\%) & 1.574 & 5,47 & 5,58 & 3,23 & 3,44 \\
+BPR + multiplicativo & 9.478 (60,2\%) & 1.575 & 5,10 & 5,18 & 3,68 & 3,98 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
