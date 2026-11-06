@@ -1,0 +1,308 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=blue!70!black
+}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vfill
+    
+    % Encabezado institucional
+    {\Large \textbf{Pontificia Universidad Católica de Chile}\par}
+    \vspace{0.3cm}
+    {\large Escuela de Ingeniería --- Departamento de Ciencia de la Computación\par}
+    \vspace{0.2cm}
+    {\large IIC3633 Sistemas Recomendadores (2026-2)\par}
+    
+    \vfill
+    
+    % Título del proyecto
+    {\huge \textbf{Recomendación de recetas con balance entre relevancia y calidad nutricional}\par}
+    \vspace{0.8cm}
+    {\Large \textbf{Informe intermedio (Midterm)}\par}
+    
+    \vfill
+    
+    % Integrantes y código
+    {\textbf{Grupo 11}\par}
+    \vspace{0.4cm}
+    {Juan Barra \quad Max Casassus \quad Isabel Quezada\par}
+    \vspace{0.6cm}
+    {\small Código: \url{https://github.com/MCasakufe/ProyectoRecSys}\par}
+    
+    \vfill
+    
+    % Fecha
+    {6 de noviembre de 2026\par}
+    
+    \vfill
+\end{titlepage}
+
+\vspace{-1 cm}
+
+\newpage
+
+
+\section{Progreso}
+\paragraph{}Para esta entrega se realizaron experimentos con los siguientes modelos:
+\begin{enumerate}
+    \item \textbf{Modelos de referencia}: Random; Most Popular (valoraciones en entrenamiento); Más saludable (FSA ascendente, desempate por WHO descendente); ALS \cite{hu2008collaborative}, con la biblioteca \texttt{implicit}; y BPR-MF \cite{rendle2009bpr}, de implementación propia. Los hiperparámetros de ALS y BPR se eligen por nDCG@10 en validación (Tabla \ref{tab:validación}) y luego se reentrenan con todo el entrenamiento; los detalles de implementación están en el Anexo A. SVD, usado en la propuesta, se descartó porque optimiza la predicción de notas.
+    \item \textbf{Reordenamiento}: Sea $\hat{s}_{ui}$ el puntaje del modelo normalizado por usuario a $[0,1]$ (min-max sobre las recetas candidatas). El reordenamiento aditivo es $\tilde{s}_{ui} = (1 - \lambda)\hat{s}_{ui} + \lambda h_i$ con doce valores de $\lambda$ entre 0 y 1, más densos cerca de 0 (Tabla \ref{tab:completo}). El multiplicativo es $\hat{\hat{s}}_{ui} = \hat{s}_{ui}(13 - \text{FSA}_i)$, siguiendo \cite{trattner2017investigating} en la forma descrita en \cite{li2024mealrec}; aquí se aplica sobre el puntaje normalizado porque los puntajes de ALS y BPR pueden ser negativos.
+    \item \textbf{H-BPR}: Sea $\hat{x}_{ui} = p_u^\top q_i + b_i$ el puntaje de BPR-MF y $\hat{x}_{uij} = \hat{x}_{ui} - \hat{x}_{uj}$. H-BPR agrega un término de salud a la función objetivo de BPR:
+\begin{equation}
+\mathcal{L}_{\text{H-BPR-OPT}} = \sum_{(u,i,j) \in D_S} \ln \sigma(\hat{x}_{uij}) + \beta \sum_{(u,i,k) \in D_H} \ln \sigma(\hat{x}_{uik}) - \lambda_\Theta \|\Theta\|^2
+\end{equation}
+donde $D_S$ contiene las tripletas de BPR $(i \in I_u^+, j \notin I_u^+)$ y $D_H = \{(u,i,k) : i,k \in I_u^+, h_i > h_k\}$. El segundo término enseña al modelo a ordenar más arriba la receta más sana entre pares de recetas que el usuario ya valoró. La función se optimiza de forma estocástica: por cada par $(u, i)$ muestreado se toma un negativo $j$ para el primer término y una segunda receta $k \in I_u^+$ para el segundo; el par $(i,k)$ se ordena para que la receta más sana quede primero y se descarta si ambas tienen el mismo FSA. La regularización se aplica solo en el paso del primer término, por lo que $\beta = 0$ recupera exactamente BPR-MF.
+
+\end{enumerate}
+
+
+
+\section{Análisis preliminar de resultados}
+\paragraph{Modelos de referencia.} Ningún modelo personalizado supera a Most Popular. La diferencia de nDCG@10 entre BPR y Most Popular (0,1000 frente a 0,1004) no es significativa (Wilcoxon pareado, $p = 0,776$, test individual), y en promedio el 85,1\% de las recetas del top-10 de BPR coincide con el de Most Popular: BPR reproduce casi por completo la popularidad. ALS queda un 24,4\% por debajo de Most Popular en nDCG@10, pero su cobertura (8,72\%) es trece veces la de BPR (0,66\%). Los tres modelos que usan el historial obtienen un FSA@10 superior al promedio del catálogo (9,12), lo que es coherente con el sesgo descrito en la Sección 1.
+
+\begin{table}[htbp]
+\centering
+\caption{Modelos de referencia con la partición temporal.}
+\label{tab:referencia}
+\begin{tabular}{lrrrrrr}
+\toprule
+Modelo & P@10 & R@10 & nDCG@10 & FSA@10 $\downarrow$ & WHO@10 $\uparrow$ & Cob.@10 \\
+\midrule
+Random & 0,0023 & 0,0013 & 0,0024 & 9,1281 & 2,2123 & 88,19\% \\
+Most Popular & \textbf{0,0890} & \textbf{0,0586} & \textbf{0,1004} & 10,0036 & 1,7717 & 0,49\% \\
+Más saludable & 0,0064 & 0,0042 & 0,0051 & \textbf{4,0000} & \textbf{4,6985} & 0,19\% \\
+ALS & 0,0691 & 0,0506 & 0,0759 & 9,5786 & 1,9219 & 8,72\% \\
+BPR & 0,0874 & 0,0578 & 0,1000 & 9,9229 & 1,7353 & 0,66\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Sin título.jpg}
+    \caption{nDCG@10 frente a FSA@10 (izquierda, eje invertido: hacia la derecha es más sano) y WHO@10 (derecha) para el reordenamiento aditivo, multiplicativo y H-BPR.}
+\end{figure}
+
+
+\label{fig:curvas_compromiso}
+
+\paragraph{Reordenamiento aditivo.} Cumple el criterio con $\lambda \in \{0,02; 0,05\}$ en ALS y con $\lambda \in \{0,02; 0,05; 0,10\}$ en BPR. En BPR con $\lambda = 0,10$ FSA@10 baja un 8,2\% (de 9,92 a 9,11) con una pérdida de nDCG@10 del 1,7\% que no es significativa; es decir, las listas alcanzan el nivel nutricional medio del catálogo (9,12) sin una pérdida significativa de relevancia. La caída de nDCG@10 pasa a ser significativa desde $\lambda = 0,10$ en ALS y desde $\lambda = 0,15$ en BPR.
+
+\begin{table}[htbp]
+\centering
+\caption{Para cada estrategia, la configuración con mayor reducción de FSA@10 que cumple el criterio, y el reordenamiento multiplicativo (que no lo cumple). Todas las reducciones de FSA@10 son significativas ($p < 0,0001$).}
+\label{tab:resumen_estrategias}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Configuración & nDCG@10 & $\Delta$nDCG@10 & $p$ (Bonf.) & FSA@10 & WHO@10 & Cob.@10 \\
+\midrule
+ALS + aditivo ($\lambda=0,05$) & 0,0748 & -0,0010 & 0,962 & 9,3748 & 1,9781 & 8,85\% \\
+BPR + aditivo ($\lambda=0,10$) & 0,0983 & -0,0017 & 0,098 & 9,1121 & 1,9557 & 0,70\% \\
+H-BPR ($\beta=0,01$) & 0,0955 & -0,0045 & 0,088 & 9,0597 & 1,9420 & 0,78\% \\
+ALS + multiplicativo & 0,0349 & -0,0410 & $<$0,0001 & 5,4714 & 3,2306 & 3,87\% \\
+BPR + multiplicativo & 0,0354 & -0,0646 & $<$0,0001 & 5,0963 & 3,6796 & 0,54\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{H-BPR.} Cumple el criterio solo con $\beta = 0,01$: FSA@10 baja un 8,7\% y nDCG@10 cae un 4,5\%, sin significancia tras la corrección ($p = 0,088$). Sin embargo, a igual FSA@10 el reordenamiento aditivo sobre BPR obtiene un nDCG@10 mayor para todos los $\beta$ evaluados (Tabla \ref{tab:hbpr_vs_aditivo}).
+
+\paragraph{Aditivo vs. multiplicativo.} Interpolando la curva aditiva al FSA@10 que alcanza el multiplicativo, este obtiene algo menos de nDCG@10 y algo más de WHO@10.
+
+\paragraph{Relación entre FSA y WHO.} Minimizar FSA no garantiza maximizar WHO. Las 102 recetas con $\text{FSA} = 4$ difieren en WHO.
+
+\paragraph{Cobertura.} El reordenamiento no amplía el catálogo recomendado.
+\section{Experimentación y evaluación}
+
+\section{Problemas identificados}
+
+\begin{enumerate}
+    \item \textbf{Sesgo de popularidad.} Con la partición temporal, los modelos personalizados no superan a Most Popular.
+    \item \textbf{Bordes de las grillas.} Las configuraciones elegidas usan los valores mínimos evaluados.
+    \item \textbf{H-BPR.} Una posible causa de su desempeño es que el término de salud trata igual a pares con diferencias nutricionales grandes y pequeñas.
+    \item \textbf{Una sola semilla.} Todos los resultados provienen de una única ejecución, sin estimar su variabilidad.
+    \item \textbf{Puntaje basado solo en FSA.} $h_i$ depende solo de FSA, lo que no optimiza WHO.
+    \item \textbf{Completitud de los puntajes.} FSA y WHO podrían estar calculados con información incompleta en más de la mitad de las recetas.
+\end{enumerate}
+
+\section{Revisión del plan propuesto y ajustes}
+
+\begin{table}[htbp]
+\centering
+\caption{Planificación hasta la entrega final.}
+\label{tab:planificacion}
+\begin{tabular}{lp{12cm}}
+\toprule
+Fechas & Actividades \\
+\midrule
+9--15 nov & Ampliar grillas de ALS y BPR, incluyendo iteraciones y épocas; tres semillas por configuración; H-BPR ponderado por $|h_i - h_k|$; puntaje $h_i$ que combine FSA y WHO. \\
+16--22 nov & Recomendador basado en contenido (TF-IDF sobre ingredientes) y LightFM \cite{kula2015metadata} con atributos de recetas, como baseline comparable con \cite{bastias2025food}; reordenamiento sobre ambos. \\
+23--29 nov & Blending CF+CB \cite{burke2002hybrid}; repetición de los experimentos en el subconjunto de 3.434 recetas con los ocho atributos nutricionales completos. \\
+30 nov--3 dic & Póster. \\
+4--8 dic & Paper final. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{li2024mealrec}
+Li, M., Li, L., Tao, X., \& Huang, J. X. (2024). MealRec+: A Meal Recommendation Dataset with Meal-Course Affiliation for Personalization and Healthiness. \textit{SIGIR '24}. \url{https://doi.org/10.1145/3626772.3657857}
+
+\bibitem{trattner2017investigating}
+Trattner, C., \& Elsweiler, D. (2017). Investigating the Healthiness of Internet-Sourced Recipes: Implications for Meal Planning and Recommender Systems. \textit{WWW '17}, 489--498. \url{https://doi.org/10.1145/3038912.3052573}
+
+\bibitem{howard2012nutritional}
+Howard, S., Adams, J., \& White, M. (2012). Nutritional content of supermarket ready meals and recipes by television chefs in the United Kingdom: cross sectional study. \textit{BMJ}, 345, e7607. \url{https://doi.org/10.1136/bmj.e7607}
+
+\bibitem{hu2008collaborative}
+Hu, Y., Koren, Y., \& Volinsky, C. (2008). Collaborative filtering for implicit feedback datasets. \textit{ICDM 2008}, 263--272. \url{https://doi.org/10.1109/ICDM.2008.22}
+
+\bibitem{rendle2009bpr}
+Rendle, S., Freudenthaler, C., Gantner, Z., \& Schmidt-Thieme, L. (2009). BPR: Bayesian personalized ranking from implicit feedback. \textit{UAI 2009}, 452--461.
+
+\bibitem{burke2002hybrid}
+Burke, R. (2002). Hybrid recommender systems: Survey and experiments. \textit{UMUAI}, 12(4), 331--370. \url{https://doi.org/10.1023/A:1021240730564}
+
+\bibitem{kula2015metadata}
+Kula, M. (2015). Metadata Embeddings for User and Item Cold-start Recommendations. \textit{Proceedings of the 2nd Workshop on New Trends on Content-Based Recommender Systems (CBRecSys 2015)}, CEUR-WS Vol. 1448, 14--21.
+
+\bibitem{bastias2025food}
+Bastías Mendoza, A., Mundaca Zúñiga, A., \& Riquelme Le Roy, A. (2025). Food Recommender System: Balancing User Preferences and Health. Proyecto final IIC3633, 2025-2, PUC Chile.
+
+\bibitem{fermandois2025recipe}
+Fermandois, A., Lara, E., \& Rojas, L. (2025). Recipe Recommendation and Promoting Healthier Alternatives: A Comparative Study between Traditional Models and LLMs. Proyecto final IIC3633, 2025-2, PUC Chile.
+
+\end{thebibliography}
+
+\newpage
+\appendix
+\section*{Anexo A. Detalles de implementación}
+
+Todos los experimentos se ejecutaron en Google Colab con NumPy 2.4.6, pandas 2.2.3, SciPy 1.16.3 e implicit 0.7.3, con semilla 42.
+
+\begin{itemize}
+    \item \textbf{ALS.} Matriz binaria usuario-receta de entrenamiento; 20 iteraciones. Grilla: factores $\in \{32, 64\}$, regularización $\in \{0,01; 0,1\}$ y peso de confianza $\in \{1, 10, 40\}$.
+    \item \textbf{BPR-MF y H-BPR.} Implementación propia en NumPy con 64 factores, sesgo de ítem, inicialización $\mathcal{N}(0; 0,01)$, descenso de gradiente estocástico con lotes de 1.024 pares y 40 épocas. Los negativos se muestrean uniformemente. Grilla: tasa de aprendizaje $\in \{0,005; 0,01; 0,05\}$ y regularización $\in \{0,001; 0,01\}$. H-BPR usa los hiperparámetros elegidos para BPR.
+    \item \textbf{Tests.} \texttt{scipy.stats.wilcoxon}: de una muestra y unilateral para la comparación con el catálogo, y pareado y bilateral para las variantes.
+\end{itemize}
+
+\section*{Anexo B. Resultados completos}
+
+\begin{table}[htbp]
+\centering
+\caption{Resultados completos del reordenamiento y de H-BPR.}
+\label{tab:completo}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+Configuración & Parámetro & P@10 & R@10 & nDCG@10 & FSA@10 & WHO@10 & Cob.@10 \\
+\midrule
+ALS + aditivo & 0,00 & 0,0691 & 0,0506 & 0,0759 & 9,5786 & 1,9219 & 8,72\% \\
+ALS + aditivo & 0,02 & 0,0690 & 0,0505 & 0,0755 & 9,5011 & 1,9408 & 8,76\% \\
+ALS + aditivo & 0,05 & 0,0681 & 0,0499 & 0,0748 & 9,3748 & 1,9781 & 8,85\% \\
+ALS + aditivo & 0,10 & 0,0670 & 0,0494 & 0,0733 & 9,1202 & 2,0513 & 8,80\% \\
+ALS + aditivo & 0,15 & 0,0662 & 0,0489 & 0,0722 & 8,7954 & 2,1486 & 8,74\% \\
+ALS + aditivo & 0,20 & 0,0636 & 0,0472 & 0,0699 & 8,4140 & 2,2705 & 8,60\% \\
+ALS + aditivo & 0,30 & 0,0547 & 0,0413 & 0,0594 & 7,4311 & 2,5919 & 7,91\% \\
+ALS + aditivo & 0,40 & 0,0415 & 0,0311 & 0,0448 & 6,1361 & 2,9811 & 5,77\% \\
+ALS + aditivo & 0,50 & 0,0245 & 0,0170 & 0,0298 & 4,7888 & 3,3023 & 2,87\% \\
+ALS + aditivo & 0,60 & 0,0173 & 0,0117 & 0,0234 & 4,2517 & 3,3042 & 1,58\% \\
+ALS + aditivo & 0,80 & 0,0118 & 0,0073 & 0,0177 & 4,0079 & 3,0638 & 1,11\% \\
+ALS + aditivo & 1,00 & 0,0021 & 0,0012 & 0,0022 & 4,0000 & 2,6799 & 1,03\% \\
+\midrule
+ALS + multiplicativo & - & 0,0310 & 0,0217 & 0,0349 & 5,4714 & 3,2306 & 3,87\% \\
+\midrule
+BPR + aditivo & 0,00 & 0,0874 & 0,0578 & 0,1000 & 9,9229 & 1,7353 & 0,66\% \\
+BPR + aditivo & 0,02 & 0,0864 & 0,0575 & 0,0996 & 9,8219 & 1,7599 & 0,66\% \\
+BPR + aditivo & 0,05 & 0,0869 & 0,0580 & 0,0998 & 9,5716 & 1,8283 & 0,66\% \\
+BPR + aditivo & 0,10 & 0,0865 & 0,0571 & 0,0983 & 9,1121 & 1,9557 & 0,70\% \\
+BPR + aditivo & 0,15 & 0,0829 & 0,0543 & 0,0932 & 8,7804 & 2,0672 & 0,74\% \\
+BPR + aditivo & 0,20 & 0,0780 & 0,0508 & 0,0857 & 8,4069 & 2,2160 & 0,76\% \\
+BPR + aditivo & 0,30 & 0,0639 & 0,0411 & 0,0679 & 7,2473 & 2,5115 & 0,73\% \\
+BPR + aditivo & 0,40 & 0,0423 & 0,0266 & 0,0441 & 5,6541 & 3,3315 & 0,58\% \\
+BPR + aditivo & 0,50 & 0,0293 & 0,0187 & 0,0336 & 4,8806 & 3,6718 & 0,52\% \\
+BPR + aditivo & 0,60 & 0,0223 & 0,0140 & 0,0281 & 4,4615 & 3,6879 & 0,43\% \\
+BPR + aditivo & 0,80 & 0,0124 & 0,0074 & 0,0194 & 4,0048 & 3,1097 & 0,37\% \\
+BPR + aditivo & 1,00 & 0,0021 & 0,0012 & 0,0022 & 4,0000 & 2,6799 & 1,03\% \\
+\midrule
+BPR + multiplicativo & - & 0,0309 & 0,0198 & 0,0354 & 5,0963 & 3,6796 & 0,54\% \\
+\midrule
+H-BPR & 0,00 & 0,0874 & 0,0578 & 0,1000 & 9,9229 & 1,7353 & 0,66\% \\
+H-BPR & 0,01 & 0,0832 & 0,0545 & 0,0955 & 9,0597 & 1,9420 & 0,78\% \\
+H-BPR & 0,02 & 0,0784 & 0,0513 & 0,0887 & 8,6444 & 2,0345 & 0,78\% \\
+H-BPR & 0,05 & 0,0670 & 0,0428 & 0,0723 & 7,9143 & 2,2389 & 0,78\% \\
+H-BPR & 0,10 & 0,0590 & 0,0371 & 0,0606 & 7,3963 & 2,2961 & 0,69\% \\
+H-BPR & 0,25 & 0,0391 & 0,0256 & 0,0442 & 6,4451 & 2,8580 & 0,73\% \\
+H-BPR & 0,50 & 0,0321 & 0,0212 & 0,0385 & 5,7292 & 3,3144 & 0,74\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{H-BPR frente al reordenamiento aditivo sobre BPR a igual FSA@10.}
+\label{tab:hbpr_vs_aditivo}
+\begin{tabular}{lrrrr}
+\toprule
+$\beta$ & FSA@10 & nDCG@10 H-BPR & nDCG@10 aditivo & Ventaja del aditivo \\
+\midrule
+0,01 & 9,06 & 0,0955 & 0,0975 & 2,0\% \\
+0,02 & 8,64 & 0,0887 & 0,0905 & 2,0\% \\
+0,05 & 7,91 & 0,0723 & 0,0781 & 7,5\% \\
+0,10 & 7,40 & 0,0606 & 0,0702 & 13,7\% \\
+0,25 & 6,45 & 0,0442 & 0,0559 & 21,0\% \\
+0,50 & 5,73 & 0,0385 & 0,0452 & 14,9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Selección de hiperparámetros en validación (nDCG@10). En negrita, la configuración elegida.}
+\label{tab:validación}
+\small
+\begin{tabular}{rrrr|rrr}
+\toprule
+\multicolumn{4}{c|}{ALS (12 combinaciones)} & \multicolumn{3}{c}{BPR (6 combinaciones)} \\
+\midrule
+Factores & Regularización & Confianza & nDCG@10 & Regularización & Tasa de apr. & nDCG@10 \\
+\midrule
+\textbf{32} & \textbf{0,01} & \textbf{10} & \textbf{0,0638} & \textbf{0,001} & \textbf{0,005} & \textbf{0,0797} \\
+32 & 0,10 & 10 & 0,0636 & 0,010 & 0,005 & 0,0793 \\
+32 & 0,01 & 1 & 0,0623 & 0,010 & 0,010 & 0,0786 \\
+32 & 0,10 & 1 & 0,0622 & 0,001 & 0,010 & 0,0786 \\
+64 & 0,10 & 10 & 0,0544 & 0,010 & 0,050 & 0,0578 \\
+64 & 0,01 & 10 & 0,0542 & 0,001 & 0,050 & 0,0542 \\
+64 & 0,10 & 1 & 0,0489 & & & \\
+64 & 0,01 & 1 & 0,0487 & & & \\
+64 & 0,01 & 40 & 0,0447 & & & \\
+64 & 0,10 & 40 & 0,0438 & & & \\
+32 & 0,01 & 40 & 0,0383 & & & \\
+32 & 0,10 & 40 & 0,0381 & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
