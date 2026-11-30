@@ -1,0 +1,177 @@
+% Poster final - IIC3633 2026-2 - Grupo 11. Compilar con pdfLaTeX (Overleaf).
+\documentclass[25pt, a0paper, portrait, margin=0mm, innermargin=15mm, blockverticalspace=12mm, colspace=12mm, subcolspace=0mm]{tikzposter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-nodecimaldot]{babel}
+\usepackage{amsmath, amssymb, booktabs, graphicx, xcolor}
+\usepackage{lmodern}
+
+% Paleta (misma de las figuras)
+\definecolor{azul}{HTML}{2a78d6}
+\definecolor{naranja}{HTML}{eb6834}
+\definecolor{aqua}{HTML}{1baf7a}
+\definecolor{amarillo}{HTML}{eda100}
+\definecolor{rojo}{HTML}{e34948}
+\definecolor{tinta}{HTML}{0b0b0b}
+\definecolor{tinta2}{HTML}{52514e}
+\definecolor{fondo}{HTML}{fcfcfb}
+\definecolor{titulo}{HTML}{1c3f6e}
+
+\definecolorstyle{g11}{
+  \definecolor{colorOne}{named}{titulo}
+  \definecolor{colorTwo}{named}{azul}
+  \definecolor{colorThree}{named}{naranja}
+}{
+  \colorlet{backgroundcolor}{fondo}
+  \colorlet{framecolor}{titulo}
+  \colorlet{titlefgcolor}{white}
+  \colorlet{titlebgcolor}{titulo}
+  \colorlet{blocktitlebgcolor}{titulo}
+  \colorlet{blocktitlefgcolor}{white}
+  \colorlet{blockbodybgcolor}{white}
+  \colorlet{blockbodyfgcolor}{tinta}
+  \colorlet{innerblocktitlebgcolor}{azul!12}
+  \colorlet{innerblocktitlefgcolor}{tinta}
+  \colorlet{innerblockbodybgcolor}{azul!5}
+  \colorlet{innerblockbodyfgcolor}{tinta}
+  \colorlet{notefgcolor}{tinta}
+  \colorlet{notebgcolor}{amarillo!25}
+  \colorlet{notefrcolor}{amarillo}
+}
+\usetheme{Simple}
+\usecolorstyle{g11}
+\useblockstyle{Default}
+\settitle{%
+  \centering\vbox{%
+    {\color{white}\fontsize{78}{90}\selectfont\bfseries ¿Cuánta relevancia cuesta una lista de recetas más sana?\par}
+    \vspace{0.6em}
+    {\color{white}\Large Salud durante el entrenamiento (H-BPR) vs.\ reordenamiento posterior en MealRec$^+$H\par}
+    \vspace{0.8em}
+    {\color{white}\large Juan Barra \quad Max Casassus \quad Isabel Quezada \qquad Grupo 11 · IIC3633 Sistemas Recomendadores 2026-2 · Pontificia Universidad Católica de Chile\par}
+  }}
+
+\newcommand{\cifra}[2]{{\fontsize{60}{64}\selectfont\bfseries\color{#1}#2}}
+\newcommand{\fig}[2][1]{\includegraphics[width=#1\linewidth]{figuras/#2}}
+
+\begin{document}
+\maketitle[width=0.97\paperwidth, roundedcorners=0, linewidth=0mm, titletotopverticalspace=0mm, titletoblockverticalspace=12mm, innersep=30mm]
+
+\begin{columns}
+%================================ COLUMNA 1 ================================
+\column{0.33}
+\block{Motivación}{
+Los recomendadores aprenden lo que la gente \emph{prefiere}, no lo que le hace bien. En MealRec$^+$H, el historial de los usuarios es \textbf{menos sano que el catálogo}:
+\vspace{0.5em}
+\begin{center}
+\cifra{naranja}{9,33} \quad vs. \quad \cifra{tinta2}{9,12}\\[0.2em]
+FSA medio por usuario vs.\ catálogo (menor = más sano)\\
+\textbf{79,8\%} de los usuarios sobre el catálogo (Wilcoxon, $p\approx10^{-145}$)
+\end{center}
+\vspace{0.5em}
+\innerblock{Pregunta}{\large ¿Cuánto puede mejorar la calidad nutricional de un top-10 de recetas, cuánta relevancia se pierde, y conviene meter la salud \textbf{al entrenar} o \textbf{después}?}
+}
+
+\block{Datos}{
+\begin{itemize}
+\item \textbf{MealRec$^+$H}: 1.575 usuarios, 7.280 recetas, 151.148 valoraciones (4–5 $\Rightarrow$ feedback implícito).
+\item \textbf{FSA} (4–12, menor mejor) y \textbf{WHO} (0–7, mayor mejor) por receta.
+\item Solo \textbf{47,2\%} de las recetas tiene los 8 nutrientes completos.
+\item Cola larga: el 10\% más popular concentra el 60,6\% de las valoraciones.
+\end{itemize}
+\fig[0.95]{cola_larga.png}
+}
+
+\block{Protocolo (prerregistrado)}{
+\begin{itemize}
+\item \textbf{Partición temporal} por usuario: 20\% más reciente a prueba; lo mismo dentro de entrenamiento para validación.
+\item \textbf{Todo se elige en validación} y se congela antes de prueba.
+\item \textbf{Regla para $\lambda$ y $\beta$:} entre las opciones que conservan $\geq95\%$ del nDCG@10 base, elegir el menor FSA@10.
+\item \textbf{Margen} $\delta_M=5\%$ del nDCG de validación. IC bootstrap pareado (2.000 réplicas) de $\Delta$nDCG:\\
+\textcolor{aqua}{\textbf{dentro}} si $\text{IC}_{\inf}\geq-\delta_M$ \;·\; \textcolor{rojo}{\textbf{supera}} si $\text{IC}_{\sup}<-\delta_M$ \;·\; \textcolor{amarillo}{\textbf{inconcluso}} si cruza.
+\item Wilcoxon pareado + \textbf{Holm} (20 contrastes). $p>0{,}05$ \emph{no} significa equivalencia.
+\item 3 semillas (42, 43, 44) para estabilidad.
+\end{itemize}
+}
+
+%================================ COLUMNA 2 ================================
+\column{0.34}
+\block{¿Dónde entra la salud?}{
+Sea $h_i=(12-\text{FSA}_i)/8$ y $\hat s_{ui}$ el score normalizado por usuario.
+\innerblock{Después: reordenamiento}{
+\textbf{Aditivo:} $(1-\lambda)\,\hat s_{ui}+\lambda\,h_i$ \quad (también con $h^{\text{comb}}=\tfrac12h+\tfrac12\,\text{WHO}/7$)\\
+\textbf{Multiplicativo:} $\hat s_{ui}\,(13-\text{FSA}_i)$ \hfill (Trattner \& Elsweiler, 2017)
+}
+\innerblock{Durante: H-BPR (variante propia de BPR)}{
+$\displaystyle\mathcal L=\sum\ln\sigma(s_{ui}-s_{uj})+\beta\sum_{h_a>h_b}\omega_{ab}\ln\sigma(s_{ua}-s_{ub})-\lambda_\Theta\|\Theta\|^2$\\[0.3em]
+\textbf{H-BPR}: $a,b$ vistas por $u$ \;·\; \textbf{H-BPR-w}: $\omega\propto|h_a-h_b|$ \;·\; \textbf{H-BPR-u}: $a,b$ \emph{no vistas}
+}
+\textbf{Modelos base:} Random, Most Popular, Más saludable, ALS, BPR, TF-IDF (ingredientes), híbrido estilo LightFM y \textbf{Blend} = 90\% BPR + 10\% TF-IDF.
+}
+
+\block{Modelos base en prueba}{
+\begin{center}\normalsize
+\begin{tabular}{lrrrr}
+\toprule
+Modelo & nDCG@10 & FSA@10$\downarrow$ & WHO@10$\uparrow$ & Cobertura \\
+\midrule
+Most Popular & 0,1004 & 10,00 & 1,77 & 0,5\% \\
+ALS & 0,0948 & 9,65 & 1,86 & 5,5\% \\
+BPR & 0,0978 & 9,68 & 1,82 & 0,5\% \\
+TF-IDF & 0,0118 & 9,65 & 1,77 & 5,9\% \\
+Híbrido & 0,0760 & 9,57 & 1,96 & 8,3\% \\
+\textbf{Blend} & \textbf{0,1040} & 9,60 & 1,82 & 0,5\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+Solo el \textbf{Blend} supera a Most Popular: $+0{,}0036$ [0,0005; 0,0067]. BPR comparte el 82\% de sus listas con Most Popular.
+}
+
+\block{Resultado principal: el compromiso en prueba}{
+\fig{efectos_test_es.pdf}
+\begin{itemize}
+\item \textbf{Aditivo}: FSA@10 baja 0,4–0,8 puntos (4–9\%) y WHO sube, con una pérdida de nDCG del 3–7\%, \textcolor{amarillo}{\textbf{inconclusa}} frente al margen.
+\item \textbf{Multiplicativo}: FSA baja 3,6–4,6 puntos, pero se pierde la \textbf{mitad} de la relevancia (\textcolor{rojo}{\textbf{supera}} el margen).
+\item \textbf{FSA+WHO} mejora más la salud que solo FSA, con la misma relevancia.
+\item \textbf{H-BPR} $\approx$ aditivo; \textbf{H-BPR-w} logra el menor FSA no multiplicativo (8,74).
+\item Ninguna variante cumple el criterio conjunto (el aditivo de BPR del H2 ya no lo cumple con el BPR mejor ajustado).
+\end{itemize}
+}
+
+%================================ COLUMNA 3 ================================
+\column{0.33}
+\block{Validación: frontera relevancia–salud}{
+\fig{frontera_validacion_es.pdf}
+A igual FSA@10, el \textbf{aditivo supera a H-BPR} por 3,8–13,2\% de nDCG. \textbf{H-BPR-w empata} ($-0{,}7\%$) con el $\beta$ elegido.
+}
+
+\block{¿Por qué H-BPR no gana? Todo pasa por $b_i$}{
+\fig[0.92]{diagnostico_hbpr_es.pdf}
+\begin{itemize}
+\item El término de salud solo ordena recetas \emph{ya vistas}, que nunca se recomiendan.
+\item \textbf{Intercambio de componentes:} factores de H-BPR + sesgo de BPR $\to$ FSA 9,81 (= BPR); factores de BPR + sesgo de H-BPR $\to$ FSA 9,24 (= H-BPR).
+\item Con 16 factores, BPR es casi una \textbf{popularidad aprendida}: solo con $b_i$ logra nDCG 0,0822 (vs.\ 0,0828).
+\end{itemize}
+\coloredbox[bgcolor=amarillo!20, fgcolor=tinta, framecolor=amarillo]{H-BPR no personaliza la salud: \textbf{repondera la popularidad} de las recetas según lo sanas que son.}
+}
+
+\block{Nutrición incompleta}{
+\begin{itemize}
+\item El aditivo \textbf{aumenta} la proporción de posiciones con nutrientes completos (BPR: 89,6\% $\to$ 91,4\%).
+\item El multiplicativo (59–66\%) y Más saludable (8\%) logran parte de su mejora con recetas \textbf{incompletas}.
+\item Con el catálogo restringido a las 3.434 recetas completas, el aditivo pierde más ($-0{,}0069$ nDCG) y \textbf{H-BPR-u} logra la misma mejora de FSA ($-0{,}67$) perdiendo menos ($-0{,}0040$). Es un resultado exploratorio.
+\end{itemize}
+}
+
+\block{Conclusiones}{
+\begin{enumerate}
+\item Un reordenamiento \textbf{aditivo suave} mejora FSA un 4–9\% con una pérdida de relevancia de 3–7\%, estadísticamente inconclusa respecto del margen del 5\%.
+\item \textbf{Entrenar con salud (H-BPR) iguala, pero no supera}, al reordenamiento; su efecto vive en el sesgo de ítem.
+\item El \textbf{Blend BPR + TF-IDF} es el único que supera a Most Popular y se combina bien con el reordenamiento.
+\item Próximo paso: llevar la salud a \textbf{factores personalizados} y muestrear pares entre los candidatos que compiten por el top-10.
+\end{enumerate}
+\vspace{0.3em}
+{\small Código, configuración prerregistrada y resultados: \texttt{github.com/MCasakufe/ProyectoRecSys}\\
+Ref.: Li et al.\ (SIGIR 2024) MealRec$^+$; Rendle et al.\ (UAI 2009) BPR; Hu et al.\ (ICDM 2008) ALS; Kula (2015) LightFM; Trattner \& Elsweiler (WWW 2017).}
+}
+\end{columns}
+\end{document}

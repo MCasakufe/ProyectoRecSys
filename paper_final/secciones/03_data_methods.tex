@@ -1,0 +1,26 @@
+\section{Dataset}
+\label{sec:data}
+
+MealRec$^+$H (commit \texttt{8bd7d7d}) contains 1{,}575 users, 7{,}280 recipes and 151{,}148 user--recipe ratings (density 1.32\%). Ratings are only 4 or 5, so we treat them as binary implicit feedback and exclude rating-prediction metrics. Popularity is concentrated: the top 10\% of recipes receive 60.6\% of ratings. FSA and WHO are available for every recipe, yet only 3{,}434 recipes (47.2\%) report all eight underlying nutrients (energy, fat, saturated fat, sodium, carbohydrates, fibre, sugars, protein) with a valid unit; sugars, which enter both scores, are the least covered (50.4\%). We found no documentation of how the scores were computed when inputs were missing, so we track completeness explicitly (Sec.~\ref{sec:complete}).
+
+\textbf{Split.} For each user with $n_u$ ratings, the $\max(1,\mathrm{round}(0.2\,n_u))$ most recent ones (by \texttt{dateLastModified}) form the test set (120{,}913 train / 30{,}235 test); the same rule inside train yields an inner-train and a validation set (96{,}734 / 24{,}179). Candidates are all recipes not seen in the training data of the phase; ties are broken by recipe index. Popularity and user profiles are computed only from the phase's training data.
+
+\section{Methods}
+\label{sec:methods}
+
+Let $I_u^+$ be the training recipes of user $u$ and $h_i=(12-\mathrm{FSA}_i)/8\in[0,1]$ a healthiness score. Every model outputs a score $s_{ui}$ for each candidate; $\hat s_{ui}$ denotes its per-user min--max normalisation over candidates.
+
+\textbf{Baselines.} Random; Most Popular (training frequency); Healthiest (FSA ascending, WHO descending).
+
+\textbf{Collaborative models.} ALS \cite{hu2008collaborative} via \texttt{implicit}, and BPR-MF \cite{rendle2009bpr} with item bias, $s_{ui}=p_u^\top q_i+b_i$, trained by mini-batch SGD on $\ln\sigma(s_{ui}-s_{uj})$ with uniformly sampled negatives (own NumPy implementation).
+
+\textbf{Content and hybrids.} \emph{TF-IDF}: recipes are represented by TF-IDF vectors of ingredient words (optionally with tags and category); a user profile is the $\ell_2$-normalised sum of their training recipes and $s_{ui}$ is the cosine similarity. \emph{LightFM-style hybrid}: as in \citet{kula2015metadata}, an item's embedding and bias are the average of the embeddings of its features (its ID, tags, category and, optionally, ingredients), trained with the same BPR loss. LightFM itself could not be built for CPython~3.13 on Windows, so we re-implemented this formulation in NumPy. \emph{Blend}: $(1-w)\,\hat s^{\mathrm{CF}}_{ui}+w\,\hat s^{\mathrm{TF\text{-}IDF}}_{ui}$ \cite{burke2002hybrid}.
+
+\textbf{Post-hoc health re-ranking.} \emph{Additive}: $(1-\lambda)\,\hat s_{ui}+\lambda\, h_i$, with $\lambda\in\{0,.02,.05,.1,.15,.2,.3,.4,.5,.6,.8,1\}$. \emph{Combined}: the same with $h^{\mathrm{comb}}_i=\tfrac12 h_i+\tfrac12\,\mathrm{WHO}_i/7$. \emph{Multiplicative}: $\hat s_{ui}\,(13-\mathrm{FSA}_i)$, following \citet{trattner2017healthiness} as described in \citet{li2024mealrec}; we apply it to $\hat s$ because ALS and BPR scores can be negative.
+
+\textbf{Training-time health injection (H-BPR).} H-BPR adds a health-ordering term to the BPR objective:
+\begin{equation}
+\textstyle\mathcal L=\sum_{D_S}\ln\sigma(s_{ui}-s_{uj})+\beta\sum_{D_H}\omega_{ab}\ln\sigma(s_{ua}-s_{ub})-\lambda_\Theta\|\Theta\|^2,
+\label{eq:hbpr}
+\end{equation}
+where $D_S$ holds BPR triples and $D_H$ health pairs $(u,a,b)$ with $h_a>h_b$. For every sampled positive we draw one health pair and discard it if $h_a=h_b$; regularisation is applied in the BPR step only, so $\beta=0$ recovers BPR exactly. We evaluate three variants: \textbf{H-BPR} (midterm formulation): $a,b\in I_u^+$, $\omega=1$; \textbf{H-BPR-w}: same pairs, weighted by $\omega_{ab}=|h_a-h_b|/c$, with $c$ the mean gap so that $\beta$ stays comparable; and \textbf{H-BPR-u}: $a,b$ are two \emph{unseen} recipes sampled uniformly, $\omega=1$. H-BPR-u is motivated by the diagnosis in Sec.~\ref{sec:hbpr}: ordering only rated recipes says little about the ranking of the unseen candidates.

@@ -1,0 +1,23 @@
+  metodo        fase      P@10      R@10   nDCG@10    FSA@10    WHO@10      H@10  completas@10  Cobertura@10  n_usuarios      variante  n_terminos  seleccionada
+0  tfidf  validacion  0.009968  0.006643  0.009952  9.633587  1.783048  0.275261      0.672825      0.070055        1575           ing        1615          True
+1  tfidf  validacion  0.007238  0.004461  0.007845  9.622222  1.816698  0.278375      0.614286      0.091621        1575  ing_tags_cat        1898         False
+hibrido (32, 0.01, 'tags_cat') [0.0194, 0.0245, 0.0325]
+hibrido (32, 0.05, 'tags_cat') [0.0371, 0.0437, 0.0581]
+hibrido (32, 0.05, 'tags_cat_ing') [0.0449, 0.0428, 0.0517]
+hibrido (32, 0.01, 'tags_cat_ing') [0.0344, 0.0399, 0.0447]
+hibrido (64, 0.01, 'tags_cat') [0.0195, 0.0254, 0.0333]
+hibrido (64, 0.05, 'tags_cat') [0.0363, 0.0425, 0.0534]
+hibrido (64, 0.01, 'tags_cat_ing') [0.034, 0.0396, 0.0444]
+hibrido (64, 0.05, 'tags_cat_ing') [0.0434, 0.042, 0.0483]
+[hibrido] 170.0s
+   factores    lr     atributos  epocas  n_atributos   metodo        fase      P@10      R@10   nDCG@10     FSA@10    WHO@10      H@10  completas@10  Cobertura@10  n_usuarios  seleccionada
+0        32  0.05      tags_cat      80         7640  hibrido  validacion  0.050159  0.040758  0.058051   9.556952  1.966413  0.293149      0.733397      0.111264        1575          True
+1        64  0.05      tags_cat      80         7640  hibrido  validacion  0.047238  0.036657  0.053416   9.530603  1.997841  0.297040      0.712190      0.150137        1575         False
+2        32  0.05  tags_cat_ing      80         9030  hibrido  validacion  0.043238  0.035738  0.051690   9.592190  1.932127  0.288497      0.708889      0.145330        1575         False
+3        64  0.05  tags_cat_ing      80         9030  hibrido  validacion  0.040762  0.033396  0.048277   9.528254  1.943048  0.293273      0.713841      0.182143        1575         False
+4        32  0.05  tags_cat_ing      20         9030  hibrido  validacion  0.038540  0.032860  0.044886   9.981524  1.770413  0.252613      0.830857      0.042445        1575         False
+5        32  0.01  tags_cat_ing      80         9030  hibrido  validacion  0.038603  0.032805  0.044687  10.056317  1.760571  0.247235      0.828000      0.029945        1575         False
+6        64  0.01  tags_cat_ing      80         9030  hibrido  validacion  0.037968  0.032252  0.044372  10.023429  1.786159  0.251118      0.821841      0.037225        1575         False
+7        32  0.05      tags_cat      40         7640  hibrido  validacion  0.037143  0.030353  0.043661   9.628000  1.993270  0.290626      0.718984      0.119368        1575         False
+8        64  0.05  tags_cat_ing      20         9030  hibrido  validacion  0.036889  0.031899  0.043383   9.956825  1.785524  0.255236      0.812952      0.051648        1575         False
+9        32  0.05  tags_cat_ing      40         9030  hibrido  validacion  0.035175  0.029920  0.042797   9.727302  1.835365  0.273141      0.767048      0.106593        1575         False

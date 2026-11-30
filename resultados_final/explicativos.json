@@ -1,0 +1,38 @@
+{
+  "most_popular": {
+    "ndcg_particion_aleatoria": 0.1199156152594922,
+    "ndcg_particion_temporal": 0.10042767134800876,
+    "ndcg_propuesta_H1_aleatoria_75_25": 0.1243
+  },
+  "fraccion_test_en_top10_train": 0.031817430130643296,
+  "fraccion_test_aleatorio_en_top10_train": 0.038796097238299986,
+  "fraccion_test_en_top36_train": 0.09502232511989417,
+  "fraccion_test_aleatorio_en_top36_train": 0.10964114436910864,
+  "fraccion_test_en_top100_train": 0.18855630891351083,
+  "fraccion_test_aleatorio_en_top100_train": 0.2162394575822722,
+  "fraccion_train_en_top36": 0.11707591408698817,
+  "spearman_pop_train_test": 0.659814202376241,
+  "fraccion_objetivos_test_sin_soporte": 0.023714238465354722,
+  "fecha_mediana_por_conjunto": {
+    "test": "2012-07-05 20:23:21.693000",
+    "train_interno": "2008-08-30 05:13:38.703000",
+    "validacion": "2010-10-09 17:03:58.100000"
+  },
+  "bpr_aditivo_wilcoxon_vs_media": {
+    "media": -0.0016783253561049934,
+    "n_cero": 859,
+    "n_pos": 287,
+    "n_neg": 429,
+    "media_no_nulas": -0.0036918469774655936,
+    "mediana_no_nulas": -0.006744848662945613,
+    "p_wilcoxon": 0.0016571473580471584,
+    "p_signo": 1.2497356543136643e-07,
+    "suma_positivas": 14.93869877949496,
+    "suma_negativas": -17.582061215360323
+  },
+  "margen_efectivo_test": {
+    "delta_bpr": 0.00398639873171282,
+    "ndcg_bpr_test": 0.10001097175373645,
+    "porcentaje": 0.039859614018437795
+  }
+}

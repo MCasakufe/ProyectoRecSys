@@ -32,3 +32,6 @@ registros/incidencias_integracion12.json
 Thumbs.db
 [Dd]esktop.ini
 ~$*
+
+# README obligatorio de la entrega final
+!README.md

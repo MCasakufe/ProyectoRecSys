@@ -1,0 +1,10 @@
+\section{Conclusions}
+\label{sec:conclusion}
+
+How much nutrition can a top-10 recipe list gain, and at what cost? On MealRec$^+$H, a light additive re-ranking lowers FSA@10 by 0.4--0.8 points (4--9\%) and raises WHO@10, at a 3--7\% mean loss of nDCG@10. Under a pre-registered 5\% margin and paired bootstrap intervals, that loss is statistically inconclusive, neither shown to be negligible nor shown to be excessive. Multiplicative re-ranking buys 3.6--4.6 FSA points at the price of half the relevance, partly through recipes with incomplete nutrients. Injecting health during training (H-BPR) matches post-hoc re-ranking but does not beat it, and we showed why: its pairwise health term only orders rated recipes, so its entire effect is a health-aware re-weighting of the item bias, a global popularity term. The weighted variant H-BPR-w is the most promising training-time option, and on the catalogue with complete nutrients training-time injection becomes competitive. Among base models, only a blend of BPR with ingredient TF-IDF beats Most Popular, and it composes well with re-ranking.
+
+Future work should place the health signal where it can personalise (user-specific health factors rather than an item bias), sample health pairs from the candidates that actually compete for the top-10, and validate offline gains with users.
+
+\textbf{Reproducibility.} Code, the pre-registered configuration, per-user results and logs: \url{https://github.com/MCasakufe/ProyectoRecSys}.
+
+\textbf{Use of AI.} Claude (Anthropic) assisted with code for the final experiments and with drafting and editing this paper; the authors reviewed every result and statement.

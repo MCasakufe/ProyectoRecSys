@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "etapa": "entrega_final",
+  "fecha_prerregistro": "2026-11-30",
+  "nota": "Protocolo fijado antes de ejecutar cualquier experimento final. Toda seleccion se hace con train_interno -> validacion; test se evalua una sola vez con configuraciones congeladas en resultados_final/congelada_final.json. La particion persistida (resultados/particiones.csv) no cambia.",
+  "k": 10,
+  "semilla_principal": 42,
+  "semillas_estabilidad": [42, 43, 44],
+  "retencion_ndcg": 0.95,
+  "margen_relativo_delta": 0.05,
+  "salud": {
+    "h_fsa": "(12 - FSA) / 8",
+    "h_comb": "0.5 * (12 - FSA) / 8 + 0.5 * WHO / 7",
+    "regla_seleccion_h_fsa": "entre admisibles (nDCG >= 0.95 nDCG_base) minimo FSA@10; desempates mayor WHO, mayor nDCG, menor parametro; si no mejora, parametro 0",
+    "regla_seleccion_h_comb": "entre admisibles maximo H@10 = media de h_comb en el top-10; desempates mayor nDCG, menor parametro; si no mejora, parametro 0"
+  },
+  "als": {
+    "grilla": {"factores": [16, 32, 64, 128], "regularizacion": [0.01, 0.1, 1.0], "alpha": [1, 5, 10, 20, 40], "iteraciones": [20, 50]},
+    "seleccion": "max nDCG@10 validacion; desempates menos factores, mayor regularizacion, menor alpha, menos iteraciones"
+  },
+  "bpr": {
+    "fijos": {"batch": 1024, "intentos_negativos": 5, "init_std": 0.1},
+    "grilla": {"factores": [16, 32, 64, 128], "lr": [0.001, 0.0025, 0.005, 0.01], "regularizacion": [0.0001, 0.001, 0.01], "epocas": [20, 40, 80]},
+    "epocas_por_checkpoint": "una corrida de 80 epocas por combinacion, evaluada en las epocas 20, 40 y 80",
+    "seleccion": "max nDCG@10 validacion; desempates menos factores, mayor regularizacion, menor lr, menos epocas"
+  },
+  "hbpr": {
+    "base": "hiperparametros BPR seleccionados en esta etapa",
+    "grilla_beta": [0, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5],
+    "variantes": {
+      "hbpr": "par nutricional entre dos positivas de entrenamiento (formulacion H2)",
+      "hbpr_w": "igual que hbpr, gradiente nutricional ponderado por |h_a - h_b| / c, con c = media de |h_a - h_b| entre pares de positivas del mismo usuario con h distinto (calculada en train de la fase)",
+      "hbpr_u": "par nutricional entre dos recetas no vistas por el usuario, muestreadas uniformemente (motivado por el diagnostico: el termino H2 solo ordena recetas vistas)"
+    },
+    "seleccion": "regla h_fsa con BPR seleccionado como referencia",
+    "diagnostico": "correlacion de Spearman entre sesgo de item b_i y h; FSA@10/nDCG@10 al puntuar solo con b_i, solo con p_u^T q_i, y al intercambiar los sesgos de BPR y H-BPR"
+  },
+  "contenido": {
+    "tfidf": {
+      "variantes": {"ing": "palabras de ingredientes", "ing_tags_cat": "palabras de ingredientes + tags + categoria"},
+      "parametros": {"min_df": 2, "sublinear_tf": true, "norm": "l2"},
+      "perfil_usuario": "suma de filas TF-IDF de las recetas de entrenamiento, normalizada L2; score = coseno",
+      "seleccion": "max nDCG@10 validacion"
+    },
+    "hibrido_lightfm_style": {
+      "descripcion": "Implementacion propia en NumPy al estilo LightFM (Kula, 2015): q_i = sum_f x_if e_f y b_i = sum_f x_if b_f con x_i normalizado por fila sobre [id de receta, tags, categoria, (ingredientes)]; usuarios con embedding de id; perdida BPR con el mismo muestreo de negativos. LightFM no se pudo instalar en CPython 3.13/Windows.",
+      "grilla": {"factores": [32, 64], "lr": [0.01, 0.05], "atributos": ["tags_cat", "tags_cat_ing"], "epocas": [20, 40, 80]},
+      "regularizacion": 0.0001,
+      "seleccion": "max nDCG@10 validacion; desempates menos factores, menor lr, menos epocas"
+    },
+    "blending": {
+      "formula": "(1 - w) * minmax(score_CF) + w * minmax(score_TFIDF), minmax por usuario entre candidatas",
+      "cf": "el mejor entre ALS y BPR seleccionados por nDCG@10 de validacion",
+      "grilla_w": [0, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0],
+      "seleccion": "max nDCG@10 validacion; desempate menor w"
+    }
+  },
+  "reordenamiento": {
+    "grilla_lambda": [0, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0],
+    "aditivo": "(1 - lambda) * minmax(score) + lambda * h",
+    "multiplicativo": "minmax(score) * (13 - FSA)",
+    "bases": ["als", "bpr", "blend", "hibrido"]
+  },
+  "catalogo_completo": {
+    "descripcion": "Candidatas y objetivos restringidos a las 3.434 recetas con nutricion_completa_8; modelos entrenados con todo el entrenamiento de la fase; usuarios sin objetivos completos se excluyen y se informan",
+    "metodos": ["most_popular", "mas_saludable", "als", "bpr", "bpr_aditivo", "hbpr", "hbpr_u", "blend", "blend_aditivo"],
+    "seleccion": "lambda y beta se reseleccionan en validacion con la misma regla dentro del catalogo restringido"
+  },
+  "test": {
+    "familia_holm": [
+      ["als_aditivo", "als"],
+      ["bpr_aditivo", "bpr"],
+      ["bpr_aditivo_comb", "bpr"],
+      ["hbpr", "bpr"],
+      ["hbpr_w", "bpr"],
+      ["hbpr_u", "bpr"],
+      ["blend_aditivo", "blend"],
+      ["hibrido_aditivo", "hibrido"],
+      ["als_multiplicativo", "als"],
+      ["bpr_multiplicativo", "bpr"]
+    ],
+    "metricas_familia": ["nDCG@10", "FSA@10"],
+    "comparaciones_descriptivas_sin_familia": [["bpr", "most_popular"], ["blend", "bpr"], ["hibrido", "bpr"], ["tfidf", "most_popular"]],
+    "bootstrap": {"replicas": 2000, "semilla": 42, "nivel": 0.95, "tipo": "percentil de medias pareadas"},
+    "wilcoxon": {"zero_method": "wilcox", "alternative": "two-sided", "method": "asymptotic"},
+    "complemento_wilcoxon": "Se informan tambien n_0, n+, n-, y la prueba de signo para explicar discrepancias entre el IC de la media y Wilcoxon",
+    "criterio_conjunto": "IC de Delta nDCG con limite inferior >= -delta_M y FSA@10 menor con p_Holm < 0.05",
+    "sensibilidad_margen": "repetir la clasificacion con delta = 0.05 * nDCG_test(M) (solo descriptivo)",
+    "semillas": "la inferencia principal usa semilla 42; las semillas 43 y 44 se reportan como media +- desviacion y se indica si la clasificacion del margen cambia"
+  },
+  "analisis_explicativos": {
+    "most_popular_particion_aleatoria": "nDCG@10 de Most Popular con una particion aleatoria por usuario 80/20 (semilla 42) frente a la temporal, mas deriva de popularidad entre entrenamiento y test",
+    "coincidencia_most_popular": "fraccion media del top-10 compartida con Most Popular"
+  }
+}

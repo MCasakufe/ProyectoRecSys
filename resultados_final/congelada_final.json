@@ -1,0 +1,61 @@
+{
+  "semilla": 42,
+  "als": {
+    "factores": 16,
+    "regularizacion": 0.01,
+    "alpha": 5,
+    "iteraciones": 20
+  },
+  "bpr": {
+    "factores": 16,
+    "lr": 0.01,
+    "regularizacion": 0.01,
+    "epocas": 20
+  },
+  "tfidf": {
+    "variante": "ing"
+  },
+  "hibrido": {
+    "factores": 32,
+    "lr": 0.05,
+    "atributos": "tags_cat",
+    "epocas": 80,
+    "regularizacion": 0.0001
+  },
+  "blend": {
+    "cf": "bpr",
+    "w": 0.1
+  },
+  "lambda": {
+    "als": 0.2,
+    "bpr": 0.05,
+    "blend": 0.1,
+    "hibrido": 0.05
+  },
+  "lambda_comb": {
+    "als": 0.2,
+    "bpr": 0.1,
+    "blend": 0.15,
+    "hibrido": 0.05
+  },
+  "lambda_restringido": {
+    "bpr": 0.1,
+    "blend": 0.1
+  },
+  "delta": {
+    "als": 0.004089028056039249,
+    "bpr": 0.00414056333822221,
+    "blend": 0.004347455775270602,
+    "hibrido": 0.002902571484054556
+  },
+  "beta": {
+    "seen": 0.01,
+    "seen_w": 0.01,
+    "unseen": 0.1
+  },
+  "beta_restringido": {
+    "seen": 0.01,
+    "seen_w": 0.01,
+    "unseen": 0.5
+  }
+}
