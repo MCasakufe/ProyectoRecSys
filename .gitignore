@@ -35,3 +35,7 @@ Thumbs.db
 
 # README obligatorio de la entrega final
 !README.md
+# Figuras vectoriales usadas por el paper y el poster
+!paper_final/figuras/*.pdf
+!poster_final/figuras/*.pdf
+!resultados_final/figuras/*.pdf
