@@ -1,0 +1,277 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Jacobs Landscape Poster, version 1.0 (29/03/13)
+% Computational Physics and Biophysics Group, Jacobs University
+% Further modified by Nathaniel Johnston (nathaniel@njohnston.ca)
+% Downloaded from LaTeXTemplates.com
+% License: CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+% Adaptación del Grupo 11, IIC3633, 2026-2
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[final]{beamer}
+% Las medidas impresas de la plantilla son 48 x 36 pulgadas.
+\usepackage[size=custom,width=121.92,height=91.44,scale=1.24]{beamerposter}
+\usetheme{confposter}
+\usepackage[spanish,es-nodecimaldot,shorthands=off]{babel}
+\usepackage{booktabs}
+\usepackage{qrcode}
+\usetikzlibrary{positioning,arrows.meta}
+
+\definecolor{tinta}{HTML}{182A38}
+\definecolor{verde}{HTML}{376218}
+\definecolor{ambar}{HTML}{81501E}
+\definecolor{verdeoscuro}{HTML}{096250}
+\definecolor{regla}{HTML}{D6DED5}
+\definecolor{fondoazul}{HTML}{ECF2F9}
+\definecolor{fondoumbral}{HTML}{F6EDE1}
+\setbeamercolor{block title}{fg=verde,bg=white}
+\setbeamercolor{block body}{fg=tinta,bg=white}
+\setbeamercolor{block alerted title}{fg=white,bg=jblue}
+\setbeamercolor{block alerted body}{fg=tinta,bg=fondoazul}
+\setbeamerfont{block body}{size=\fontsize{37}{47}\selectfont}
+
+\newlength{\sepwid}
+\newlength{\onecolwid}
+\newlength{\twocolwid}
+\setlength{\sepwid}{0.024\paperwidth}
+\setlength{\onecolwid}{0.22\paperwidth}
+\setlength{\twocolwid}{0.464\paperwidth}
+
+\newcommand{\detalle}{\fontsize{28}{35}\selectfont}
+\newcommand{\rotulo}{\fontsize{31}{38}\selectfont}
+\newcommand{\dato}[1]{{\color{jblue}\sffamily\bfseries\fontsize{57}{64}\selectfont #1}}
+\newcommand{\valor}[2]{\dato{#1}\enspace #2\par\vspace{0.105in}}
+\newcommand{\separacion}{\vspace{0.24in}}
+\newcommand{\repo}{https://github.com/MCasakufe/ProyectoRecSys}
+
+\title[Recomendación de recetas]{Recomendación de recetas con balance entre relevancia y calidad nutricional}
+\author{Juan Barra, Max Casassus, Isabel Quezada}
+\institute{Grupo 11 \quad\textbullet\quad IIC3633 Sistemas Recomendadores 2026-2
+  \quad\textbullet\quad Pontificia Universidad Católica de Chile}
+
+\newcommand{\flujo}[6]{%
+  \centering
+  \begin{tikzpicture}[
+    paso/.style={draw=#1!45,fill=#1!7,rounded corners=6pt,line width=1.5pt,
+      text=tinta,text width=8.75in,minimum height=1.10in,align=center,
+      font=\sffamily\rotulo,inner sep=11pt},
+    nutricion/.style={draw=#1,fill=#1!15,line width=2.3pt},
+    flecha/.style={-{Stealth[length=10pt,width=13pt]},draw=#1,line width=2pt}]
+    \node[paso] (primero) {#2};
+    \node[paso,below=0.29in of primero,#3] (segundo) {#4};
+    \node[paso,below=0.29in of segundo,#5] (tercero) {#6};
+    \draw[flecha] (primero) -- (segundo);
+    \draw[flecha] (segundo) -- (tercero);
+  \end{tikzpicture}\par
+}
+
+% Gráfico vectorial. Las coordenadas de nDCG y el margen se expresan en milésimas.
+\newcommand{\filaResultado}[8]{%
+  \pgfmathsetmacro{\punto}{14.75+0.92*(#3)}%
+  \pgfmathsetmacro{\inicio}{14.75+0.92*(#4)}%
+  \pgfmathsetmacro{\fin}{14.75+0.92*(#5)}%
+  \node[anchor=west] at (0.02,#2) {#1};
+  \node[font=\sffamily\rotulo\bfseries,text=#8] at (5.72,#2) {#6};
+  \draw[#8,line width=3.2pt] (\inicio,#2) -- (\fin,#2);
+  \draw[#8,line width=2.2pt] (\inicio,{#2-.09}) -- (\inicio,{#2+.09})
+    (\fin,{#2-.09}) -- (\fin,{#2+.09});
+  \filldraw[fill=#8,draw=white,line width=1.5pt] (\punto,#2) circle[radius=8.5pt];
+  \node[anchor=west,font=\sffamily\rotulo\bfseries,text=#8] at (17.55,#2) {#7};
+}
+
+\newcommand{\graficoResultados}{%
+  \begin{tikzpicture}[x=1in,y=1.18in,
+    every node/.style={font=\sffamily\rotulo,text=tinta,inner sep=0pt}]
+    \path[use as bounding box] (0,0.02) rectangle (21.65,5.77);
+    \pgfmathsetmacro{\umbral}{14.75+0.92*(-4.140563338)}
+    \fill[fondoumbral] (6.48,0.65) rectangle (\umbral,4.85);
+    \foreach \x/\marca in {-8/$-8$,-6/$-6$,-4/$-4$,-2/$-2$,0/0,2/2}{
+      \pgfmathsetmacro{\pos}{14.75+0.92*\x}
+      \draw[regla,line width=1.2pt] (\pos,0.65) -- (\pos,4.85);
+      \node[anchor=north,font=\sffamily\detalle] at (\pos,0.53) {\marca};
+    }
+    \draw[tinta,line width=1.4pt] (14.75,0.65) -- (14.75,4.85);
+    \draw[ambar,densely dashed,line width=2.2pt] (\umbral,0.65) -- (\umbral,4.85);
+    \draw[regla,line width=1.3pt] (0,4.93) -- (21.65,4.93);
+    \foreach \y in {1.47,2.27,3.07,3.87}{
+      \draw[regla,line width=0.8pt] (0,\y) -- (6.35,\y) (17.40,\y) -- (21.65,\y);
+    }
+    \node[anchor=west,font=\sffamily\rotulo\bfseries] at (0,5.43) {Variante};
+    \node[font=\sffamily\rotulo\bfseries] at (5.72,5.43) {$\Delta$ FSA@10};
+    \node[font=\sffamily\rotulo\bfseries] at (11.74,5.43) {$\Delta$ nDCG@10 $\times 1\,000$};
+    \node[anchor=west,font=\sffamily\rotulo\bfseries] at (17.55,5.43) {Frente al margen};
+    \input{datos_resultados}
+  \end{tikzpicture}%
+}
+
+\begin{document}
+\addtobeamertemplate{block end}{}{\vspace*{0.60ex}}
+\addtobeamertemplate{block alerted end}{}{\vspace*{0.60ex}}
+
+\begin{frame}[t]
+\begin{columns}[T]
+  \begin{column}{\sepwid}\end{column}
+  \begin{column}{\onecolwid}
+    \begin{block}{Pregunta de investigación}
+      \RaggedRight
+      {\color{jblue}\bfseries\fontsize{44}{53}\selectfont
+        \textquestiondown{}Cuánta relevancia cuesta un \mbox{top-10} de recetas más saludables?\par}
+      \separacion
+      En MealRec$^+$H, el FSA medio de los historiales, dando el mismo peso a cada usuario, fue \textbf{9,33},
+      frente a \textbf{9,12} al promediar las recetas del catálogo.
+    \end{block}
+
+    \begin{block}{Datos}
+      \RaggedRight
+      \valor{1\,575}{usuarios}
+      \valor{7\,280}{recetas}
+      \valor{151\,148}{valoraciones de 4 o 5}
+      \vspace{0.12in}
+      Tratamos las valoraciones como interacciones positivas.
+      \textbf{3\,434 recetas (47,2\,\%)} tienen datos utilizables para los ocho nutrientes auditados.
+    \end{block}
+
+    \begin{block}{Evaluación}
+      \RaggedRight
+      \textbf{Partición temporal por usuario.} Aproximadamente 64\,\% para entrenamiento, 16\,\% para validación y el 20\,\% más reciente para prueba.
+      \separacion
+
+      \textbf{Selección en validación.} Ajustamos las bases por nDCG@10 y elegimos los pesos nutricionales que más mejoran su objetivo conservando al menos el 95\,\% del nDCG@10 base.
+      \separacion
+
+      \textbf{Prueba.} Reentrenamos con entrenamiento y validación. El margen de cada base se fija en el 5\,\% de su nDCG@10 de validación.
+    \end{block}
+
+    \begin{block}{Métricas}
+      \RaggedRight
+      \textbf{nDCG@10} premia colocar las recetas positivas reservadas para prueba en las primeras posiciones.
+      \textbf{FSA} (4 a 12, menor es mejor) y \textbf{WHO} (0 a 7, mayor es mejor) se promedian en el top-10.
+    \end{block}
+
+    \begin{block}{Modelos de referencia}
+      \RaggedRight
+      nDCG@10 en prueba, semilla 42.\par
+      BPR \textbf{0,0978} (referencia de H-BPR).\par
+      Most Popular \textbf{0,1004} (frecuencia).\par
+      Blend (BPR + TF-IDF) \textbf{0,1040}.
+    \end{block}
+  \end{column}
+  \begin{column}{\sepwid}\end{column}
+
+  \begin{column}{\twocolwid}
+    \begin{columns}[T,totalwidth=\twocolwid]
+      \begin{column}{\onecolwid}
+        \begin{block}{Durante el entrenamiento}
+          \flujo{jblue}{Interacciones del usuario}
+            {nutricion}{\textbf{H-BPR}\\Actualización BPR + actualización nutricional}
+            {}{Elige el top-10 con la puntuación aprendida}
+          \separacion
+          {\RaggedRight Se favorece la receta de menor FSA. H-BPR usa dos recetas vistas y la variante w pondera la brecha. La variante u muestrea dos recetas no vistas.\par}
+        \end{block}
+      \end{column}
+      \begin{column}{\onecolwid}
+        \begin{block}{Después del entrenamiento}
+          \flujo{verde}{Interacciones del usuario}
+            {}{\textbf{\mbox{Modelo base}}\\Aprende preferencias}
+            {nutricion}{\textbf{Reordenamiento}\\Combina relevancia y nutrición para el top-10}
+          \separacion
+          {\RaggedRight El aditivo mezcla relevancia normalizada y nutrición con un peso ajustable. El multiplicativo escala esa relevancia por $13-\mathrm{FSA}$.\par}
+        \end{block}
+      \end{column}
+    \end{columns}
+
+    \begin{block}{Resultados en prueba con semilla 42}
+      \RaggedRight
+      Catálogo general (7\,280 recetas), 1\,575 usuarios. Cada cambio es \textbf{variante menos BPR}. Un $\Delta$FSA negativo indica mejor puntuación nutricional.
+      \separacion
+      {\centering\graficoResultados\par}
+      {\detalle Los puntos muestran cambios medios de nDCG@10 y las barras, IC bootstrap pareados del 95\,\% por usuario.
+      Hacia la izquierda se pierde relevancia. El IC queda dentro si su extremo izquierdo alcanza o supera el umbral punteado ($-4{,}14$).\par
+      En el orden del gráfico, los pesos son $\lambda=0{,}05$ y $0{,}10$ para los aditivos, y $\beta=0{,}01$, $0{,}01$ y $0{,}10$ para H-BPR y sus variantes.\par}
+    \end{block}
+
+    \begin{alertblock}{El costo del reordenamiento}
+      \begin{minipage}[t]{0.47\linewidth}
+        \RaggedRight
+        \textbf{Aditivo FSA en cuatro bases}\par
+        \dato{3,1 a 6,6\,\%}\par
+        {\detalle de pérdida relativa al nDCG@10 de prueba de cada base\par}
+        \vspace{0.14in}
+        En ALS, BPR, blend e híbrido, FSA baja de 0,40 a 0,82 puntos. Los IC cruzan su margen.
+      \end{minipage}\hfill
+      \begin{minipage}[t]{0.47\linewidth}
+        \RaggedRight
+        \textbf{Multiplicativo en ALS y BPR}\par
+        \dato{50 a 64\,\%}\par
+        {\detalle de pérdida relativa al nDCG@10 de prueba de cada base\par}
+        \vspace{0.14in}
+        FSA baja entre 3,56 y 4,63 puntos. Ambas pérdidas exceden el margen.
+      \end{minipage}
+    \end{alertblock}
+
+    \begin{block}{Estabilidad y límites}
+      \RaggedRight
+      Con la misma partición, el aditivo FSA mejoró FSA y quedó dentro del margen para el híbrido (semilla 43) y BPR (44). H-BPR-u empeoró FSA en 42 y lo mejoró en 43 y 44.
+      \separacion
+
+      FSA y WHO son puntajes publicados incluso para recetas con datos incompletos. La relevancia offline usa reseñas retenidas. El efecto sobre elecciones y consumo queda abierto.
+    \end{block}
+  \end{column}
+  \begin{column}{\sepwid}\end{column}
+
+  \begin{column}{\onecolwid}
+    \begin{alertblock}{Conclusión}
+      \RaggedRight
+      \textbf{Con la semilla 42, ninguna de las diez estrategias del análisis principal combinó menor FSA con relevancia dentro del margen.}
+      \separacion
+
+      En el catálogo general, exigimos un IC de nDCG@10 dentro del margen y menor FSA@10 con $p$ de Holm $<0{,}05$.
+    \end{alertblock}
+
+    \begin{block}{Sesgo por receta}
+      \RaggedRight
+      En validación (semilla 42), al fijar los factores de BPR y usar el sesgo de H-BPR, bajó FSA@10.
+      {\centering\par\dato{9,81}\hspace{0.45in}{\LARGE$\longrightarrow$}\hspace{0.45in}\dato{9,24}\par}
+      \vspace{0.13in}
+      En esta ablación, el cambio de sesgo reprodujo casi toda la mejora de H-BPR y H-BPR-w.
+    \end{block}
+
+    \begin{block}{Completitud nutricional}
+      \RaggedRight
+      Posiciones con ocho nutrientes utilizables en el top-10 del catálogo general.
+      \par\vspace{0.10in}
+      {\centering
+      \setlength{\tabcolsep}{17pt}
+      \renewcommand{\arraystretch}{1.20}
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        & \textbf{BPR} & \textbf{BPR + aditivo}\\
+        \midrule
+        Semilla 42 & 89,6\,\% & 89,5\,\%\\
+        Media (42--44) & 88,7\,\% & 91,4\,\%\\
+        \bottomrule
+      \end{tabular}\par}
+      \separacion
+
+      \textbf{Restringido (exploratorio, semilla 42).} Al limitar candidatas y objetivos a 3\,434 recetas completas, H-BPR-u y el aditivo bajaron FSA@10 en 0,67 y 0,65 frente a BPR. Sus pérdidas estimadas de nDCG fueron 0,0040 y 0,0069.
+    \end{block}
+
+    \begin{block}{Repositorio y código}
+      \centering
+      \qrcode[height=1.75in,level=M]{https://github.com/MCasakufe/ProyectoRecSys}\par
+      \vspace{0.28in}
+      {\detalle\sffamily\href{\repo}{github.com/MCasakufe/ProyectoRecSys}\par}
+    \end{block}
+
+    \begin{block}{Referencias}
+      \RaggedRight\detalle
+      Li et al., \emph{MealRec$^+$} (SIGIR 2024).\par
+      Rendle et al., \emph{BPR} (UAI 2009).\par
+      Trattner y Elsweiler, FSA y WHO (WWW 2017).\par
+      \vspace{0.08in}
+      \textbf{Uso de IA.} Claude en el código experimental y Codex en la revisión y edición del póster.
+    \end{block}
+  \end{column}
+  \begin{column}{\sepwid}\end{column}
+\end{columns}
+\end{frame}
+\end{document}

@@ -1,28 +1,28 @@
-%%%%%%%% IIC3633 2026-2 - Grupo 11 - Final paper (ICML 2021 template) %%%%%%%%
+% IIC3633 2026-2 - Group 11 final paper (ICML 2021 template).
 \documentclass{article}
 
-\usepackage{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{iftex}
+\ifPDFTeX\usepackage{microtype}\fi
 \usepackage{graphicx}
-\usepackage{subfigure}
 \usepackage{booktabs}
 \usepackage{amsmath,amssymb}
-\usepackage{hyperref}
+\usepackage[hidelinks,hypertexnames=false,hyperfootnotes=false]{hyperref}
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 
-% Camera-ready (shows authors).
 \usepackage[accepted]{icml2021}
-% Not an ICML publication: replace the template's proceedings notice.
 \makeatletter
 \renewcommand{\ICML@appearing}{\textit{Final project, IIC3633 Recommender Systems, PUC Chile, December 2026.}}
+\newcommand{\icmlcorrespondingauthor@text}{the authors via the project repository}
 \makeatother
 
-\icmltitlerunning{Healthier Recipe Lists: Training-Time vs.\ Post-Hoc Health Injection}
+\icmltitlerunning{Nutrition and Relevance in Recipe Recommendation}
 
 \begin{document}
 
 \twocolumn[
-\icmltitle{How Much Relevance Does a Healthier Recipe List Cost?\\
-Training-Time vs.\ Post-Hoc Health Injection on MealRec$^+$}
+\icmltitle{How Much Relevance Does a Healthier Recipe List Cost?\texorpdfstring{\\}{ }%
+Training-Time Nutrition Objectives and Re-ranking on MealRec\texorpdfstring{$^+$}{+}H}
 
 \begin{icmlauthorlist}
 \icmlauthor{Juan Barra}{puc}
@@ -31,16 +31,15 @@ Training-Time vs.\ Post-Hoc Health Injection on MealRec$^+$}
 \end{icmlauthorlist}
 
 \icmlaffiliation{puc}{Department of Computer Science, Pontificia Universidad Cat\'olica de Chile, Santiago, Chile. IIC3633 Recommender Systems (2026-2), Group 11}
-
-\icmlkeywords{Recommender Systems, Food Recommendation, Health-aware Recommendation, BPR}
-
+\icmlkeywords{Recommender Systems, Recipe Recommendation, Nutrition-Aware Ranking, BPR}
 \vskip 0.3in
 ]
+\hypersetup{pdfsubject={IIC3633 Recommender Systems (2026-2), Group 11 final project}}
 
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Recipe recommenders reproduce users' historical preferences, which in MealRec$^+$H are less healthy than the catalogue. We quantify how much the nutritional quality of a top-10 list can be improved and how much relevance is lost, and we compare injecting health during training against re-ranking afterwards. Under a temporal split, with every parameter selected on validation by a pre-registered rule and with paired bootstrap intervals judged against a 5\% relevance margin, we evaluate collaborative (ALS, BPR), content (TF-IDF), LightFM-style hybrid and blended recommenders, additive and multiplicative re-ranking, and three variants of H-BPR, a BPR with an auxiliary health-ordering term. Light additive re-ranking lowers FSA@10 by 4--9\% at a 3--7\% loss of nDCG@10 that is statistically inconclusive with respect to the margin; multiplicative re-ranking halves relevance. H-BPR matches re-ranking but does not beat it, and a component swap shows why: its entire health effect is a re-weighting of the item bias. A BPR + TF-IDF blend is the only model that beats Most Popular.
+How much can a top-10 recipe list improve on a published nutritional score while retaining relevance? On MealRec$^+$H, we compare three extensions of Bayesian Personalized Ranking (H-BPR) with re-ranking after training. We evaluate 1{,}575 users on a per-user temporal holdout. Success requires lower mean FSA@10, a Holm-adjusted signed-rank $p<0.05$ for FSA, and an nDCG@10 interval whose lower bound rules out a loss larger than 5\% of validation nDCG. In the primary run (seed 42), additive re-ranking lowers FSA@10 by 0.40--0.82 points across four base models, with mean nDCG losses of 3.1--6.6\%. Each interval crosses its margin. Multiplicative re-ranking lowers FSA by 3.56--4.63 points and loses 50--64\% of nDCG, exceeding the margin. The H-BPR variants trained on positive pairs reduce FSA, with inconclusive relevance losses. The variant that samples from unseen recipes is within the relevance margin and increases FSA. In two validation fits, exchanging the learned item bias reproduces nearly all of the observed FSA difference. None of the ten primary comparisons meets the joint criterion.
 \end{abstract}
 
 \input{secciones/01_intro}

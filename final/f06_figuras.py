@@ -34,7 +34,7 @@ C = json.loads((RES / "congelada_final.json").read_text(encoding="utf-8"))
 lam = pd.read_csv(RES / "seleccion_lambda_final.csv")
 lam = lam[(lam.h == "fsa") & (lam.catalogo == "todo")]
 beta = pd.read_csv(RES / "seleccion_beta_final.csv")
-fig, ax = plt.subplots(figsize=(3.4, 2.6))
+fig, ax = plt.subplots(figsize=(3.4, 2.25))
 for b in ("als", "bpr", "blend", "hibrido"):
     c = lam[(lam.metodo == b) & (lam["lambda"] <= 0.4)].sort_values("lambda")
     ax.plot(c["FSA@10"], c["nDCG@10"], color=COL[b], lw=1.6, marker=MK[b], ms=3.5, label=NOM[b])
@@ -47,8 +47,7 @@ for m in ("seen", "seen_w", "unseen"):
 ax.set_xlabel("FSA@10 (lower is healthier)")
 ax.set_ylabel("nDCG@10")
 ax.invert_xaxis()
-ax.legend(fontsize=6, ncol=2, loc="lower left")
-ax.set_title("Validation trade-off (hollow = selected)", fontsize=8, color=INK)
+ax.legend(fontsize=6.5, ncol=2, loc="upper center", bbox_to_anchor=(0.47, -0.21))
 guardar(fig, "frontera_validacion")
 
 # 2) Test: delta nDCG con IC frente al margen y delta FSA.

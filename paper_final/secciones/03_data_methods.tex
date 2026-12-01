@@ -1,26 +1,39 @@
 \section{Dataset}
 \label{sec:data}
 
-MealRec$^+$H (commit \texttt{8bd7d7d}) contains 1{,}575 users, 7{,}280 recipes and 151{,}148 user--recipe ratings (density 1.32\%). Ratings are only 4 or 5, so we treat them as binary implicit feedback and exclude rating-prediction metrics. Popularity is concentrated: the top 10\% of recipes receive 60.6\% of ratings. FSA and WHO are available for every recipe, yet only 3{,}434 recipes (47.2\%) report all eight underlying nutrients (energy, fat, saturated fat, sodium, carbohydrates, fibre, sugars, protein) with a valid unit; sugars, which enter both scores, are the least covered (50.4\%). We found no documentation of how the scores were computed when inputs were missing, so we track completeness explicitly (Sec.~\ref{sec:complete}).
+We use the individual-recipe data in MealRec$^+$H \cite{li2024mealrec}, pinned to upstream commit \texttt{8bd7d7d}. There are 151{,}148 unique user--recipe pairs, 1{,}575 users and 7{,}280 recipes (1.32\% matrix density). We treat all ratings, which are 4 or 5, as binary positive interactions. The most popular 10\% of recipes account for 60.6\% of ratings.
 
-\textbf{Split.} For each user with $n_u$ ratings, the $\max(1,\mathrm{round}(0.2\,n_u))$ most recent ones (by \texttt{dateLastModified}) form the test set (120{,}913 train / 30{,}235 test); the same rule inside train yields an inner-train and a validation set (96{,}734 / 24{,}179). Candidates are all recipes not seen in the training data of the phase; ties are broken by recipe index. Popularity and user profiles are computed only from the phase's training data.
+Every recipe has two published scores. FSA sums four nutrient-level traffic-light scores on a 4--12 scale (lower is better). The World Health Organization (WHO) score counts fulfilled nutrient guidelines on a 0--7 scale (higher is better) \cite{trattner2017healthiness,li2024mealrec}. A usable nutrient value has a completeness flag, the expected unit and a finite, non-negative quantity. Of the 7{,}280 recipes, 3{,}434 (47.2\%) have usable values for all eight audited nutrients: energy, fat, saturated fat, sodium, carbohydrates, fibre, sugars and protein. A total of 3{,}491 have usable values for the four inputs audited for FSA. We use the published scores for every recipe and track input availability separately.
+
+\textbf{Split and candidates.}
+For a user with $n$ interactions, we reserve the $\max(1,\operatorname{round}(0.2n))$ most recent for test, ordered by review modification date and recipe index. Applying the same rule to the remaining 120{,}913 interactions gives 96{,}734 inner-training and 24{,}179 validation interactions. Test contains 30{,}235 interactions, including 717 targets on 510 recipes with no positive training interactions. Each model ranks all recipes unseen by that user in the phase's training set, breaking score ties by recipe index. Popularity and user profiles use only the phase's training interactions. Recipe metadata for the full catalogue are available in both phases.
 
 \section{Methods}
 \label{sec:methods}
 
-Let $I_u^+$ be the training recipes of user $u$ and $h_i=(12-\mathrm{FSA}_i)/8\in[0,1]$ a healthiness score. Every model outputs a score $s_{ui}$ for each candidate; $\hat s_{ui}$ denotes its per-user min--max normalisation over candidates.
+Let $I_u^+$ denote user $u$'s training recipes and let $h_i=(12-\mathrm{FSA}_i)/8$. Each method assigns a score $s_{ui}$ to recipe $i$. We write $\hat s_{ui}$ for the score after per-user min--max normalisation across eligible unseen candidates. Equal scores map to zero.
 
-\textbf{Baselines.} Random; Most Popular (training frequency); Healthiest (FSA ascending, WHO descending).
+\textbf{Baselines and collaborative models.}
+Random orders unseen recipes uniformly. Most Popular ranks by training frequency. Healthiest ranks by ascending FSA and then descending WHO. Implicit ALS uses binary interactions with confidence weighting \cite{hu2008collaborative}. BPR with matrix factorisation \cite{rendle2009bpr} scores $s_{ui}=p_u^\top q_i+b_i$ and uses mini-batch stochastic gradient updates on preferences between a training recipe $i$ and a sampled negative $j$. The sampler makes up to five retries for a collision with a training positive. Residual collisions can remain.
 
-\textbf{Collaborative models.} ALS \cite{hu2008collaborative} via \texttt{implicit}, and BPR-MF \cite{rendle2009bpr} with item bias, $s_{ui}=p_u^\top q_i+b_i$, trained by mini-batch SGD on $\ln\sigma(s_{ui}-s_{uj})$ with uniformly sampled negatives (own NumPy implementation).
+\textbf{Content and hybrids.}
+TF-IDF represents recipes by ingredient words, optionally augmented with tags and course category \cite{salton1988term}. Vocabulary and inverse document frequencies come from the full catalogue. TF-IDF scores recipes by cosine similarity to the normalised sum of the user's training vectors. Our NumPy hybrid follows \citet{kula2015metadata}, averaging embeddings and biases of active recipe features and training with BPR. Features include recipe ID, tags and category, with ingredients as an option. The score blend combines collaborative filtering and TF-IDF as $(1-w)\hat s^{\mathrm{CF}}_{ui}+w\hat s^{\mathrm{TFIDF}}_{ui}$ \cite{burke2002hybrid}. The restricted experiment retains the component normalisations from the full-catalogue blend.
 
-\textbf{Content and hybrids.} \emph{TF-IDF}: recipes are represented by TF-IDF vectors of ingredient words (optionally with tags and category); a user profile is the $\ell_2$-normalised sum of their training recipes and $s_{ui}$ is the cosine similarity. \emph{LightFM-style hybrid}: as in \citet{kula2015metadata}, an item's embedding and bias are the average of the embeddings of its features (its ID, tags, category and, optionally, ingredients), trained with the same BPR loss. LightFM itself could not be built for CPython~3.13 on Windows, so we re-implemented this formulation in NumPy. \emph{Blend}: $(1-w)\,\hat s^{\mathrm{CF}}_{ui}+w\,\hat s^{\mathrm{TF\text{-}IDF}}_{ui}$ \cite{burke2002hybrid}.
+\textbf{Re-ranking after training.}
+Additive re-ranking uses $(1-\lambda)\hat s_{ui}+\lambda h_i$. The combined version uses $h_i^{\mathrm{comb}}=(h_i+\mathrm{WHO}_i/7)/2$ in place of $h_i$. Multiplicative re-ranking uses $\hat s_{ui}(13-\mathrm{FSA}_i)$, adapting earlier score weighting to non-negative, normalised relevance scores \cite{trattner2017healthiness,li2024mealrec}.
 
-\textbf{Post-hoc health re-ranking.} \emph{Additive}: $(1-\lambda)\,\hat s_{ui}+\lambda\, h_i$, with $\lambda\in\{0,.02,.05,.1,.15,.2,.3,.4,.5,.6,.8,1\}$. \emph{Combined}: the same with $h^{\mathrm{comb}}_i=\tfrac12 h_i+\tfrac12\,\mathrm{WHO}_i/7$. \emph{Multiplicative}: $\hat s_{ui}\,(13-\mathrm{FSA}_i)$, following \citet{trattner2017healthiness} as described in \citet{li2024mealrec}; we apply it to $\hat s$ because ALS and BPR scores can be negative.
-
-\textbf{Training-time health injection (H-BPR).} H-BPR adds a health-ordering term to the BPR objective:
+\textbf{Nutrition during training (H-BPR).}
+We add a second pairwise ranking term to favour the nutritionally better recipe within a sampled pair:
 \begin{equation}
-\textstyle\mathcal L=\sum_{D_S}\ln\sigma(s_{ui}-s_{uj})+\beta\sum_{D_H}\omega_{ab}\ln\sigma(s_{ua}-s_{ub})-\lambda_\Theta\|\Theta\|^2,
+\begin{aligned}
+\mathcal L_{\mathrm{BPR}}
+  &= \sum_{D_S}\log\sigma(s_{ui}-s_{uj})
+       -\lambda_\Theta\|\Theta\|^2,\\
+\mathcal L_{\mathrm{H\text{-}BPR}}
+  &= \mathcal L_{\mathrm{BPR}}
+     +\beta\sum_{D_H}
+       \omega_{ab}\log\sigma(s_{ua}-s_{ub}).
+\end{aligned}
 \label{eq:hbpr}
 \end{equation}
-where $D_S$ holds BPR triples and $D_H$ health pairs $(u,a,b)$ with $h_a>h_b$. For every sampled positive we draw one health pair and discard it if $h_a=h_b$; regularisation is applied in the BPR step only, so $\beta=0$ recovers BPR exactly. We evaluate three variants: \textbf{H-BPR} (midterm formulation): $a,b\in I_u^+$, $\omega=1$; \textbf{H-BPR-w}: same pairs, weighted by $\omega_{ab}=|h_a-h_b|/c$, with $c$ the mean gap so that $\beta$ stays comparable; and \textbf{H-BPR-u}: $a,b$ are two \emph{unseen} recipes sampled uniformly, $\omega=1$. H-BPR-u is motivated by the diagnosis in Sec.~\ref{sec:hbpr}: ordering only rated recipes says little about the ranking of the unseen candidates.
+Here $\sigma$ is the logistic sigmoid, $D_S$ holds triples $(u,i,j)$, and $D_H$ holds nutrition triples $(u,a,b)$ ordered so that $h_a>h_b$. We draw one nutrition pair per sampled training positive and skip ties in $h$. H-BPR pairs the training positive with another draw from $I_u^+$. H-BPR-w uses the same sampling and weights by the absolute nutrition gap divided by the mean nonzero gap estimated on training pairs. H-BPR-u draws both recipes with the same bounded-retry sampler as BPR, with the same possibility of residual collisions. For the unweighted variants $\omega_{ab}=1$. The implementation alternates a regularised BPR update with an unregularised nutrition update. Setting $\beta=0$ recovers BPR.

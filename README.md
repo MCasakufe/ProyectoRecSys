@@ -88,7 +88,21 @@ Los tiempos corresponden a un equipo de 8 núcleos. Los procesos paralelos usan 
 
 P@10, R@10 y nDCG@10 (ganancia binaria), FSA@10 (menor es mejor) y WHO@10 (mayor es mejor) como media de la lista; cobertura del catálogo; proporción de posiciones con nutrientes completos; coincidencia con Most Popular.
 
+La cobertura divide las recetas distintas recomendadas entre las elegibles para el experimento, antes de excluir las recetas vistas por cada usuario. El denominador es 7.280 en el catálogo general y 3.434 en el restringido.
+
+Las coberturas de las filas con `catalogo=completo` en `seleccion_lambda_final.csv`, `seleccion_beta_restringido_final.csv` y `catalogo_completo_test_semillas.csv` se corrigieron a partir del commit `b814176` con `round(cobertura_anterior * 7280) / 3434`. Así se conserva el número de recetas distintas de cada corrida. `f03_salud.py` y `f04_test.py` ya generan la cobertura corregida con el evaluador común.
+
 ## Paper y póster
 
-- `paper_final/main.tex`: subir la carpeta completa a Overleaf y compilar con pdfLaTeX + BibTeX.
+- `paper_final/main.tex`: compilar desde `paper_final/` con `latexmk -pdf main.tex` o `tectonic main.tex`. En Overleaf puede compilarse con pdfLaTeX y BibTeX.
 - `poster_final/poster.tex`: subir la carpeta a Overleaf y compilar con pdfLaTeX (A0 vertical).
+
+| Contenido del paper | Salidas en el repositorio |
+| --- | --- |
+| Historial y composición del dataset | `resultados/motivacion_nutricional.csv`, `resultados/cola_larga_recetas.csv`, `resultados/resumen_particiones.csv`, `datos/recetas_analisis.csv` |
+| Parámetros y figura de validación | `grilla_*_final.csv`, `bases_validacion_final.csv`, `congelada_final.json`, `seleccion_lambda_final.csv` y `seleccion_beta_final.csv`. Desde la raíz, `python paper_final/generar_evidencia.py` regenera la Figura 1 en `paper_final/figuras/` y calcula los resúmenes adicionales de WHO, completitud y catálogo restringido a partir de las salidas guardadas. |
+| Tablas de modelos y completitud | `comparacion_test_final_semillas.csv` (semilla 42) y `comparacion_test_final.csv` (tres semillas). `listas_test_semilla42.npz` permite recalcular cobertura y completitud de la corrida principal. |
+| Efectos, diagnóstico y estabilidad | `inferencia_test_final.csv`, `diagnostico_hbpr.json`, `estabilidad_semillas.csv` |
+| Análisis exploratorios | `catalogo_completo_test_semillas.csv`, `inferencia_catalogo_completo.csv`, `comparaciones_descriptivas_test.csv` y `explicativos.json` |
+
+Las rutas de salida de la etapa final son relativas a `resultados_final/`.

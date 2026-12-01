@@ -1,92 +1,131 @@
 \section{Parameter Analysis}
 \label{sec:params}
 
-\textbf{Base models.} The expanded grids select ALS with 16 factors, regularisation 0.01, $\alpha=5$ and 20 iterations (validation nDCG@10 0.0818, +28\% over the midterm's 0.0638) and BPR with 16 factors, learning rate 0.01, regularisation 0.01 and 20 epochs (0.0828 vs.\ 0.0797). Both again pick the smallest dimension, but the surface is flat: the ten best BPR settings lie within 0.0821--0.0828. Sec.~\ref{sec:hbpr} explains why: BPR's ranking is dominated by its item bias, so extra latent dimensions add little. TF-IDF works better on ingredient words alone (0.0100) than with tags and category (0.0078). The LightFM-style hybrid prefers tag and category features, 32 factors and the largest learning rate and epoch count (0.0581); it was still improving at the edge of the pre-registered grid, so its result is a lower bound. The blend selects BPR as the CF component with $w=0.1$ (0.0869), the only model above Most Popular in validation (0.0822).
+\textbf{Base models.}
+The validation search evaluates 120 ALS settings and 144 BPR settings, including checkpoints. The selected ALS model uses 16 factors, regularisation of 0.01, a confidence multiplier of 5 and 20 iterations (nDCG@10 of 0.0818). BPR selects 16 factors, a learning rate of 0.01, regularisation of 0.01 and 20 epochs. The best nDCG@10 at 20, 40 and 80 epochs is 0.08281, 0.08237 and 0.08222, respectively. The ten best settings span 0.0821--0.0828. The selected factor count, learning rate and regularisation lie at grid boundaries, so the result identifies a strong tested configuration.
 
-\textbf{Health parameters.} Figure~\ref{fig:frontier} shows the validation trade-off. The selection rule picks $\lambda=0.20$ for ALS, 0.05 for BPR, 0.10 for the blend and 0.05 for the hybrid, plus $\lambda^{\mathrm{comb}}=0.10$ for BPR with $h^{\mathrm{comb}}$. All three H-BPR variants pick a small $\beta$ (0.01, 0.01 and 0.10 for H-BPR-u). At equal validation FSA@10 (linear interpolation of the BPR additive curve), the additive re-ranking beats H-BPR by 3.8--13.2\% in nDCG@10 across $\beta$, and beats H-BPR-u by 2.9--6.1\%. H-BPR-w is the exception: at the selected $\beta=0.01$ it ties with re-ranking ($-0.7\%$), although re-ranking wins again for larger $\beta$ (3.4--9.6\%).
+Ingredient-only TF-IDF scores 0.0100, compared with 0.0078 with tags and category. The selected hybrid uses tags and category, 32 factors, a learning rate of 0.05 and 80 epochs (0.0581). Its learning rate and epoch count are at the upper edge of the grid. The blend selects 90\% BPR and 10\% TF-IDF and scores 0.0869, ahead of BPR alone (0.0828) and Most Popular (0.0822).
 
-\begin{figure}[t]
+\textbf{Nutrition weights.}
+Validation selects $\lambda=0.20$ for ALS, 0.05 for BPR, 0.10 for the blend and 0.05 for the hybrid. The combined BPR strategy selects $\lambda=0.10$. H-BPR and H-BPR-w both select $\beta=0.01$, the smallest positive value tested, and H-BPR-u selects $\beta=0.10$. At those weights, interpolating the BPR additive curve at the same FSA gives 3.8\% and 3.9\% higher nDCG than H-BPR and H-BPR-u, respectively. H-BPR-w scores about 0.7\% above the interpolation. These comparisons use validation point estimates (Figure~\ref{fig:frontier}). The repository includes the full search grids.
+
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{figuras/frontera_validacion.pdf}
-\caption{Validation nDCG@10 vs.\ FSA@10 for additive re-ranking ($\lambda\le0.4$) on each base model and for the three H-BPR variants ($\beta\le0.25$). Hollow markers are the selected $\lambda$. Up and to the right is better.}
+\includegraphics[width=\textwidth]{figuras/frontera_validacion.pdf}
+\caption{Validation trade-off for FSA-only additive re-ranking and H-BPR (seed 42, full catalogue). The left panel shows the full grids. The right panel enlarges the region containing the selected weights, marked with hollow symbols. The horizontal axis decreases to the right.}
 \label{fig:frontier}
-\end{figure}
+\end{figure*}
 
 \section{Results}
 \label{sec:results}
 
-\begin{table}[t]
-\caption{Base models on test (1{,}575 users, seed 42). $\pm$: standard deviation of nDCG@10 over seeds 42--44. Ovl.: mean share of the top-10 shared with Most Popular.}
+\subsection{Relevance of base models}
+
+\begin{table}[tb]
+\caption{Full-catalogue test results for the base models (seed 42). Coverage is the percentage of the 7,280 eligible recipes that appear in at least one top-10 list.}
 \label{tab:base}
 \centering\small\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lccccrr}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Model & nDCG@10 & R@10 & FSA$\downarrow$ & WHO$\uparrow$ & Cov. & Ovl. \\
+Model & P@10 & R@10 & nDCG & FSA & WHO & Cov. \\
 \midrule
-Random & .0024 & .0013 & 9.13 & 2.21 & 88.2\% & 0\% \\
-Most Popular & .1004 & .0586 & 10.00 & 1.77 & 0.5\% & 100\% \\
-Healthiest & .0051 & .0042 & \textbf{4.00} & \textbf{4.70} & 0.2\% & 0\% \\
-TF-IDF & .0118 & .0074 & 9.65 & 1.77 & 5.9\% & 1\% \\
-ALS & .0948$\pm$.0013 & .0592 & 9.65 & 1.86 & 5.5\% & 45\% \\
-BPR & .0978$\pm$.0025 & .0565 & 9.68 & 1.82 & 0.5\% & 82\% \\
-Hybrid & .0760$\pm$.0024 & .0416 & 9.57 & 1.96 & 8.3\% & 29\% \\
-Blend & \textbf{.1040}$\pm$.0008 & \textbf{.0592} & 9.60 & 1.82 & 0.5\% & 65\% \\
+Random       & .0023 & .0013 & .0024 & 9.13 & 2.21 & 88.2\% \\
+Most Popular & .0890 & .0586 & .1004 & 10.00 & 1.77 & 0.5\% \\
+Healthiest   & .0064 & .0042 & .0051 & 4.00 & 4.70 & 0.2\% \\
+TF-IDF       & .0124 & .0074 & .0118 & 9.65 & 1.77 & 5.9\% \\
+ALS          & .0853 & .0592 & .0948 & 9.65 & 1.86 & 5.5\% \\
+BPR          & .0858 & .0565 & .0978 & 9.68 & 1.82 & 0.5\% \\
+Hybrid       & .0686 & .0416 & .0760 & 9.57 & 1.96 & 8.3\% \\
+Blend        & .0912 & .0592 & .1040 & 9.59 & 1.82 & 0.5\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Base models.} Popularity is hard to beat (Table~\ref{tab:base}). BPR stays below Most Popular ($\Delta$nDCG $-0.0026$, 95\% CI $[-0.0050;-0.0004]$) and shares 82\% of its lists. Only the blend of BPR with 10\% TF-IDF beats it ($+0.0036$ $[0.0005;0.0067]$) and it improves on BPR by $+0.0062$ $[0.0032;0.0092]$, although TF-IDF alone is weak. ALS and the hybrid trade relevance for 10--16 times more coverage. Every history-based model recommends less healthy recipes than the catalogue average (FSA 9.12).
-
 \begin{table*}[t]
-\caption{Health strategies on test (seed 42) against their base model. $\Delta$: mean per-user difference with 95\% paired bootstrap CI. Margin: $\Delta$nDCG CI vs.\ $-\delta_M$ ($\delta_M$ fixed on validation). $p_{\mathrm{Holm}}$: Wilcoxon on nDCG@10, Holm over the 20-test family; every FSA@10 contrast has $p_{\mathrm{Holm}}<10^{-160}$. No variant meets the joint criterion.}
+\caption{Full-catalogue strategy effects relative to the respective bases (seed 42). Brackets show individual 95\% paired bootstrap intervals. nDCG differences and thresholds are scaled by 1,000. Every FSA contrast has Holm-adjusted $p<0.05$. WHO differences are descriptive.}
 \label{tab:strategies}
-\centering\small\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llcccccccc}
+\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcrrlrr@{}}
 \toprule
-Variant & Param. & nDCG@10 & $\Delta$nDCG@10 [95\% CI] & $-\delta_M$ & Margin & $p_{\mathrm{Holm}}$ & FSA@10 & $\Delta$FSA@10 [95\% CI] & WHO@10 \\
+Variant & Weight & $\Delta$nDCG [95\% CI] & $-\delta_M$ & Margin & $\Delta$FSA [95\% CI] & $\Delta$WHO \\
 \midrule
-ALS + additive & $\lambda$=.20 & .0917 & $-$.0031 [$-$.0056; $-$.0006] & $-$.0041 & inconclusive & 7.1e$-$4 & 8.83 & $-$0.82 [$-$0.84; $-$0.79] & 2.12 \\
-BPR + additive & $\lambda$=.05 & .0947 & $-$.0031 [$-$.0049; $-$.0013] & $-$.0041 & inconclusive & 7.1e$-$4 & 9.18 & $-$0.50 [$-$0.52; $-$0.49] & 1.90 \\
-BPR + additive ($h^{\mathrm{comb}}$) & $\lambda$=.10 & .0944 & $-$.0034 [$-$.0055; $-$.0013] & $-$.0041 & inconclusive & 4.2e$-$4 & 8.93 & $-$0.74 [$-$0.76; $-$0.73] & 2.07 \\
-H-BPR & $\beta$=.01 & .0949 & $-$.0029 [$-$.0056; $-$.0002] & $-$.0041 & inconclusive & 0.54 & 9.11 & $-$0.56 [$-$0.58; $-$0.55] & 1.87 \\
-H-BPR-w & $\beta$=.01 & .0927 & $-$.0051 [$-$.0080; $-$.0023] & $-$.0041 & inconclusive & 0.016 & 8.74 & $-$0.94 [$-$0.95; $-$0.92] & 2.05 \\
-H-BPR-u & $\beta$=.10 & .0977 & $-$.0001 [$-$.0020; .0019] & $-$.0041 & within & 0.91 & 9.87 & +0.20 [0.18; 0.21] & 1.85 \\
-Blend + additive & $\lambda$=.10 & .0972 & $-$.0068 [$-$.0095; $-$.0042] & $-$.0043 & inconclusive & 6.7e$-$8 & 8.83 & $-$0.77 [$-$0.78; $-$0.75] & 2.02 \\
-Hybrid + additive & $\lambda$=.05 & .0737 & $-$.0023 [$-$.0039; $-$.0009] & $-$.0029 & inconclusive & 7.1e$-$4 & 9.18 & $-$0.40 [$-$0.42; $-$0.38] & 2.09 \\
-ALS + multiplicative & -- & .0475 & $-$.0473 [$-$.0535; $-$.0412] & $-$.0041 & beyond & 7.3e$-$46 & 6.09 & $-$3.56 [$-$3.60; $-$3.53] & 3.02 \\
-BPR + multiplicative & -- & .0350 & $-$.0628 [$-$.0696; $-$.0559] & $-$.0041 & beyond & 3.0e$-$62 & 5.05 & $-$4.63 [$-$4.65; $-$4.62] & 3.72 \\
+ALS + additive          & .20 & \(-3.14\, [-5.57, -0.62]\) & \(-4.09\) & Inconclusive & \(-0.82\, [-0.84, -0.79]\) & \(+0.26\) \\
+BPR + additive          & .05 & \(-3.12\, [-4.86, -1.32]\) & \(-4.14\) & Inconclusive & \(-0.50\, [-0.52, -0.49]\) & \(+0.08\) \\
+BPR + add. (FSA+WHO)    & .10 & \(-3.40\, [-5.53, -1.27]\) & \(-4.14\) & Inconclusive & \(-0.74\, [-0.76, -0.73]\) & \(+0.25\) \\
+Blend + additive        & .10 & \(-6.83\, [-9.49, -4.23]\) & \(-4.35\) & Inconclusive & \(-0.77\, [-0.78, -0.75]\) & \(+0.19\) \\
+Hybrid + additive       & .05 & \(-2.33\, [-3.87, -0.92]\) & \(-2.90\) & Inconclusive & \(-0.40\, [-0.42, -0.38]\) & \(+0.13\) \\
+\addlinespace
+H-BPR                   & .01 & \(-2.90\, [-5.62, -0.19]\) & \(-4.14\) & Inconclusive & \(-0.56\, [-0.58, -0.55]\) & \(+0.05\) \\
+H-BPR-w                 & .01 & \(-5.13\, [-7.97, -2.29]\) & \(-4.14\) & Inconclusive & \(-0.94\, [-0.95, -0.92]\) & \(+0.23\) \\
+H-BPR-u                 & .10 & \(-0.10\, [-1.99, 1.90]\) & \(-4.14\) & Within       & \(+0.20\, [0.18, 0.21]\) & \(+0.03\) \\
+\addlinespace
+ALS + multiplicative    & --  & \(-47.32\, [-53.54, -41.16]\) & \(-4.09\) & Beyond       & \(-3.56\, [-3.60, -3.53]\) & \(+1.16\) \\
+BPR + multiplicative    & --  & \(-62.78\, [-69.61, -55.92]\) & \(-4.14\) & Beyond       & \(-4.63\, [-4.65, -4.62]\) & \(+1.90\) \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.82\textwidth]{figuras/efectos_test.pdf}
-\caption{Test effects against the base model (seed 42). Left: $\Delta$nDCG@10 with 95\% CI, coloured by its position relative to $-\delta_M$ (black tick). Multiplicative intervals lie off-scale and are printed. Right: $\Delta$FSA@10 (CIs narrower than the markers).}
-\label{fig:effects}
-\end{figure*}
+The blend has the highest mean nDCG@10 in the primary run (Table~\ref{tab:base}). Its exploratory mean advantage over Most Popular is $0.0036$ (individual paired 95\% CI $[0.00055,0.00666]$, unadjusted signed-rank $p=0.063$). On average, BPR shares 82.1\% of its top-10 recipes with Most Popular. Its mean nDCG is 0.0026 lower. ALS and the hybrid cover more of the catalogue and score lower in nDCG than BPR and Most Popular.
 
-\textbf{Health strategies.} Table~\ref{tab:strategies} and Figure~\ref{fig:effects} give the main result. Every additive variant and every H-BPR variant that improves FSA@10 lowers it by 0.4--0.9 points (4--10\%) and raises WHO@10, with mean nDCG@10 losses of 3.0--6.6\%. All their $\Delta$nDCG intervals straddle $-\delta_M$, so the loss is \emph{inconclusive} with respect to the margin: we can neither claim it is within 5\% nor that it exceeds it. Hence no variant meets the pre-registered joint criterion. This is weaker than the midterm, where BPR + additive met it with a 64-factor BPR. The multiplicative re-ranking cuts FSA@10 by 3.6--4.6 points but loses 50--64\% of nDCG@10, clearly beyond the margin. The combined score works as intended: at almost the same relevance as the FSA-only re-ranking of BPR, it lowers FSA further ($-0.74$ vs.\ $-0.50$) and raises WHO more (2.07 vs.\ 1.90). Blending and re-ranking compose well: Blend + additive keeps BPR's relevance (0.0972 vs.\ 0.0978) while lowering FSA by 0.85 points with respect to BPR (descriptive comparison, outside the Holm family).
+\subsection{Nutritional gains and relevance losses}
 
-\textbf{Training-time vs.\ post-hoc.} On test, H-BPR behaves like BPR + additive ($\Delta$nDCG $-0.0029$ vs.\ $-0.0031$; $\Delta$FSA $-0.56$ vs.\ $-0.50$), and H-BPR-w reaches the lowest FSA of the non-multiplicative strategies (8.74). Against the combined re-ranking, which has the closest FSA, H-BPR-w is 0.19 FSA points healthier at a relevance difference that is not distinguishable from zero ($-0.0017$ $[-0.0040;0.0005]$, exploratory). H-BPR-u keeps relevance within the margin but does \emph{not} improve health on test (FSA $+0.20$), so it is not a nutritional improvement. Overall, training-time injection matches re-ranking at best; it does not dominate it.
+All additive variants in the testing family reduce mean FSA and raise mean WHO (Table~\ref{tab:strategies}). FSA-only re-ranking lowers FSA by 0.40--0.82 points at a mean nDCG cost of 3.1--6.6\%, with every paired relevance interval crossing its margin. The combined BPR score improves both nutrition proxies more than FSA-only BPR re-ranking, with similar mean nDCG (0.0944 and 0.0947). Multiplicative re-ranking improves both proxies further and loses 50--64\% of nDCG, exceeding the relevance margin in both cases.
 
-\subsection{Why H-BPR acts through the item bias}
+H-BPR has effects close to BPR + additive in the primary run (FSA decreases by 0.56 and 0.50, respectively). H-BPR-w has the largest FSA decrease among the nonmultiplicative strategies tested. In an exploratory comparison with the combined BPR re-ranking, its FSA is 0.19 points lower and the nDCG difference is $-0.0017$ (95\% CI $[-0.0040,0.0005]$). H-BPR-u is the sole variant within the relevance margin in the primary run. Its FSA increases by 0.20 points even as WHO rises slightly. No variant meets the joint criterion.
+
+\subsection{What drives H-BPR's FSA gain?}
 \label{sec:hbpr}
 
-The health term of Eq.~\eqref{eq:hbpr} (H-BPR, H-BPR-w) only compares recipes the user has already rated, which are never recommended. Its effect on unseen candidates must therefore propagate through shared parameters. Figure~\ref{fig:diag} decomposes validation scores into $b_i$ and $p_u^\top q_i$. In BPR the bias alone already reproduces the full model (nDCG@10 0.0822 vs.\ 0.0828, FSA 9.84 vs.\ 9.81), while the factors alone are nearly useless for ranking (nDCG 0.0027): the 16-factor BPR is essentially a learned popularity model, which explains its 82\% overlap with Most Popular. Swapping components shows where health enters. H-BPR's factors with BPR's bias give FSA 9.81, identical to BPR, while BPR's factors with H-BPR's bias give 9.24, identical to H-BPR (9.25). \emph{The whole nutritional effect of H-BPR is carried by $b_i$}: the term re-weights the global popularity of recipes by their healthiness rather than personalising health. H-BPR-u, whose pairs are unseen recipes, does make the bias correlate with health (Spearman $\rho(b,h)=0.25$ vs.\ $-0.04$ in BPR), but at the selected $\beta$ the shift is too small to change the top of the ranking.
+\begin{table}[tb]
+\caption{Validation FSA@10 after combining each model's user--item factors with the indicated item bias. Bold entries use the original model's complete score.}
+\label{tab:swap}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Source of item bias} \\
+\cmidrule(l){2-4}
+Factors & BPR & H-BPR & H-BPR-w \\
+\midrule
+BPR     & \textbf{9.81} & 9.24 & 8.87 \\
+H-BPR   & 9.81 & \textbf{9.25} & -- \\
+H-BPR-w & 9.81 & -- & \textbf{8.87} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.92\columnwidth]{figuras/diagnostico_hbpr.pdf}
-\caption{Validation FSA@10 when ranking with the full score, the item bias only, or the user--item factors only. H-BPR's health gain is entirely in $b_i$. The factors-only ranking (nDCG@10 $\approx0.003$) is shown for completeness.}
-\label{fig:diag}
-\end{figure}
+In seed-42 validation, the learned item bias alone nearly recovers BPR's full-score nDCG (0.0822 vs.\ 0.0828). Factors alone score 0.0027. Swapping the learned biases while holding the factors fixed reproduces almost all of the FSA difference in the two fits trained on positive pairs (Table~\ref{tab:swap}). For example, combining BPR factors with the H-BPR bias gives an FSA of 9.24, close to H-BPR's full score of 9.25. H-BPR-u shifts the catalogue-wide bias--nutrition Spearman correlation from $-0.04$ to $0.25$ on validation. Its FSA worsens in seed-42 test.
 
-\subsection{Incomplete nutritional data}
+\subsection{Nutritional completeness}
 \label{sec:complete}
 
-Re-ranking's gains do not come from recipes with missing nutrients: the share of list positions with all eight nutrients rises from 89.6\% (BPR) to 91.4\% (BPR + additive) and 93.1\% (Blend + additive). The aggressive strategies are different. Healthiest has only 8.0\% complete positions and the multiplicative re-ranking 59--66\%, so part of their FSA improvement relies on scores whose inputs are partly missing. In a re-run where candidates and targets are restricted to the 3{,}434 complete recipes (all 1{,}575 users keep at least one target; $\lambda$ and $\beta$ re-selected on validation), the blend is again the best model (nDCG@10 0.1150 vs.\ 0.1120 for Most Popular). The re-ranking of BPR now loses more relevance ($-0.0069$ $[-0.0098;-0.0038]$ for $-0.65$ FSA), while H-BPR-u ($\beta=0.5$) attains the same FSA reduction ($-0.67$) at a smaller loss ($-0.0040$ $[-0.0065;-0.0016]$) and H-BPR's loss is indistinguishable from zero ($-0.0023$ $[-0.0053;0.0006]$, FSA $-0.49$). On reliable nutrition data, training-time injection therefore becomes competitive. This finding is exploratory and descriptive.
+\begin{table}[tb]
+\caption{Complete positions are a percentage of all full-catalogue test recommendations. The three-seed column averages run-level percentages. The last two columns report seed-42 scores over complete positions only. They include 1,260 users for Healthiest and 1,575 for each other row.}
+\label{tab:complete}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Complete (\%)} & \multicolumn{2}{c}{Complete only (42)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Model & Seed 42 & 42--44 & FSA & WHO \\
+\midrule
+Healthiest           & 8.0  & 8.0  & 4.00 & 4.00 \\
+BPR                  & 89.6 & 88.7 & 9.59 & 1.75 \\
+BPR + additive       & 89.5 & 91.4 & 9.21 & 1.85 \\
+Blend                & 87.5 & 86.1 & 9.46 & 1.75 \\
+Blend + additive     & 92.5 & 93.1 & 8.83 & 2.00 \\
+ALS + multiplicative & 66.5 & 66.4 & 6.15 & 3.16 \\
+BPR + multiplicative & 59.1 & 58.9 & 5.15 & 4.04 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+BPR with additive re-ranking emits nearly the same number of complete positions as BPR in seed 42 (14{,}097 vs.\ 14{,}108 out of 15{,}750), although its mean completeness is higher across seeds. Restricting the score calculation to complete positions in those same lists, FSA still falls from 9.59 to 9.21 (Table~\ref{tab:complete}). Multiplicative re-ranking also retains lower FSA among its complete recommendations. Those conditional means describe the positions selected by each strategy.
+
+\textbf{Restricted-catalogue experiment.}
+Models use the same training interactions, and candidates and targets are limited to the 3{,}434 complete recipes. The blend retains its full-catalogue component scaling and mixing weight, then the candidate mask is applied. Restricted validation (1{,}574 users) selects the nutrition weights. At test, 17{,}102 eligible targets remain across all 1{,}575 users. In seed 42, BPR recommends 37 distinct eligible recipes (1.08\% coverage), compared with 39 of 7{,}280 (0.54\%) in the full task. The blend has the highest restricted nDCG among the evaluated bases (0.1150 versus 0.1120 for Most Popular).
+
+Relative to BPR, additive re-ranking ($\lambda=0.10$) and H-BPR-u ($\beta=0.50$) lower FSA by 0.65 and 0.67 points and reduce mean nDCG by 0.00686 and 0.00400, respectively. H-BPR lowers FSA by 0.49 and mean nDCG by 0.00235. In an exploratory paired comparison of H-BPR-u directly with the additive variant, mean nDCG is 0.00286 higher (individual 95\% CI $[0.00004,0.00539]$) and FSA is 0.0155 points lower. This comparison uses a different candidate and relevance task from the primary analysis. The nDCG intervals for all three comparisons with BPR cross the margin implied by restricted validation (0.00476).
 
 \subsection{Stability across seeds}
 
-Retraining every stochastic model with seeds 43 and 44 leaves the picture unchanged: the multiplicative variants are always beyond the margin and the additive ones mostly inconclusive. Two classifications flip, which shows how close the intervals sit to the margin: BPR + additive is \emph{within} with seed 44, and Hybrid + additive is within with seed 43. H-BPR-u's FSA effect changes sign across seeds ($+0.20$, $-0.43$, $-0.11$). BPR's FSA@10 itself varies by $\pm0.10$ across seeds, compared with $\pm0.01$ for ALS.
+The two multiplicative methods exceed the margin in all three runs. For additive re-ranking, the intervals fall within the margin for BPR in seed 44 and the hybrid in seed 43. Every other additive comparison remains inconclusive. H-BPR-u is within the margin in seeds 42 and 44 and inconclusive in seed 43. Its FSA differences are $+0.20$, $-0.43$ and $-0.11$, respectively. The stability analysis reports bootstrap classifications by seed. The Holm-adjusted joint criterion is evaluated in the primary run. Mean nDCG over the three seeds is $0.0999\pm0.0025$ for BPR and $0.1048\pm0.0008$ for the blend (sample standard deviations).

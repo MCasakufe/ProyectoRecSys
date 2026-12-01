@@ -117,8 +117,10 @@ def evaluar(scores, ctx, datos, metodo, extra=None, listas=None):
         listas = topk(scores, ctx)
     ind = metricas_usuario(listas, ctx, datos)
     usuarios = ctx.get("usuarios_eval", np.arange(listas.shape[0]))
+    elegibles = ctx.get("candidatas_items")
+    n_elegibles = ctx["seen"].shape[1] if elegibles is None else np.count_nonzero(elegibles)
     agg = {"metodo": metodo, "fase": ctx["fase"], **ind[METRICAS + ["completas@10"]].mean().to_dict(),
-           "Cobertura@10": len(np.unique(listas[usuarios])) / ctx["seen"].shape[1],
+           "Cobertura@10": len(np.unique(listas[usuarios])) / n_elegibles,
            "n_usuarios": int(len(usuarios))}
     if extra:
         agg.update(extra)
